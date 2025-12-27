@@ -51,6 +51,58 @@ The runtime exposes counters and events:
 
 ## Invariants
 
-- Page size is fixed per model and part of the ModelSpec.
+- Page size is fixed per model and part of the ModelSpec (not per shape class).
+- Page size must be a power of 2, with a minimum of 16 tokens.
 - Page table memory is runtime-owned and device-resident.
 - KV allocation is deterministic for a given request and shape class.
+
+## Cross-Vendor Requirements
+
+Memory alignment for vendor compatibility:
+
+| Allocation | Alignment |
+|------------|-----------|
+| KV page | 256 bytes |
+| Page table | 16 bytes |
+| Scratch buffer | 256 bytes |
+
+These alignments satisfy both CUDA and ROCm requirements.
+
+See [hardware-abstraction.md](hardware-abstraction.md) for full alignment specifications.
+
+## Vendor-Specific Memory Considerations
+
+### High-Bandwidth Memory (HBM)
+
+| Vendor | GPU | HBM Type | Bandwidth | Capacity |
+|--------|-----|----------|-----------|----------|
+| NVIDIA | A100 | HBM2e | 2.0 TB/s | 80 GB |
+| NVIDIA | H100 | HBM3 | 3.35 TB/s | 80 GB |
+| AMD | MI250X | HBM2e | 3.2 TB/s | 128 GB |
+| AMD | MI300X | HBM3 | 5.3 TB/s | 192 GB |
+
+KV cache sizing should account for available HBM capacity.
+
+### Memory Allocation Strategy
+
+```c
+// KV cache pool sizing
+size_t kv_cache_size = device_memory_size * KV_CACHE_FRACTION;  // e.g., 0.8
+size_t weights_size = model_spec.total_weight_bytes;
+size_t scratch_size = max_batch_size * scratch_per_request;
+
+// Validation
+assert(weights_size + kv_cache_size + scratch_size <= device_memory_size);
+```
+
+### NUMA Considerations (Multi-GPU)
+
+On multi-GPU systems, memory access patterns matter:
+
+| Topology | NVIDIA | AMD |
+|----------|--------|-----|
+| Local access | Fast (HBM) | Fast (HBM) |
+| Peer access | NVLink (fast) | Infinity Fabric (fast) |
+| CPU fallback | PCIe (slow) | PCIe (slow) |
+
+For tensor parallel, ensure KV cache pages are allocated on the GPU that will access them.

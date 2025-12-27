@@ -1,0 +1,191 @@
+#include <gtest/gtest.h>
+#include "../../src/adapters/tokenizer.h"
+#include <fstream>
+
+using namespace gpuabi;
+
+class TokenizerTest : public ::testing::Test {
+protected:
+    void SetUp() override {
+        // Create a simple test tokenizer.json file
+        create_test_tokenizer();
+    }
+
+    void TearDown() override {
+        std::remove(test_file_.c_str());
+    }
+
+    void create_test_tokenizer() {
+        test_file_ = "/tmp/test_tokenizer.json";
+
+        // Create minimal tokenizer.json with a small vocabulary
+        std::string json = R"({
+            "version": "1.0",
+            "model": {
+                "type": "BPE",
+                "vocab": {
+                    "<s>": 1,
+                    "</s>": 2,
+                    "<unk>": 0,
+                    "hello": 100,
+                    "world": 101,
+                    "Ġhello": 102,
+                    "Ġworld": 103,
+                    "h": 104,
+                    "e": 105,
+                    "l": 106,
+                    "o": 107,
+                    "w": 108,
+                    "r": 109,
+                    "d": 110
+                },
+                "merges": [
+                    "h e",
+                    "he l",
+                    "hel l",
+                    "hell o",
+                    "w o",
+                    "wo r",
+                    "wor l",
+                    "worl d"
+                ]
+            },
+            "added_tokens": [
+                {"id": 1, "content": "<s>", "special": true},
+                {"id": 2, "content": "</s>", "special": true},
+                {"id": 0, "content": "<unk>", "special": true}
+            ]
+        })";
+
+        std::ofstream file(test_file_);
+        file << json;
+        file.close();
+    }
+
+    std::string test_file_;
+};
+
+TEST_F(TokenizerTest, LoadTokenizer) {
+    BPETokenizer tokenizer;
+    ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+    EXPECT_GT(tokenizer.get_vocab_size(), 0);
+}
+
+TEST_F(TokenizerTest, LoadNonexistentFile) {
+    BPETokenizer tokenizer;
+    EXPECT_NE(tokenizer.load("/nonexistent/tokenizer.json"), Status::OK);
+}
+
+TEST_F(TokenizerTest, SpecialTokenIds) {
+    BPETokenizer tokenizer;
+    ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+
+    EXPECT_EQ(tokenizer.get_bos_id(), 1);
+    EXPECT_EQ(tokenizer.get_eos_id(), 2);
+    EXPECT_EQ(tokenizer.get_unk_id(), 0);
+}
+
+TEST_F(TokenizerTest, EncodeSimple) {
+    BPETokenizer tokenizer;
+    ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+
+    std::vector<uint32_t> tokens;
+    ASSERT_EQ(tokenizer.encode("hello", &tokens, true), Status::OK);
+
+    // Should start with BOS token
+    ASSERT_GT(tokens.size(), 0);
+    EXPECT_EQ(tokens[0], tokenizer.get_bos_id());
+}
+
+TEST_F(TokenizerTest, EncodeWithoutSpecialTokens) {
+    BPETokenizer tokenizer;
+    ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+
+    std::vector<uint32_t> tokens;
+    ASSERT_EQ(tokenizer.encode("hello", &tokens, false), Status::OK);
+
+    // Should NOT start with BOS token
+    ASSERT_GT(tokens.size(), 0);
+    EXPECT_NE(tokens[0], tokenizer.get_bos_id());
+}
+
+TEST_F(TokenizerTest, DecodeEmpty) {
+    BPETokenizer tokenizer;
+    ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+
+    std::string text;
+    ASSERT_EQ(tokenizer.decode({}, &text, true), Status::OK);
+    EXPECT_TRUE(text.empty());
+}
+
+TEST_F(TokenizerTest, DecodeSkipSpecial) {
+    BPETokenizer tokenizer;
+    ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+
+    std::string text;
+    std::vector<uint32_t> tokens = {1, 100, 2};  // <s> hello </s>
+    ASSERT_EQ(tokenizer.decode(tokens, &text, true), Status::OK);
+
+    // Should not contain special tokens
+    EXPECT_EQ(text, "hello");
+}
+
+TEST_F(TokenizerTest, CreateTokenizerFromPath) {
+    auto tokenizer = create_tokenizer(test_file_);
+    ASSERT_NE(tokenizer, nullptr);
+    EXPECT_GT(tokenizer->get_vocab_size(), 0);
+}
+
+TEST_F(TokenizerTest, CreateTokenizerNonexistent) {
+    auto tokenizer = create_tokenizer("/nonexistent/path.json");
+    EXPECT_EQ(tokenizer, nullptr);
+}
+
+// Test SentencePiece tokenizer placeholder
+class SentencePieceTest : public ::testing::Test {
+protected:
+    void SetUp() override {
+        test_file_ = "/tmp/test.model";
+        // Create empty file
+        std::ofstream file(test_file_);
+        file << "placeholder";
+        file.close();
+    }
+
+    void TearDown() override {
+        std::remove(test_file_.c_str());
+    }
+
+    std::string test_file_;
+};
+
+TEST_F(SentencePieceTest, LoadPlaceholder) {
+    SentencePieceTokenizer tokenizer;
+    ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+    EXPECT_EQ(tokenizer.get_vocab_size(), 32000);  // LLaMA default
+}
+
+TEST_F(SentencePieceTest, EncodePlaceholder) {
+    SentencePieceTokenizer tokenizer;
+    ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+
+    std::vector<uint32_t> tokens;
+    ASSERT_EQ(tokenizer.encode("hello", &tokens, true), Status::OK);
+
+    // Should have BOS + characters
+    EXPECT_EQ(tokens.size(), 6);  // BOS + 5 characters
+    EXPECT_EQ(tokens[0], tokenizer.get_bos_id());
+}
+
+TEST_F(SentencePieceTest, DecodePlaceholder) {
+    SentencePieceTokenizer tokenizer;
+    ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+
+    // Encode then decode
+    std::vector<uint32_t> tokens;
+    ASSERT_EQ(tokenizer.encode("hello", &tokens, false), Status::OK);
+
+    std::string decoded;
+    ASSERT_EQ(tokenizer.decode(tokens, &decoded, false), Status::OK);
+    EXPECT_EQ(decoded, "hello");
+}

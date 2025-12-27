@@ -1,0 +1,164 @@
+[
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -g -std=gnu++17 -o CMakeFiles/gpuabi.dir/src/abi/commands.cpp.o -c /home/dipankar/Code/gpuabi/src/abi/commands.cpp",
+  "file": "/home/dipankar/Code/gpuabi/src/abi/commands.cpp",
+  "output": "CMakeFiles/gpuabi.dir/src/abi/commands.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -g -std=gnu++17 -o CMakeFiles/gpuabi.dir/src/abi/completion.cpp.o -c /home/dipankar/Code/gpuabi/src/abi/completion.cpp",
+  "file": "/home/dipankar/Code/gpuabi/src/abi/completion.cpp",
+  "output": "CMakeFiles/gpuabi.dir/src/abi/completion.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -g -std=gnu++17 -o CMakeFiles/gpuabi.dir/src/abi/ring_buffer.cpp.o -c /home/dipankar/Code/gpuabi/src/abi/ring_buffer.cpp",
+  "file": "/home/dipankar/Code/gpuabi/src/abi/ring_buffer.cpp",
+  "output": "CMakeFiles/gpuabi.dir/src/abi/ring_buffer.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -g -std=gnu++17 -o CMakeFiles/gpuabi.dir/src/runtime/scheduler.cpp.o -c /home/dipankar/Code/gpuabi/src/runtime/scheduler.cpp",
+  "file": "/home/dipankar/Code/gpuabi/src/runtime/scheduler.cpp",
+  "output": "CMakeFiles/gpuabi.dir/src/runtime/scheduler.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -g -std=gnu++17 -o CMakeFiles/gpuabi.dir/src/adapters/llama_adapter.cpp.o -c /home/dipankar/Code/gpuabi/src/adapters/llama_adapter.cpp",
+  "file": "/home/dipankar/Code/gpuabi/src/adapters/llama_adapter.cpp",
+  "output": "CMakeFiles/gpuabi.dir/src/adapters/llama_adapter.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -g -std=gnu++17 -o CMakeFiles/gpuabi.dir/src/adapters/safetensors.cpp.o -c /home/dipankar/Code/gpuabi/src/adapters/safetensors.cpp",
+  "file": "/home/dipankar/Code/gpuabi/src/adapters/safetensors.cpp",
+  "output": "CMakeFiles/gpuabi.dir/src/adapters/safetensors.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -g -std=gnu++17 -o CMakeFiles/gpuabi.dir/src/adapters/tokenizer.cpp.o -c /home/dipankar/Code/gpuabi/src/adapters/tokenizer.cpp",
+  "file": "/home/dipankar/Code/gpuabi/src/adapters/tokenizer.cpp",
+  "output": "CMakeFiles/gpuabi.dir/src/adapters/tokenizer.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -g -std=gnu++17 -o CMakeFiles/gpuabi.dir/src/runtime/runtime_mock.cpp.o -c /home/dipankar/Code/gpuabi/src/runtime/runtime_mock.cpp",
+  "file": "/home/dipankar/Code/gpuabi/src/runtime/runtime_mock.cpp",
+  "output": "CMakeFiles/gpuabi.dir/src/runtime/runtime_mock.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -g -std=gnu++17 -o CMakeFiles/gpuabi.dir/src/runtime/platform_mock.cpp.o -c /home/dipankar/Code/gpuabi/src/runtime/platform_mock.cpp",
+  "file": "/home/dipankar/Code/gpuabi/src/runtime/platform_mock.cpp",
+  "output": "CMakeFiles/gpuabi.dir/src/runtime/platform_mock.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -g -std=gnu++17 -o CMakeFiles/gpuabi.dir/src/memory/memory_mock.cpp.o -c /home/dipankar/Code/gpuabi/src/memory/memory_mock.cpp",
+  "file": "/home/dipankar/Code/gpuabi/src/memory/memory_mock.cpp",
+  "output": "CMakeFiles/gpuabi.dir/src/memory/memory_mock.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -g -std=gnu++17 -o CMakeFiles/gpuabi.dir/src/kernel/kernel_mock.cpp.o -c /home/dipankar/Code/gpuabi/src/kernel/kernel_mock.cpp",
+  "file": "/home/dipankar/Code/gpuabi/src/kernel/kernel_mock.cpp",
+  "output": "CMakeFiles/gpuabi.dir/src/kernel/kernel_mock.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -I/home/dipankar/Code/gpuabi/build/_deps/googletest-src/googlemock/include -I/home/dipankar/Code/gpuabi/build/_deps/googletest-src/googlemock -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=1 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -o _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o -c /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googlemock/src/gmock-all.cc",
+  "file": "/home/dipankar/Code/gpuabi/build/_deps/googletest-src/googlemock/src/gmock-all.cc",
+  "output": "_deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googlemock/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googlemock -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=1 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -o _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o -c /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googlemock/src/gmock_main.cc",
+  "file": "/home/dipankar/Code/gpuabi/build/_deps/googletest-src/googlemock/src/gmock_main.cc",
+  "output": "_deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -I/home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -I/home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=1 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -o _deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o -c /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/src/gtest-all.cc",
+  "file": "/home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/src/gtest-all.cc",
+  "output": "_deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=1 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -o _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o -c /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/src/gtest_main.cc",
+  "file": "/home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/src/gtest_main.cc",
+  "output": "_deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=gnu++17 -o tests/CMakeFiles/gpuabi_unit_tests.dir/unit/main.cpp.o -c /home/dipankar/Code/gpuabi/tests/unit/main.cpp",
+  "file": "/home/dipankar/Code/gpuabi/tests/unit/main.cpp",
+  "output": "tests/CMakeFiles/gpuabi_unit_tests.dir/unit/main.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=gnu++17 -o tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_abi.cpp.o -c /home/dipankar/Code/gpuabi/tests/unit/test_abi.cpp",
+  "file": "/home/dipankar/Code/gpuabi/tests/unit/test_abi.cpp",
+  "output": "tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_abi.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=gnu++17 -o tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_runtime.cpp.o -c /home/dipankar/Code/gpuabi/tests/unit/test_runtime.cpp",
+  "file": "/home/dipankar/Code/gpuabi/tests/unit/test_runtime.cpp",
+  "output": "tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_runtime.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=gnu++17 -o tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_memory.cpp.o -c /home/dipankar/Code/gpuabi/tests/unit/test_memory.cpp",
+  "file": "/home/dipankar/Code/gpuabi/tests/unit/test_memory.cpp",
+  "output": "tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_memory.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=gnu++17 -o tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_kernel.cpp.o -c /home/dipankar/Code/gpuabi/tests/unit/test_kernel.cpp",
+  "file": "/home/dipankar/Code/gpuabi/tests/unit/test_kernel.cpp",
+  "output": "tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_kernel.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=gnu++17 -o tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_ring_buffer.cpp.o -c /home/dipankar/Code/gpuabi/tests/unit/test_ring_buffer.cpp",
+  "file": "/home/dipankar/Code/gpuabi/tests/unit/test_ring_buffer.cpp",
+  "output": "tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_ring_buffer.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=gnu++17 -o tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_safetensors.cpp.o -c /home/dipankar/Code/gpuabi/tests/unit/test_safetensors.cpp",
+  "file": "/home/dipankar/Code/gpuabi/tests/unit/test_safetensors.cpp",
+  "output": "tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_safetensors.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=gnu++17 -o tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_tokenizer.cpp.o -c /home/dipankar/Code/gpuabi/tests/unit/test_tokenizer.cpp",
+  "file": "/home/dipankar/Code/gpuabi/tests/unit/test_tokenizer.cpp",
+  "output": "tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_tokenizer.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=gnu++17 -o tests/CMakeFiles/gpuabi_integration_tests.dir/integration/main.cpp.o -c /home/dipankar/Code/gpuabi/tests/integration/main.cpp",
+  "file": "/home/dipankar/Code/gpuabi/tests/integration/main.cpp",
+  "output": "tests/CMakeFiles/gpuabi_integration_tests.dir/integration/main.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=gnu++17 -o tests/CMakeFiles/gpuabi_integration_tests.dir/integration/test_runtime.cpp.o -c /home/dipankar/Code/gpuabi/tests/integration/test_runtime.cpp",
+  "file": "/home/dipankar/Code/gpuabi/tests/integration/test_runtime.cpp",
+  "output": "tests/CMakeFiles/gpuabi_integration_tests.dir/integration/test_runtime.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest/include -isystem /home/dipankar/Code/gpuabi/build/_deps/googletest-src/googletest -g -std=gnu++17 -o tests/CMakeFiles/gpuabi_integration_tests.dir/integration/test_e2e_inference.cpp.o -c /home/dipankar/Code/gpuabi/tests/integration/test_e2e_inference.cpp",
+  "file": "/home/dipankar/Code/gpuabi/tests/integration/test_e2e_inference.cpp",
+  "output": "tests/CMakeFiles/gpuabi_integration_tests.dir/integration/test_e2e_inference.cpp.o"
+},
+{
+  "directory": "/home/dipankar/Code/gpuabi/build",
+  "command": "/usr/bin/c++ -DGPU_BACKEND_MOCK -I/home/dipankar/Code/gpuabi/include -g -std=gnu++17 -o benchmarks/CMakeFiles/gpuabi_benchmarks.dir/benchmark_main.cpp.o -c /home/dipankar/Code/gpuabi/benchmarks/benchmark_main.cpp",
+  "file": "/home/dipankar/Code/gpuabi/benchmarks/benchmark_main.cpp",
+  "output": "benchmarks/CMakeFiles/gpuabi_benchmarks.dir/benchmark_main.cpp.o"
+}
+]

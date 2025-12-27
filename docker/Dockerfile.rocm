@@ -1,0 +1,66 @@
+# ROCm Development Dockerfile for gpuabi
+# Supports: gfx90a (MI250X), gfx942 (MI300X)
+
+ARG ROCM_VERSION=6.0
+ARG UBUNTU_VERSION=22.04
+
+FROM rocm/dev-ubuntu-${UBUNTU_VERSION}:${ROCM_VERSION}
+
+# Prevent interactive prompts
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install build dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    cmake \
+    ninja-build \
+    git \
+    curl \
+    wget \
+    pkg-config \
+    libssl-dev \
+    python3 \
+    python3-pip \
+    gdb \
+    clang-format \
+    clang-tidy \
+    rocm-llvm-dev \
+    hipcc \
+    rocblas-dev \
+    rocrand-dev \
+    rccl-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Google Test
+RUN git clone --depth 1 --branch v1.14.0 https://github.com/google/googletest.git /tmp/googletest \
+    && cd /tmp/googletest \
+    && cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr/local \
+    && cmake --build build \
+    && cmake --install build \
+    && rm -rf /tmp/googletest
+
+# Set up ROCm environment
+ENV ROCM_PATH=/opt/rocm
+ENV HIP_PATH=${ROCM_PATH}
+ENV PATH=${ROCM_PATH}/bin:${PATH}
+ENV LD_LIBRARY_PATH=${ROCM_PATH}/lib:${LD_LIBRARY_PATH}
+
+# Default architectures for LLM serving GPUs
+ENV GPU_TARGETS="gfx90a;gfx942"
+
+# Create workspace
+WORKDIR /workspace/gpuabi
+
+# Copy source
+COPY . .
+
+# Build
+RUN cmake -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DGPU_BACKEND=ROCM \
+    -DGPU_TARGETS="${GPU_TARGETS}" \
+    -DBUILD_TESTS=ON \
+    && cmake --build build
+
+# Default command
+CMD ["./build/tests/gpuabi_tests"]

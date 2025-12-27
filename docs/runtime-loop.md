@@ -7,6 +7,9 @@ This document defines the device-side serving loop and its invariants.
 A persistent device kernel owns the scheduling loop. The host only enqueues requests and
 consumes completions. All per-token scheduling decisions and kernel dispatch happen on GPU.
 
+This design works on both NVIDIA and AMD GPUs using vendor-specific persistent kernel
+mechanisms. See [hardware-abstraction.md](hardware-abstraction.md) for vendor details.
+
 ## Device control block
 
 The runtime exposes a device control block in global memory:
@@ -54,3 +57,91 @@ Scheduling policy is a runtime module but the control loop and queueing semantic
 
 - A device watchdog can signal stalled progress or deadlocks.
 - The host can request a graceful shutdown via an ABI command.
+
+### Watchdog Implementation
+
+The device-side watchdog uses a heartbeat counter:
+
+```c
+// Device side: increment on each loop iteration
+__device__ void runtime_loop() {
+  while (!shutdown_requested) {
+    atomic_fetch_add(&control_block->heartbeat, 1, memory_order_relaxed);
+
+    // Process commands
+    process_h2d_ring();
+
+    // Schedule and execute work
+    schedule_prefill_batch();
+    schedule_decode_batch();
+
+    // Emit completions
+    flush_d2h_ring();
+  }
+}
+```
+
+Host monitors heartbeat via mapped memory:
+- If heartbeat stops incrementing for N seconds → runtime stalled
+- Host issues SHUTDOWN, waits, then forcibly resets GPU if needed
+
+### Vendor-Specific Recovery
+
+| Scenario | CUDA | ROCm |
+|----------|------|------|
+| Kernel timeout | TDR (Windows) / GPU reset | GPU reset |
+| Infinite loop | Watchdog + reset | Watchdog + reset |
+| Memory error | ECC error reporting | ECC error reporting |
+| Recovery | cudaDeviceReset | hipDeviceReset |
+
+## Kernel Dispatch from Runtime Loop
+
+The runtime loop dispatches work kernels (attention, MLP, etc.) from within the
+persistent kernel. This requires special handling:
+
+### NVIDIA: Dynamic Parallelism
+
+```c
+__device__ void dispatch_attention_kernel(BatchState* batch) {
+  // Launch child kernel from device code
+  attention_kernel<<<grid, block, smem, child_stream>>>(batch->params);
+  cudaDeviceSynchronize();  // wait in device code
+}
+```
+
+Requires: Compute capability 3.5+, enabled in compile flags.
+
+### AMD: Device-Side Enqueue
+
+```c
+__device__ void dispatch_attention_kernel(BatchState* batch) {
+  // HIP device-side enqueue
+  hipLaunchKernelGGL(attention_kernel, grid, block, smem, child_stream,
+                     batch->params);
+  __hip_device_sync();
+}
+```
+
+### Alternative: Megakernel
+
+For simpler implementation, all operations can be fused into a single megakernel:
+
+```c
+__global__ void runtime_megakernel() {
+  while (!shutdown) {
+    // All operations inline, no child kernel launch
+    if (has_prefill_work) {
+      inline_attention_prefill();
+      inline_mlp_prefill();
+    }
+    if (has_decode_work) {
+      inline_attention_decode();
+      inline_mlp_decode();
+    }
+  }
+}
+```
+
+Trade-offs:
+- Megakernel: Simpler, no dynamic parallelism overhead, harder to optimize
+- Dynamic dispatch: More flexible, better kernel specialization, more complex

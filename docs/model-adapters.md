@@ -12,7 +12,10 @@ handles. This decouples model support from the runtime loop and kernel implement
 - Parse model config and determine architecture family
 - Load weights and map parameter layouts
 - Emit a ModelSpec used by the runtime and kernel pack
+- **Emit execution Plan(s)** for the model (see [plan.md](plan.md))
+- **Define shape classes** the model supports
 - Provide quantization metadata when applicable
+- Provide tokenizer for host-side tokenization
 
 ## ModelSpec (minimum fields)
 
@@ -40,6 +43,43 @@ The first target is HF-style checkpoints:
 - config.json
 - tokenizer.json or tokenizer.model
 - safetensors weight shards
+
+## Plan emission
+
+Adapters compile Plans alongside ModelSpec:
+
+```c
+struct AdapterOutput {
+  ModelSpec spec;
+  uint32_t num_plans;
+  Plan plans[];
+  uint32_t num_shape_classes;
+  ShapeClass shape_classes[];
+  WeightBuffer weights;
+  TokenizerHandle tokenizer;
+};
+```
+
+Plan compilation considers:
+- Available kernel registry
+- Target shape classes
+- Optimization goals (latency vs throughput)
+
+See [plan.md](plan.md) for plan structure.
+
+## Tokenization
+
+Tokenization is performed **host-side**, not device-side:
+
+1. Adapter provides tokenizer (from checkpoint)
+2. Host uses tokenizer to convert text → token IDs
+3. Host submits token IDs via input buffer
+4. Runtime receives only token IDs, never raw text
+
+This design:
+- Avoids text processing on GPU
+- Allows tokenizer updates without runtime changes
+- Simplifies runtime implementation
 
 ## Extension
 

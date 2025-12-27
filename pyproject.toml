@@ -1,0 +1,9 @@
+[project]
+name = "gpuabi"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.11"
+dependencies = [
+    "runpod>=1.8.1",
+    "vastai>=0.5.0",
+]

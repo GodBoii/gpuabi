@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+env:
+  BUILD_TYPE: Release
+
+jobs:
+  # Mock backend tests (no GPU required)
+  build-mock:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build
+
+      - name: Install GoogleTest
+        run: |
+          git clone --depth 1 --branch v1.14.0 https://github.com/google/googletest.git
+          cd googletest
+          cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr/local
+          cmake --build build
+          sudo cmake --install build
+
+      - name: Configure CMake
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DGPU_BACKEND=MOCK -DBUILD_TESTS=ON
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        working-directory: build
+        run: ctest --output-on-failure
+
+  # Format check
+  format-check:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install clang-format
+        run: sudo apt-get update && sudo apt-get install -y clang-format
+
+      - name: Check formatting
+        run: |
+          find src include tests -name "*.cpp" -o -name "*.h" -o -name "*.cu" -o -name "*.cuh" | \
+            xargs clang-format --dry-run --Werror
+
+  # CUDA build (self-hosted runner with GPU)
+  build-cuda:
+    runs-on: ubuntu-22.04
+    if: false  # Enable when self-hosted GPU runner is available
+    container:
+      image: nvidia/cuda:12.4.0-devel-ubuntu22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y cmake ninja-build git
+
+      - name: Install GoogleTest
+        run: |
+          git clone --depth 1 --branch v1.14.0 https://github.com/google/googletest.git
+          cd googletest
+          cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr/local
+          cmake --build build
+          cmake --install build
+
+      - name: Configure CMake
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DGPU_BACKEND=CUDA -DCMAKE_CUDA_ARCHITECTURES="80;89;90" -DBUILD_TESTS=ON
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        working-directory: build
+        run: ctest --output-on-failure
+
+  # ROCm build (self-hosted runner with AMD GPU)
+  build-rocm:
+    runs-on: ubuntu-22.04
+    if: false  # Enable when self-hosted AMD GPU runner is available
+    container:
+      image: rocm/dev-ubuntu-22.04:6.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y cmake ninja-build git hipcc
+
+      - name: Install GoogleTest
+        run: |
+          git clone --depth 1 --branch v1.14.0 https://github.com/google/googletest.git
+          cd googletest
+          cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr/local
+          cmake --build build
+          cmake --install build
+
+      - name: Configure CMake
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DGPU_BACKEND=ROCM -DGPU_TARGETS="gfx90a;gfx942" -DBUILD_TESTS=ON
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        working-directory: build
+        run: ctest --output-on-failure

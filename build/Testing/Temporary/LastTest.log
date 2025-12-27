@@ -1,0 +1,2499 @@
+Start testing: Dec 27 22:53 GMT
+----------------------------------------------------------
+1/96 Testing: AbiTest.AbiVersionConstants
+1/96 Test: AbiTest.AbiVersionConstants
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=AbiTest.AbiVersionConstants" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AbiTest.AbiVersionConstants" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AbiTest.AbiVersionConstants
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AbiTest
+[ RUN      ] AbiTest.AbiVersionConstants
+[       OK ] AbiTest.AbiVersionConstants (0 ms)
+[----------] 1 test from AbiTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AbiTest.AbiVersionConstants" end time: Dec 27 22:53 GMT
+"AbiTest.AbiVersionConstants" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/96 Testing: AbiTest.AbiHeaderSize
+2/96 Test: AbiTest.AbiHeaderSize
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=AbiTest.AbiHeaderSize" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AbiTest.AbiHeaderSize" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AbiTest.AbiHeaderSize
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AbiTest
+[ RUN      ] AbiTest.AbiHeaderSize
+[       OK ] AbiTest.AbiHeaderSize (0 ms)
+[----------] 1 test from AbiTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AbiTest.AbiHeaderSize" end time: Dec 27 22:53 GMT
+"AbiTest.AbiHeaderSize" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/96 Testing: AbiTest.RequestDescSize
+3/96 Test: AbiTest.RequestDescSize
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=AbiTest.RequestDescSize" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AbiTest.RequestDescSize" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AbiTest.RequestDescSize
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AbiTest
+[ RUN      ] AbiTest.RequestDescSize
+[       OK ] AbiTest.RequestDescSize (0 ms)
+[----------] 1 test from AbiTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AbiTest.RequestDescSize" end time: Dec 27 22:53 GMT
+"AbiTest.RequestDescSize" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/96 Testing: AbiTest.CompletionDescSize
+4/96 Test: AbiTest.CompletionDescSize
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=AbiTest.CompletionDescSize" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AbiTest.CompletionDescSize" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AbiTest.CompletionDescSize
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AbiTest
+[ RUN      ] AbiTest.CompletionDescSize
+[       OK ] AbiTest.CompletionDescSize (0 ms)
+[----------] 1 test from AbiTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AbiTest.CompletionDescSize" end time: Dec 27 22:53 GMT
+"AbiTest.CompletionDescSize" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/96 Testing: AbiTest.StreamingCompletionDesc
+5/96 Test: AbiTest.StreamingCompletionDesc
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=AbiTest.StreamingCompletionDesc" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AbiTest.StreamingCompletionDesc" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AbiTest.StreamingCompletionDesc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AbiTest
+[ RUN      ] AbiTest.StreamingCompletionDesc
+[       OK ] AbiTest.StreamingCompletionDesc (0 ms)
+[----------] 1 test from AbiTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AbiTest.StreamingCompletionDesc" end time: Dec 27 22:53 GMT
+"AbiTest.StreamingCompletionDesc" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/96 Testing: AbiTest.CommandTypes
+6/96 Test: AbiTest.CommandTypes
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=AbiTest.CommandTypes" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AbiTest.CommandTypes" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AbiTest.CommandTypes
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AbiTest
+[ RUN      ] AbiTest.CommandTypes
+[       OK ] AbiTest.CommandTypes (0 ms)
+[----------] 1 test from AbiTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AbiTest.CommandTypes" end time: Dec 27 22:53 GMT
+"AbiTest.CommandTypes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/96 Testing: AbiTest.StatusCodes
+7/96 Test: AbiTest.StatusCodes
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=AbiTest.StatusCodes" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AbiTest.StatusCodes" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AbiTest.StatusCodes
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AbiTest
+[ RUN      ] AbiTest.StatusCodes
+[       OK ] AbiTest.StatusCodes (0 ms)
+[----------] 1 test from AbiTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AbiTest.StatusCodes" end time: Dec 27 22:53 GMT
+"AbiTest.StatusCodes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/96 Testing: RuntimeTest.CreateRuntime
+8/96 Test: RuntimeTest.CreateRuntime
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RuntimeTest.CreateRuntime" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RuntimeTest.CreateRuntime" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RuntimeTest.CreateRuntime
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RuntimeTest
+[ RUN      ] RuntimeTest.CreateRuntime
+[       OK ] RuntimeTest.CreateRuntime (0 ms)
+[----------] 1 test from RuntimeTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RuntimeTest.CreateRuntime" end time: Dec 27 22:53 GMT
+"RuntimeTest.CreateRuntime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/96 Testing: RuntimeTest.Initialize
+9/96 Test: RuntimeTest.Initialize
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RuntimeTest.Initialize" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RuntimeTest.Initialize" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RuntimeTest.Initialize
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RuntimeTest
+[ RUN      ] RuntimeTest.Initialize
+[       OK ] RuntimeTest.Initialize (0 ms)
+[----------] 1 test from RuntimeTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RuntimeTest.Initialize" end time: Dec 27 22:53 GMT
+"RuntimeTest.Initialize" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/96 Testing: RuntimeTest.StartStop
+10/96 Test: RuntimeTest.StartStop
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RuntimeTest.StartStop" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RuntimeTest.StartStop" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RuntimeTest.StartStop
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RuntimeTest
+[ RUN      ] RuntimeTest.StartStop
+[       OK ] RuntimeTest.StartStop (0 ms)
+[----------] 1 test from RuntimeTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RuntimeTest.StartStop" end time: Dec 27 22:53 GMT
+"RuntimeTest.StartStop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/96 Testing: RuntimeTest.EnqueueRequest
+11/96 Test: RuntimeTest.EnqueueRequest
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RuntimeTest.EnqueueRequest" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RuntimeTest.EnqueueRequest" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RuntimeTest.EnqueueRequest
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RuntimeTest
+[ RUN      ] RuntimeTest.EnqueueRequest
+[       OK ] RuntimeTest.EnqueueRequest (0 ms)
+[----------] 1 test from RuntimeTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RuntimeTest.EnqueueRequest" end time: Dec 27 22:53 GMT
+"RuntimeTest.EnqueueRequest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/96 Testing: RuntimeTest.StreamingRequest
+12/96 Test: RuntimeTest.StreamingRequest
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RuntimeTest.StreamingRequest" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RuntimeTest.StreamingRequest" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RuntimeTest.StreamingRequest
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RuntimeTest
+[ RUN      ] RuntimeTest.StreamingRequest
+[       OK ] RuntimeTest.StreamingRequest (101 ms)
+[----------] 1 test from RuntimeTest (101 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (101 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"RuntimeTest.StreamingRequest" end time: Dec 27 22:53 GMT
+"RuntimeTest.StreamingRequest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/96 Testing: RuntimeTest.CancelRequest
+13/96 Test: RuntimeTest.CancelRequest
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RuntimeTest.CancelRequest" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RuntimeTest.CancelRequest" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RuntimeTest.CancelRequest
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RuntimeTest
+[ RUN      ] RuntimeTest.CancelRequest
+[       OK ] RuntimeTest.CancelRequest (0 ms)
+[----------] 1 test from RuntimeTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RuntimeTest.CancelRequest" end time: Dec 27 22:53 GMT
+"RuntimeTest.CancelRequest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/96 Testing: RuntimeTest.GetStats
+14/96 Test: RuntimeTest.GetStats
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RuntimeTest.GetStats" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RuntimeTest.GetStats" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RuntimeTest.GetStats
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RuntimeTest
+[ RUN      ] RuntimeTest.GetStats
+[       OK ] RuntimeTest.GetStats (0 ms)
+[----------] 1 test from RuntimeTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RuntimeTest.GetStats" end time: Dec 27 22:53 GMT
+"RuntimeTest.GetStats" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/96 Testing: MemoryPoolTest.CreatePool
+15/96 Test: MemoryPoolTest.CreatePool
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=MemoryPoolTest.CreatePool" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"MemoryPoolTest.CreatePool" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = MemoryPoolTest.CreatePool
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MemoryPoolTest
+[ RUN      ] MemoryPoolTest.CreatePool
+[       OK ] MemoryPoolTest.CreatePool (0 ms)
+[----------] 1 test from MemoryPoolTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"MemoryPoolTest.CreatePool" end time: Dec 27 22:53 GMT
+"MemoryPoolTest.CreatePool" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/96 Testing: MemoryPoolTest.Allocate
+16/96 Test: MemoryPoolTest.Allocate
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=MemoryPoolTest.Allocate" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"MemoryPoolTest.Allocate" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = MemoryPoolTest.Allocate
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MemoryPoolTest
+[ RUN      ] MemoryPoolTest.Allocate
+[       OK ] MemoryPoolTest.Allocate (0 ms)
+[----------] 1 test from MemoryPoolTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"MemoryPoolTest.Allocate" end time: Dec 27 22:53 GMT
+"MemoryPoolTest.Allocate" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/96 Testing: MemoryPoolTest.AllocateAndFree
+17/96 Test: MemoryPoolTest.AllocateAndFree
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=MemoryPoolTest.AllocateAndFree" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"MemoryPoolTest.AllocateAndFree" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = MemoryPoolTest.AllocateAndFree
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MemoryPoolTest
+[ RUN      ] MemoryPoolTest.AllocateAndFree
+[       OK ] MemoryPoolTest.AllocateAndFree (0 ms)
+[----------] 1 test from MemoryPoolTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"MemoryPoolTest.AllocateAndFree" end time: Dec 27 22:53 GMT
+"MemoryPoolTest.AllocateAndFree" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/96 Testing: MemoryPoolTest.GetPointer
+18/96 Test: MemoryPoolTest.GetPointer
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=MemoryPoolTest.GetPointer" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"MemoryPoolTest.GetPointer" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = MemoryPoolTest.GetPointer
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MemoryPoolTest
+[ RUN      ] MemoryPoolTest.GetPointer
+[       OK ] MemoryPoolTest.GetPointer (0 ms)
+[----------] 1 test from MemoryPoolTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"MemoryPoolTest.GetPointer" end time: Dec 27 22:53 GMT
+"MemoryPoolTest.GetPointer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/96 Testing: MemoryPoolTest.GetSize
+19/96 Test: MemoryPoolTest.GetSize
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=MemoryPoolTest.GetSize" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"MemoryPoolTest.GetSize" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = MemoryPoolTest.GetSize
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MemoryPoolTest
+[ RUN      ] MemoryPoolTest.GetSize
+[       OK ] MemoryPoolTest.GetSize (0 ms)
+[----------] 1 test from MemoryPoolTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"MemoryPoolTest.GetSize" end time: Dec 27 22:53 GMT
+"MemoryPoolTest.GetSize" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/96 Testing: MemoryPoolTest.OutOfMemory
+20/96 Test: MemoryPoolTest.OutOfMemory
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=MemoryPoolTest.OutOfMemory" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"MemoryPoolTest.OutOfMemory" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = MemoryPoolTest.OutOfMemory
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MemoryPoolTest
+[ RUN      ] MemoryPoolTest.OutOfMemory
+[       OK ] MemoryPoolTest.OutOfMemory (0 ms)
+[----------] 1 test from MemoryPoolTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"MemoryPoolTest.OutOfMemory" end time: Dec 27 22:53 GMT
+"MemoryPoolTest.OutOfMemory" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/96 Testing: MemoryPoolTest.InvalidHandle
+21/96 Test: MemoryPoolTest.InvalidHandle
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=MemoryPoolTest.InvalidHandle" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"MemoryPoolTest.InvalidHandle" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = MemoryPoolTest.InvalidHandle
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MemoryPoolTest
+[ RUN      ] MemoryPoolTest.InvalidHandle
+[       OK ] MemoryPoolTest.InvalidHandle (0 ms)
+[----------] 1 test from MemoryPoolTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"MemoryPoolTest.InvalidHandle" end time: Dec 27 22:53 GMT
+"MemoryPoolTest.InvalidHandle" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/96 Testing: KVCacheTest.CreateCache
+22/96 Test: KVCacheTest.CreateCache
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KVCacheTest.CreateCache" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KVCacheTest.CreateCache" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KVCacheTest.CreateCache
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KVCacheTest
+[ RUN      ] KVCacheTest.CreateCache
+[       OK ] KVCacheTest.CreateCache (1 ms)
+[----------] 1 test from KVCacheTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"KVCacheTest.CreateCache" end time: Dec 27 22:53 GMT
+"KVCacheTest.CreateCache" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/96 Testing: KVCacheTest.AllocatePage
+23/96 Test: KVCacheTest.AllocatePage
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KVCacheTest.AllocatePage" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KVCacheTest.AllocatePage" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KVCacheTest.AllocatePage
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KVCacheTest
+[ RUN      ] KVCacheTest.AllocatePage
+[       OK ] KVCacheTest.AllocatePage (1 ms)
+[----------] 1 test from KVCacheTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"KVCacheTest.AllocatePage" end time: Dec 27 22:53 GMT
+"KVCacheTest.AllocatePage" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/96 Testing: KVCacheTest.FreePage
+24/96 Test: KVCacheTest.FreePage
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KVCacheTest.FreePage" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KVCacheTest.FreePage" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KVCacheTest.FreePage
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KVCacheTest
+[ RUN      ] KVCacheTest.FreePage
+[       OK ] KVCacheTest.FreePage (1 ms)
+[----------] 1 test from KVCacheTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"KVCacheTest.FreePage" end time: Dec 27 22:53 GMT
+"KVCacheTest.FreePage" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/96 Testing: KVCacheTest.GetPagePointer
+25/96 Test: KVCacheTest.GetPagePointer
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KVCacheTest.GetPagePointer" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KVCacheTest.GetPagePointer" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KVCacheTest.GetPagePointer
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KVCacheTest
+[ RUN      ] KVCacheTest.GetPagePointer
+[       OK ] KVCacheTest.GetPagePointer (1 ms)
+[----------] 1 test from KVCacheTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"KVCacheTest.GetPagePointer" end time: Dec 27 22:53 GMT
+"KVCacheTest.GetPagePointer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/96 Testing: KVCacheTest.AllocateAllPages
+26/96 Test: KVCacheTest.AllocateAllPages
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KVCacheTest.AllocateAllPages" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KVCacheTest.AllocateAllPages" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KVCacheTest.AllocateAllPages
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KVCacheTest
+[ RUN      ] KVCacheTest.AllocateAllPages
+[       OK ] KVCacheTest.AllocateAllPages (1 ms)
+[----------] 1 test from KVCacheTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"KVCacheTest.AllocateAllPages" end time: Dec 27 22:53 GMT
+"KVCacheTest.AllocateAllPages" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/96 Testing: KernelRegistryTest.CreateRegistry
+27/96 Test: KernelRegistryTest.CreateRegistry
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KernelRegistryTest.CreateRegistry" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KernelRegistryTest.CreateRegistry" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KernelRegistryTest.CreateRegistry
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KernelRegistryTest
+[ RUN      ] KernelRegistryTest.CreateRegistry
+[       OK ] KernelRegistryTest.CreateRegistry (0 ms)
+[----------] 1 test from KernelRegistryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"KernelRegistryTest.CreateRegistry" end time: Dec 27 22:53 GMT
+"KernelRegistryTest.CreateRegistry" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/96 Testing: KernelRegistryTest.GetKernel
+28/96 Test: KernelRegistryTest.GetKernel
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KernelRegistryTest.GetKernel" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KernelRegistryTest.GetKernel" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KernelRegistryTest.GetKernel
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KernelRegistryTest
+[ RUN      ] KernelRegistryTest.GetKernel
+[       OK ] KernelRegistryTest.GetKernel (0 ms)
+[----------] 1 test from KernelRegistryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"KernelRegistryTest.GetKernel" end time: Dec 27 22:53 GMT
+"KernelRegistryTest.GetKernel" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/96 Testing: KernelRegistryTest.GetKernelFunc
+29/96 Test: KernelRegistryTest.GetKernelFunc
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KernelRegistryTest.GetKernelFunc" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KernelRegistryTest.GetKernelFunc" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KernelRegistryTest.GetKernelFunc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KernelRegistryTest
+[ RUN      ] KernelRegistryTest.GetKernelFunc
+[       OK ] KernelRegistryTest.GetKernelFunc (0 ms)
+[----------] 1 test from KernelRegistryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"KernelRegistryTest.GetKernelFunc" end time: Dec 27 22:53 GMT
+"KernelRegistryTest.GetKernelFunc" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/96 Testing: KernelRegistryTest.GetNonexistentKernel
+30/96 Test: KernelRegistryTest.GetNonexistentKernel
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KernelRegistryTest.GetNonexistentKernel" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KernelRegistryTest.GetNonexistentKernel" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KernelRegistryTest.GetNonexistentKernel
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KernelRegistryTest
+[ RUN      ] KernelRegistryTest.GetNonexistentKernel
+[       OK ] KernelRegistryTest.GetNonexistentKernel (0 ms)
+[----------] 1 test from KernelRegistryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"KernelRegistryTest.GetNonexistentKernel" end time: Dec 27 22:53 GMT
+"KernelRegistryTest.GetNonexistentKernel" time elapsed: 00:00:00
+----------------------------------------------------------
+
+31/96 Testing: KernelRegistryTest.GetNonexistentKernelFunc
+31/96 Test: KernelRegistryTest.GetNonexistentKernelFunc
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KernelRegistryTest.GetNonexistentKernelFunc" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KernelRegistryTest.GetNonexistentKernelFunc" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KernelRegistryTest.GetNonexistentKernelFunc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KernelRegistryTest
+[ RUN      ] KernelRegistryTest.GetNonexistentKernelFunc
+[       OK ] KernelRegistryTest.GetNonexistentKernelFunc (0 ms)
+[----------] 1 test from KernelRegistryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"KernelRegistryTest.GetNonexistentKernelFunc" end time: Dec 27 22:53 GMT
+"KernelRegistryTest.GetNonexistentKernelFunc" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/96 Testing: KernelRegistryTest.RegisteredKernelAbiVersion
+32/96 Test: KernelRegistryTest.RegisteredKernelAbiVersion
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KernelRegistryTest.RegisteredKernelAbiVersion" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KernelRegistryTest.RegisteredKernelAbiVersion" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KernelRegistryTest.RegisteredKernelAbiVersion
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KernelRegistryTest
+[ RUN      ] KernelRegistryTest.RegisteredKernelAbiVersion
+[       OK ] KernelRegistryTest.RegisteredKernelAbiVersion (0 ms)
+[----------] 1 test from KernelRegistryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"KernelRegistryTest.RegisteredKernelAbiVersion" end time: Dec 27 22:53 GMT
+"KernelRegistryTest.RegisteredKernelAbiVersion" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/96 Testing: KernelRegistryTest.AttentionKernels
+33/96 Test: KernelRegistryTest.AttentionKernels
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KernelRegistryTest.AttentionKernels" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KernelRegistryTest.AttentionKernels" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KernelRegistryTest.AttentionKernels
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KernelRegistryTest
+[ RUN      ] KernelRegistryTest.AttentionKernels
+[       OK ] KernelRegistryTest.AttentionKernels (0 ms)
+[----------] 1 test from KernelRegistryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"KernelRegistryTest.AttentionKernels" end time: Dec 27 22:53 GMT
+"KernelRegistryTest.AttentionKernels" time elapsed: 00:00:00
+----------------------------------------------------------
+
+34/96 Testing: KernelRegistryTest.MLPKernel
+34/96 Test: KernelRegistryTest.MLPKernel
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KernelRegistryTest.MLPKernel" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KernelRegistryTest.MLPKernel" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KernelRegistryTest.MLPKernel
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KernelRegistryTest
+[ RUN      ] KernelRegistryTest.MLPKernel
+[       OK ] KernelRegistryTest.MLPKernel (0 ms)
+[----------] 1 test from KernelRegistryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"KernelRegistryTest.MLPKernel" end time: Dec 27 22:53 GMT
+"KernelRegistryTest.MLPKernel" time elapsed: 00:00:00
+----------------------------------------------------------
+
+35/96 Testing: KernelRegistryTest.SamplingKernel
+35/96 Test: KernelRegistryTest.SamplingKernel
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=KernelRegistryTest.SamplingKernel" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KernelRegistryTest.SamplingKernel" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KernelRegistryTest.SamplingKernel
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KernelRegistryTest
+[ RUN      ] KernelRegistryTest.SamplingKernel
+[       OK ] KernelRegistryTest.SamplingKernel (0 ms)
+[----------] 1 test from KernelRegistryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"KernelRegistryTest.SamplingKernel" end time: Dec 27 22:53 GMT
+"KernelRegistryTest.SamplingKernel" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/96 Testing: RingBufferTest.InitiallyEmpty
+36/96 Test: RingBufferTest.InitiallyEmpty
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RingBufferTest.InitiallyEmpty" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RingBufferTest.InitiallyEmpty" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RingBufferTest.InitiallyEmpty
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBufferTest
+[ RUN      ] RingBufferTest.InitiallyEmpty
+[       OK ] RingBufferTest.InitiallyEmpty (0 ms)
+[----------] 1 test from RingBufferTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RingBufferTest.InitiallyEmpty" end time: Dec 27 22:53 GMT
+"RingBufferTest.InitiallyEmpty" time elapsed: 00:00:00
+----------------------------------------------------------
+
+37/96 Testing: RingBufferTest.PushPop
+37/96 Test: RingBufferTest.PushPop
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RingBufferTest.PushPop" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RingBufferTest.PushPop" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RingBufferTest.PushPop
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBufferTest
+[ RUN      ] RingBufferTest.PushPop
+[       OK ] RingBufferTest.PushPop (0 ms)
+[----------] 1 test from RingBufferTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"RingBufferTest.PushPop" end time: Dec 27 22:53 GMT
+"RingBufferTest.PushPop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/96 Testing: RingBufferTest.PopEmpty
+38/96 Test: RingBufferTest.PopEmpty
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RingBufferTest.PopEmpty" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RingBufferTest.PopEmpty" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RingBufferTest.PopEmpty
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBufferTest
+[ RUN      ] RingBufferTest.PopEmpty
+[       OK ] RingBufferTest.PopEmpty (0 ms)
+[----------] 1 test from RingBufferTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RingBufferTest.PopEmpty" end time: Dec 27 22:53 GMT
+"RingBufferTest.PopEmpty" time elapsed: 00:00:00
+----------------------------------------------------------
+
+39/96 Testing: RingBufferTest.FillBuffer
+39/96 Test: RingBufferTest.FillBuffer
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RingBufferTest.FillBuffer" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RingBufferTest.FillBuffer" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RingBufferTest.FillBuffer
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBufferTest
+[ RUN      ] RingBufferTest.FillBuffer
+[       OK ] RingBufferTest.FillBuffer (0 ms)
+[----------] 1 test from RingBufferTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RingBufferTest.FillBuffer" end time: Dec 27 22:53 GMT
+"RingBufferTest.FillBuffer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+40/96 Testing: RingBufferTest.FIFO
+40/96 Test: RingBufferTest.FIFO
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RingBufferTest.FIFO" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RingBufferTest.FIFO" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RingBufferTest.FIFO
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBufferTest
+[ RUN      ] RingBufferTest.FIFO
+[       OK ] RingBufferTest.FIFO (0 ms)
+[----------] 1 test from RingBufferTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RingBufferTest.FIFO" end time: Dec 27 22:53 GMT
+"RingBufferTest.FIFO" time elapsed: 00:00:00
+----------------------------------------------------------
+
+41/96 Testing: RingBufferTest.Wraparound
+41/96 Test: RingBufferTest.Wraparound
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RingBufferTest.Wraparound" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RingBufferTest.Wraparound" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RingBufferTest.Wraparound
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBufferTest
+[ RUN      ] RingBufferTest.Wraparound
+[       OK ] RingBufferTest.Wraparound (0 ms)
+[----------] 1 test from RingBufferTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RingBufferTest.Wraparound" end time: Dec 27 22:53 GMT
+"RingBufferTest.Wraparound" time elapsed: 00:00:00
+----------------------------------------------------------
+
+42/96 Testing: RingBufferTest.OversizedData
+42/96 Test: RingBufferTest.OversizedData
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RingBufferTest.OversizedData" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RingBufferTest.OversizedData" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RingBufferTest.OversizedData
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBufferTest
+[ RUN      ] RingBufferTest.OversizedData
+[       OK ] RingBufferTest.OversizedData (0 ms)
+[----------] 1 test from RingBufferTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RingBufferTest.OversizedData" end time: Dec 27 22:53 GMT
+"RingBufferTest.OversizedData" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/96 Testing: RingBufferTest.MemorySize
+43/96 Test: RingBufferTest.MemorySize
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RingBufferTest.MemorySize" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RingBufferTest.MemorySize" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RingBufferTest.MemorySize
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBufferTest
+[ RUN      ] RingBufferTest.MemorySize
+[       OK ] RingBufferTest.MemorySize (0 ms)
+[----------] 1 test from RingBufferTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RingBufferTest.MemorySize" end time: Dec 27 22:53 GMT
+"RingBufferTest.MemorySize" time elapsed: 00:00:00
+----------------------------------------------------------
+
+44/96 Testing: RingBufferTest.ConcurrentPushPop
+44/96 Test: RingBufferTest.ConcurrentPushPop
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=RingBufferTest.ConcurrentPushPop" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RingBufferTest.ConcurrentPushPop" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RingBufferTest.ConcurrentPushPop
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RingBufferTest
+[ RUN      ] RingBufferTest.ConcurrentPushPop
+[       OK ] RingBufferTest.ConcurrentPushPop (0 ms)
+[----------] 1 test from RingBufferTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RingBufferTest.ConcurrentPushPop" end time: Dec 27 22:53 GMT
+"RingBufferTest.ConcurrentPushPop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+45/96 Testing: SafetensorsTest.OpenValidFile
+45/96 Test: SafetensorsTest.OpenValidFile
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=SafetensorsTest.OpenValidFile" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SafetensorsTest.OpenValidFile" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SafetensorsTest.OpenValidFile
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SafetensorsTest
+[ RUN      ] SafetensorsTest.OpenValidFile
+[       OK ] SafetensorsTest.OpenValidFile (0 ms)
+[----------] 1 test from SafetensorsTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SafetensorsTest.OpenValidFile" end time: Dec 27 22:53 GMT
+"SafetensorsTest.OpenValidFile" time elapsed: 00:00:00
+----------------------------------------------------------
+
+46/96 Testing: SafetensorsTest.OpenNonexistentFile
+46/96 Test: SafetensorsTest.OpenNonexistentFile
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=SafetensorsTest.OpenNonexistentFile" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SafetensorsTest.OpenNonexistentFile" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SafetensorsTest.OpenNonexistentFile
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SafetensorsTest
+[ RUN      ] SafetensorsTest.OpenNonexistentFile
+[       OK ] SafetensorsTest.OpenNonexistentFile (0 ms)
+[----------] 1 test from SafetensorsTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SafetensorsTest.OpenNonexistentFile" end time: Dec 27 22:53 GMT
+"SafetensorsTest.OpenNonexistentFile" time elapsed: 00:00:00
+----------------------------------------------------------
+
+47/96 Testing: SafetensorsTest.GetTensorNames
+47/96 Test: SafetensorsTest.GetTensorNames
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=SafetensorsTest.GetTensorNames" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SafetensorsTest.GetTensorNames" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SafetensorsTest.GetTensorNames
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SafetensorsTest
+[ RUN      ] SafetensorsTest.GetTensorNames
+[       OK ] SafetensorsTest.GetTensorNames (0 ms)
+[----------] 1 test from SafetensorsTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SafetensorsTest.GetTensorNames" end time: Dec 27 22:53 GMT
+"SafetensorsTest.GetTensorNames" time elapsed: 00:00:00
+----------------------------------------------------------
+
+48/96 Testing: SafetensorsTest.GetTensorInfo
+48/96 Test: SafetensorsTest.GetTensorInfo
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=SafetensorsTest.GetTensorInfo" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SafetensorsTest.GetTensorInfo" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SafetensorsTest.GetTensorInfo
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SafetensorsTest
+[ RUN      ] SafetensorsTest.GetTensorInfo
+[       OK ] SafetensorsTest.GetTensorInfo (0 ms)
+[----------] 1 test from SafetensorsTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SafetensorsTest.GetTensorInfo" end time: Dec 27 22:53 GMT
+"SafetensorsTest.GetTensorInfo" time elapsed: 00:00:00
+----------------------------------------------------------
+
+49/96 Testing: SafetensorsTest.GetTensorInfoNonexistent
+49/96 Test: SafetensorsTest.GetTensorInfoNonexistent
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=SafetensorsTest.GetTensorInfoNonexistent" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SafetensorsTest.GetTensorInfoNonexistent" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SafetensorsTest.GetTensorInfoNonexistent
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SafetensorsTest
+[ RUN      ] SafetensorsTest.GetTensorInfoNonexistent
+[       OK ] SafetensorsTest.GetTensorInfoNonexistent (0 ms)
+[----------] 1 test from SafetensorsTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SafetensorsTest.GetTensorInfoNonexistent" end time: Dec 27 22:53 GMT
+"SafetensorsTest.GetTensorInfoNonexistent" time elapsed: 00:00:00
+----------------------------------------------------------
+
+50/96 Testing: SafetensorsTest.GetTensorData
+50/96 Test: SafetensorsTest.GetTensorData
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=SafetensorsTest.GetTensorData" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SafetensorsTest.GetTensorData" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SafetensorsTest.GetTensorData
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SafetensorsTest
+[ RUN      ] SafetensorsTest.GetTensorData
+[       OK ] SafetensorsTest.GetTensorData (0 ms)
+[----------] 1 test from SafetensorsTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SafetensorsTest.GetTensorData" end time: Dec 27 22:53 GMT
+"SafetensorsTest.GetTensorData" time elapsed: 00:00:00
+----------------------------------------------------------
+
+51/96 Testing: SafetensorsTest.DtypeSizes
+51/96 Test: SafetensorsTest.DtypeSizes
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=SafetensorsTest.DtypeSizes" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SafetensorsTest.DtypeSizes" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SafetensorsTest.DtypeSizes
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SafetensorsTest
+[ RUN      ] SafetensorsTest.DtypeSizes
+[       OK ] SafetensorsTest.DtypeSizes (0 ms)
+[----------] 1 test from SafetensorsTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SafetensorsTest.DtypeSizes" end time: Dec 27 22:53 GMT
+"SafetensorsTest.DtypeSizes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+52/96 Testing: SafetensorsTest.ParseDtype
+52/96 Test: SafetensorsTest.ParseDtype
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=SafetensorsTest.ParseDtype" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SafetensorsTest.ParseDtype" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SafetensorsTest.ParseDtype
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SafetensorsTest
+[ RUN      ] SafetensorsTest.ParseDtype
+[       OK ] SafetensorsTest.ParseDtype (0 ms)
+[----------] 1 test from SafetensorsTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SafetensorsTest.ParseDtype" end time: Dec 27 22:53 GMT
+"SafetensorsTest.ParseDtype" time elapsed: 00:00:00
+----------------------------------------------------------
+
+53/96 Testing: WeightLoaderTest.LoadFile
+53/96 Test: WeightLoaderTest.LoadFile
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=WeightLoaderTest.LoadFile" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"WeightLoaderTest.LoadFile" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = WeightLoaderTest.LoadFile
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from WeightLoaderTest
+[ RUN      ] WeightLoaderTest.LoadFile
+[       OK ] WeightLoaderTest.LoadFile (0 ms)
+[----------] 1 test from WeightLoaderTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"WeightLoaderTest.LoadFile" end time: Dec 27 22:53 GMT
+"WeightLoaderTest.LoadFile" time elapsed: 00:00:00
+----------------------------------------------------------
+
+54/96 Testing: WeightLoaderTest.GetWeight
+54/96 Test: WeightLoaderTest.GetWeight
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=WeightLoaderTest.GetWeight" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"WeightLoaderTest.GetWeight" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = WeightLoaderTest.GetWeight
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from WeightLoaderTest
+[ RUN      ] WeightLoaderTest.GetWeight
+[       OK ] WeightLoaderTest.GetWeight (0 ms)
+[----------] 1 test from WeightLoaderTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"WeightLoaderTest.GetWeight" end time: Dec 27 22:53 GMT
+"WeightLoaderTest.GetWeight" time elapsed: 00:00:00
+----------------------------------------------------------
+
+55/96 Testing: WeightLoaderTest.GetWeightNames
+55/96 Test: WeightLoaderTest.GetWeightNames
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=WeightLoaderTest.GetWeightNames" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"WeightLoaderTest.GetWeightNames" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = WeightLoaderTest.GetWeightNames
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from WeightLoaderTest
+[ RUN      ] WeightLoaderTest.GetWeightNames
+[       OK ] WeightLoaderTest.GetWeightNames (0 ms)
+[----------] 1 test from WeightLoaderTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"WeightLoaderTest.GetWeightNames" end time: Dec 27 22:53 GMT
+"WeightLoaderTest.GetWeightNames" time elapsed: 00:00:00
+----------------------------------------------------------
+
+56/96 Testing: WeightLoaderTest.TotalSize
+56/96 Test: WeightLoaderTest.TotalSize
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=WeightLoaderTest.TotalSize" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"WeightLoaderTest.TotalSize" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = WeightLoaderTest.TotalSize
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from WeightLoaderTest
+[ RUN      ] WeightLoaderTest.TotalSize
+[       OK ] WeightLoaderTest.TotalSize (0 ms)
+[----------] 1 test from WeightLoaderTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"WeightLoaderTest.TotalSize" end time: Dec 27 22:53 GMT
+"WeightLoaderTest.TotalSize" time elapsed: 00:00:00
+----------------------------------------------------------
+
+57/96 Testing: MultiTensorTest.ParseMultipleTensors
+57/96 Test: MultiTensorTest.ParseMultipleTensors
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=MultiTensorTest.ParseMultipleTensors" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"MultiTensorTest.ParseMultipleTensors" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = MultiTensorTest.ParseMultipleTensors
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MultiTensorTest
+[ RUN      ] MultiTensorTest.ParseMultipleTensors
+[       OK ] MultiTensorTest.ParseMultipleTensors (0 ms)
+[----------] 1 test from MultiTensorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"MultiTensorTest.ParseMultipleTensors" end time: Dec 27 22:53 GMT
+"MultiTensorTest.ParseMultipleTensors" time elapsed: 00:00:00
+----------------------------------------------------------
+
+58/96 Testing: MultiTensorTest.LoadMultipleTensors
+58/96 Test: MultiTensorTest.LoadMultipleTensors
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=MultiTensorTest.LoadMultipleTensors" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"MultiTensorTest.LoadMultipleTensors" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = MultiTensorTest.LoadMultipleTensors
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MultiTensorTest
+[ RUN      ] MultiTensorTest.LoadMultipleTensors
+[       OK ] MultiTensorTest.LoadMultipleTensors (0 ms)
+[----------] 1 test from MultiTensorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"MultiTensorTest.LoadMultipleTensors" end time: Dec 27 22:53 GMT
+"MultiTensorTest.LoadMultipleTensors" time elapsed: 00:00:00
+----------------------------------------------------------
+
+59/96 Testing: TokenizerTest.LoadTokenizer
+59/96 Test: TokenizerTest.LoadTokenizer
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=TokenizerTest.LoadTokenizer" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"TokenizerTest.LoadTokenizer" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = TokenizerTest.LoadTokenizer
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TokenizerTest
+[ RUN      ] TokenizerTest.LoadTokenizer
+[       OK ] TokenizerTest.LoadTokenizer (0 ms)
+[----------] 1 test from TokenizerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"TokenizerTest.LoadTokenizer" end time: Dec 27 22:53 GMT
+"TokenizerTest.LoadTokenizer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+60/96 Testing: TokenizerTest.LoadNonexistentFile
+60/96 Test: TokenizerTest.LoadNonexistentFile
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=TokenizerTest.LoadNonexistentFile" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"TokenizerTest.LoadNonexistentFile" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = TokenizerTest.LoadNonexistentFile
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TokenizerTest
+[ RUN      ] TokenizerTest.LoadNonexistentFile
+[       OK ] TokenizerTest.LoadNonexistentFile (0 ms)
+[----------] 1 test from TokenizerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"TokenizerTest.LoadNonexistentFile" end time: Dec 27 22:53 GMT
+"TokenizerTest.LoadNonexistentFile" time elapsed: 00:00:00
+----------------------------------------------------------
+
+61/96 Testing: TokenizerTest.SpecialTokenIds
+61/96 Test: TokenizerTest.SpecialTokenIds
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=TokenizerTest.SpecialTokenIds" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"TokenizerTest.SpecialTokenIds" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = TokenizerTest.SpecialTokenIds
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TokenizerTest
+[ RUN      ] TokenizerTest.SpecialTokenIds
+[       OK ] TokenizerTest.SpecialTokenIds (0 ms)
+[----------] 1 test from TokenizerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"TokenizerTest.SpecialTokenIds" end time: Dec 27 22:53 GMT
+"TokenizerTest.SpecialTokenIds" time elapsed: 00:00:00
+----------------------------------------------------------
+
+62/96 Testing: TokenizerTest.EncodeSimple
+62/96 Test: TokenizerTest.EncodeSimple
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=TokenizerTest.EncodeSimple" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"TokenizerTest.EncodeSimple" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = TokenizerTest.EncodeSimple
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TokenizerTest
+[ RUN      ] TokenizerTest.EncodeSimple
+[       OK ] TokenizerTest.EncodeSimple (0 ms)
+[----------] 1 test from TokenizerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"TokenizerTest.EncodeSimple" end time: Dec 27 22:53 GMT
+"TokenizerTest.EncodeSimple" time elapsed: 00:00:00
+----------------------------------------------------------
+
+63/96 Testing: TokenizerTest.EncodeWithoutSpecialTokens
+63/96 Test: TokenizerTest.EncodeWithoutSpecialTokens
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=TokenizerTest.EncodeWithoutSpecialTokens" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"TokenizerTest.EncodeWithoutSpecialTokens" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = TokenizerTest.EncodeWithoutSpecialTokens
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TokenizerTest
+[ RUN      ] TokenizerTest.EncodeWithoutSpecialTokens
+[       OK ] TokenizerTest.EncodeWithoutSpecialTokens (0 ms)
+[----------] 1 test from TokenizerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"TokenizerTest.EncodeWithoutSpecialTokens" end time: Dec 27 22:53 GMT
+"TokenizerTest.EncodeWithoutSpecialTokens" time elapsed: 00:00:00
+----------------------------------------------------------
+
+64/96 Testing: TokenizerTest.DecodeEmpty
+64/96 Test: TokenizerTest.DecodeEmpty
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=TokenizerTest.DecodeEmpty" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"TokenizerTest.DecodeEmpty" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = TokenizerTest.DecodeEmpty
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TokenizerTest
+[ RUN      ] TokenizerTest.DecodeEmpty
+[       OK ] TokenizerTest.DecodeEmpty (0 ms)
+[----------] 1 test from TokenizerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"TokenizerTest.DecodeEmpty" end time: Dec 27 22:53 GMT
+"TokenizerTest.DecodeEmpty" time elapsed: 00:00:00
+----------------------------------------------------------
+
+65/96 Testing: TokenizerTest.DecodeSkipSpecial
+65/96 Test: TokenizerTest.DecodeSkipSpecial
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=TokenizerTest.DecodeSkipSpecial" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"TokenizerTest.DecodeSkipSpecial" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = TokenizerTest.DecodeSkipSpecial
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TokenizerTest
+[ RUN      ] TokenizerTest.DecodeSkipSpecial
+[       OK ] TokenizerTest.DecodeSkipSpecial (0 ms)
+[----------] 1 test from TokenizerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"TokenizerTest.DecodeSkipSpecial" end time: Dec 27 22:53 GMT
+"TokenizerTest.DecodeSkipSpecial" time elapsed: 00:00:00
+----------------------------------------------------------
+
+66/96 Testing: TokenizerTest.CreateTokenizerFromPath
+66/96 Test: TokenizerTest.CreateTokenizerFromPath
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=TokenizerTest.CreateTokenizerFromPath" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"TokenizerTest.CreateTokenizerFromPath" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = TokenizerTest.CreateTokenizerFromPath
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TokenizerTest
+[ RUN      ] TokenizerTest.CreateTokenizerFromPath
+[       OK ] TokenizerTest.CreateTokenizerFromPath (0 ms)
+[----------] 1 test from TokenizerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"TokenizerTest.CreateTokenizerFromPath" end time: Dec 27 22:53 GMT
+"TokenizerTest.CreateTokenizerFromPath" time elapsed: 00:00:00
+----------------------------------------------------------
+
+67/96 Testing: TokenizerTest.CreateTokenizerNonexistent
+67/96 Test: TokenizerTest.CreateTokenizerNonexistent
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=TokenizerTest.CreateTokenizerNonexistent" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"TokenizerTest.CreateTokenizerNonexistent" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = TokenizerTest.CreateTokenizerNonexistent
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TokenizerTest
+[ RUN      ] TokenizerTest.CreateTokenizerNonexistent
+[       OK ] TokenizerTest.CreateTokenizerNonexistent (0 ms)
+[----------] 1 test from TokenizerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"TokenizerTest.CreateTokenizerNonexistent" end time: Dec 27 22:53 GMT
+"TokenizerTest.CreateTokenizerNonexistent" time elapsed: 00:00:00
+----------------------------------------------------------
+
+68/96 Testing: SentencePieceTest.LoadPlaceholder
+68/96 Test: SentencePieceTest.LoadPlaceholder
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=SentencePieceTest.LoadPlaceholder" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SentencePieceTest.LoadPlaceholder" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SentencePieceTest.LoadPlaceholder
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SentencePieceTest
+[ RUN      ] SentencePieceTest.LoadPlaceholder
+[       OK ] SentencePieceTest.LoadPlaceholder (0 ms)
+[----------] 1 test from SentencePieceTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SentencePieceTest.LoadPlaceholder" end time: Dec 27 22:53 GMT
+"SentencePieceTest.LoadPlaceholder" time elapsed: 00:00:00
+----------------------------------------------------------
+
+69/96 Testing: SentencePieceTest.EncodePlaceholder
+69/96 Test: SentencePieceTest.EncodePlaceholder
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=SentencePieceTest.EncodePlaceholder" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SentencePieceTest.EncodePlaceholder" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SentencePieceTest.EncodePlaceholder
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SentencePieceTest
+[ RUN      ] SentencePieceTest.EncodePlaceholder
+[       OK ] SentencePieceTest.EncodePlaceholder (0 ms)
+[----------] 1 test from SentencePieceTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SentencePieceTest.EncodePlaceholder" end time: Dec 27 22:53 GMT
+"SentencePieceTest.EncodePlaceholder" time elapsed: 00:00:00
+----------------------------------------------------------
+
+70/96 Testing: SentencePieceTest.DecodePlaceholder
+70/96 Test: SentencePieceTest.DecodePlaceholder
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests" "--gtest_filter=SentencePieceTest.DecodePlaceholder" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SentencePieceTest.DecodePlaceholder" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SentencePieceTest.DecodePlaceholder
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SentencePieceTest
+[ RUN      ] SentencePieceTest.DecodePlaceholder
+[       OK ] SentencePieceTest.DecodePlaceholder (0 ms)
+[----------] 1 test from SentencePieceTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SentencePieceTest.DecodePlaceholder" end time: Dec 27 22:53 GMT
+"SentencePieceTest.DecodePlaceholder" time elapsed: 00:00:00
+----------------------------------------------------------
+
+71/96 Testing: RuntimeIntegrationTest.StartStop
+71/96 Test: RuntimeIntegrationTest.StartStop
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=RuntimeIntegrationTest.StartStop" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RuntimeIntegrationTest.StartStop" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RuntimeIntegrationTest.StartStop
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RuntimeIntegrationTest
+[ RUN      ] RuntimeIntegrationTest.StartStop
+[       OK ] RuntimeIntegrationTest.StartStop (101 ms)
+[----------] 1 test from RuntimeIntegrationTest (101 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (101 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"RuntimeIntegrationTest.StartStop" end time: Dec 27 22:53 GMT
+"RuntimeIntegrationTest.StartStop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+72/96 Testing: RuntimeIntegrationTest.SingleRequest
+72/96 Test: RuntimeIntegrationTest.SingleRequest
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=RuntimeIntegrationTest.SingleRequest" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RuntimeIntegrationTest.SingleRequest" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RuntimeIntegrationTest.SingleRequest
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RuntimeIntegrationTest
+[ RUN      ] RuntimeIntegrationTest.SingleRequest
+[       OK ] RuntimeIntegrationTest.SingleRequest (111 ms)
+[----------] 1 test from RuntimeIntegrationTest (111 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (111 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Passed.
+"RuntimeIntegrationTest.SingleRequest" end time: Dec 27 22:53 GMT
+"RuntimeIntegrationTest.SingleRequest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+73/96 Testing: RuntimeIntegrationTest.StreamingRequest
+73/96 Test: RuntimeIntegrationTest.StreamingRequest
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=RuntimeIntegrationTest.StreamingRequest" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RuntimeIntegrationTest.StreamingRequest" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RuntimeIntegrationTest.StreamingRequest
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RuntimeIntegrationTest
+[ RUN      ] RuntimeIntegrationTest.StreamingRequest
+[       OK ] RuntimeIntegrationTest.StreamingRequest (70 ms)
+[----------] 1 test from RuntimeIntegrationTest (70 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (70 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"RuntimeIntegrationTest.StreamingRequest" end time: Dec 27 22:53 GMT
+"RuntimeIntegrationTest.StreamingRequest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+74/96 Testing: RuntimeIntegrationTest.CancelRequest
+74/96 Test: RuntimeIntegrationTest.CancelRequest
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=RuntimeIntegrationTest.CancelRequest" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RuntimeIntegrationTest.CancelRequest" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RuntimeIntegrationTest.CancelRequest
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RuntimeIntegrationTest
+[ RUN      ] RuntimeIntegrationTest.CancelRequest
+[       OK ] RuntimeIntegrationTest.CancelRequest (10 ms)
+[----------] 1 test from RuntimeIntegrationTest (10 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (10 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"RuntimeIntegrationTest.CancelRequest" end time: Dec 27 22:53 GMT
+"RuntimeIntegrationTest.CancelRequest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+75/96 Testing: RuntimeIntegrationTest.ConcurrentRequests
+75/96 Test: RuntimeIntegrationTest.ConcurrentRequests
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=RuntimeIntegrationTest.ConcurrentRequests" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"RuntimeIntegrationTest.ConcurrentRequests" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = RuntimeIntegrationTest.ConcurrentRequests
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RuntimeIntegrationTest
+[ RUN      ] RuntimeIntegrationTest.ConcurrentRequests
+[       OK ] RuntimeIntegrationTest.ConcurrentRequests (151 ms)
+[----------] 1 test from RuntimeIntegrationTest (151 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (151 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"RuntimeIntegrationTest.ConcurrentRequests" end time: Dec 27 22:53 GMT
+"RuntimeIntegrationTest.ConcurrentRequests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+76/96 Testing: SchedulerIntegrationTest.AddRequest
+76/96 Test: SchedulerIntegrationTest.AddRequest
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=SchedulerIntegrationTest.AddRequest" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SchedulerIntegrationTest.AddRequest" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SchedulerIntegrationTest.AddRequest
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SchedulerIntegrationTest
+[ RUN      ] SchedulerIntegrationTest.AddRequest
+[       OK ] SchedulerIntegrationTest.AddRequest (0 ms)
+[----------] 1 test from SchedulerIntegrationTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SchedulerIntegrationTest.AddRequest" end time: Dec 27 22:53 GMT
+"SchedulerIntegrationTest.AddRequest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+77/96 Testing: SchedulerIntegrationTest.ScheduleBatch
+77/96 Test: SchedulerIntegrationTest.ScheduleBatch
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=SchedulerIntegrationTest.ScheduleBatch" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SchedulerIntegrationTest.ScheduleBatch" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SchedulerIntegrationTest.ScheduleBatch
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SchedulerIntegrationTest
+[ RUN      ] SchedulerIntegrationTest.ScheduleBatch
+[       OK ] SchedulerIntegrationTest.ScheduleBatch (0 ms)
+[----------] 1 test from SchedulerIntegrationTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SchedulerIntegrationTest.ScheduleBatch" end time: Dec 27 22:53 GMT
+"SchedulerIntegrationTest.ScheduleBatch" time elapsed: 00:00:00
+----------------------------------------------------------
+
+78/96 Testing: SchedulerIntegrationTest.CompleteBatch
+78/96 Test: SchedulerIntegrationTest.CompleteBatch
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=SchedulerIntegrationTest.CompleteBatch" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SchedulerIntegrationTest.CompleteBatch" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SchedulerIntegrationTest.CompleteBatch
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SchedulerIntegrationTest
+[ RUN      ] SchedulerIntegrationTest.CompleteBatch
+[       OK ] SchedulerIntegrationTest.CompleteBatch (0 ms)
+[----------] 1 test from SchedulerIntegrationTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SchedulerIntegrationTest.CompleteBatch" end time: Dec 27 22:53 GMT
+"SchedulerIntegrationTest.CompleteBatch" time elapsed: 00:00:00
+----------------------------------------------------------
+
+79/96 Testing: SchedulerIntegrationTest.KVPageManagement
+79/96 Test: SchedulerIntegrationTest.KVPageManagement
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=SchedulerIntegrationTest.KVPageManagement" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SchedulerIntegrationTest.KVPageManagement" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SchedulerIntegrationTest.KVPageManagement
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SchedulerIntegrationTest
+[ RUN      ] SchedulerIntegrationTest.KVPageManagement
+[       OK ] SchedulerIntegrationTest.KVPageManagement (0 ms)
+[----------] 1 test from SchedulerIntegrationTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SchedulerIntegrationTest.KVPageManagement" end time: Dec 27 22:53 GMT
+"SchedulerIntegrationTest.KVPageManagement" time elapsed: 00:00:00
+----------------------------------------------------------
+
+80/96 Testing: LRUEvictionTest.EvictionTriggered
+80/96 Test: LRUEvictionTest.EvictionTriggered
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=LRUEvictionTest.EvictionTriggered" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"LRUEvictionTest.EvictionTriggered" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = LRUEvictionTest.EvictionTriggered
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LRUEvictionTest
+[ RUN      ] LRUEvictionTest.EvictionTriggered
+[       OK ] LRUEvictionTest.EvictionTriggered (0 ms)
+[----------] 1 test from LRUEvictionTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"LRUEvictionTest.EvictionTriggered" end time: Dec 27 22:53 GMT
+"LRUEvictionTest.EvictionTriggered" time elapsed: 00:00:00
+----------------------------------------------------------
+
+81/96 Testing: LRUEvictionTest.StatsTrackEvictions
+81/96 Test: LRUEvictionTest.StatsTrackEvictions
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=LRUEvictionTest.StatsTrackEvictions" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"LRUEvictionTest.StatsTrackEvictions" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = LRUEvictionTest.StatsTrackEvictions
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LRUEvictionTest
+[ RUN      ] LRUEvictionTest.StatsTrackEvictions
+[       OK ] LRUEvictionTest.StatsTrackEvictions (0 ms)
+[----------] 1 test from LRUEvictionTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"LRUEvictionTest.StatsTrackEvictions" end time: Dec 27 22:53 GMT
+"LRUEvictionTest.StatsTrackEvictions" time elapsed: 00:00:00
+----------------------------------------------------------
+
+82/96 Testing: AdapterIntegrationTest.GetSpec
+82/96 Test: AdapterIntegrationTest.GetSpec
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=AdapterIntegrationTest.GetSpec" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AdapterIntegrationTest.GetSpec" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AdapterIntegrationTest.GetSpec
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AdapterIntegrationTest
+[ RUN      ] AdapterIntegrationTest.GetSpec
+[       OK ] AdapterIntegrationTest.GetSpec (0 ms)
+[----------] 1 test from AdapterIntegrationTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AdapterIntegrationTest.GetSpec" end time: Dec 27 22:53 GMT
+"AdapterIntegrationTest.GetSpec" time elapsed: 00:00:00
+----------------------------------------------------------
+
+83/96 Testing: AdapterIntegrationTest.GetShapeClasses
+83/96 Test: AdapterIntegrationTest.GetShapeClasses
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=AdapterIntegrationTest.GetShapeClasses" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AdapterIntegrationTest.GetShapeClasses" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AdapterIntegrationTest.GetShapeClasses
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AdapterIntegrationTest
+[ RUN      ] AdapterIntegrationTest.GetShapeClasses
+[       OK ] AdapterIntegrationTest.GetShapeClasses (0 ms)
+[----------] 1 test from AdapterIntegrationTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AdapterIntegrationTest.GetShapeClasses" end time: Dec 27 22:53 GMT
+"AdapterIntegrationTest.GetShapeClasses" time elapsed: 00:00:00
+----------------------------------------------------------
+
+84/96 Testing: AdapterIntegrationTest.GetPlan
+84/96 Test: AdapterIntegrationTest.GetPlan
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=AdapterIntegrationTest.GetPlan" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AdapterIntegrationTest.GetPlan" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AdapterIntegrationTest.GetPlan
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AdapterIntegrationTest
+[ RUN      ] AdapterIntegrationTest.GetPlan
+[       OK ] AdapterIntegrationTest.GetPlan (0 ms)
+[----------] 1 test from AdapterIntegrationTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AdapterIntegrationTest.GetPlan" end time: Dec 27 22:53 GMT
+"AdapterIntegrationTest.GetPlan" time elapsed: 00:00:00
+----------------------------------------------------------
+
+85/96 Testing: AdapterIntegrationTest.Tokenize
+85/96 Test: AdapterIntegrationTest.Tokenize
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=AdapterIntegrationTest.Tokenize" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AdapterIntegrationTest.Tokenize" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AdapterIntegrationTest.Tokenize
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AdapterIntegrationTest
+[ RUN      ] AdapterIntegrationTest.Tokenize
+[       OK ] AdapterIntegrationTest.Tokenize (0 ms)
+[----------] 1 test from AdapterIntegrationTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AdapterIntegrationTest.Tokenize" end time: Dec 27 22:53 GMT
+"AdapterIntegrationTest.Tokenize" time elapsed: 00:00:00
+----------------------------------------------------------
+
+86/96 Testing: AdapterIntegrationTest.Detokenize
+86/96 Test: AdapterIntegrationTest.Detokenize
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=AdapterIntegrationTest.Detokenize" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AdapterIntegrationTest.Detokenize" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AdapterIntegrationTest.Detokenize
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AdapterIntegrationTest
+[ RUN      ] AdapterIntegrationTest.Detokenize
+[       OK ] AdapterIntegrationTest.Detokenize (0 ms)
+[----------] 1 test from AdapterIntegrationTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AdapterIntegrationTest.Detokenize" end time: Dec 27 22:53 GMT
+"AdapterIntegrationTest.Detokenize" time elapsed: 00:00:00
+----------------------------------------------------------
+
+87/96 Testing: EndToEndInferenceTest.BasicInference
+87/96 Test: EndToEndInferenceTest.BasicInference
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=EndToEndInferenceTest.BasicInference" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"EndToEndInferenceTest.BasicInference" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = EndToEndInferenceTest.BasicInference
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from EndToEndInferenceTest
+[ RUN      ] EndToEndInferenceTest.BasicInference
+[       OK ] EndToEndInferenceTest.BasicInference (60 ms)
+[----------] 1 test from EndToEndInferenceTest (60 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (60 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"EndToEndInferenceTest.BasicInference" end time: Dec 27 22:53 GMT
+"EndToEndInferenceTest.BasicInference" time elapsed: 00:00:00
+----------------------------------------------------------
+
+88/96 Testing: EndToEndInferenceTest.StreamingInference
+88/96 Test: EndToEndInferenceTest.StreamingInference
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=EndToEndInferenceTest.StreamingInference" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"EndToEndInferenceTest.StreamingInference" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = EndToEndInferenceTest.StreamingInference
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from EndToEndInferenceTest
+[ RUN      ] EndToEndInferenceTest.StreamingInference
+[       OK ] EndToEndInferenceTest.StreamingInference (111 ms)
+[----------] 1 test from EndToEndInferenceTest (111 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (111 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Passed.
+"EndToEndInferenceTest.StreamingInference" end time: Dec 27 22:53 GMT
+"EndToEndInferenceTest.StreamingInference" time elapsed: 00:00:00
+----------------------------------------------------------
+
+89/96 Testing: EndToEndInferenceTest.BatchedInference
+89/96 Test: EndToEndInferenceTest.BatchedInference
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=EndToEndInferenceTest.BatchedInference" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"EndToEndInferenceTest.BatchedInference" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = EndToEndInferenceTest.BatchedInference
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from EndToEndInferenceTest
+[ RUN      ] EndToEndInferenceTest.BatchedInference
+[       OK ] EndToEndInferenceTest.BatchedInference (70 ms)
+[----------] 1 test from EndToEndInferenceTest (70 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (70 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"EndToEndInferenceTest.BatchedInference" end time: Dec 27 22:53 GMT
+"EndToEndInferenceTest.BatchedInference" time elapsed: 00:00:00
+----------------------------------------------------------
+
+90/96 Testing: EndToEndInferenceTest.CancelledInference
+90/96 Test: EndToEndInferenceTest.CancelledInference
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=EndToEndInferenceTest.CancelledInference" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"EndToEndInferenceTest.CancelledInference" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = EndToEndInferenceTest.CancelledInference
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from EndToEndInferenceTest
+[ RUN      ] EndToEndInferenceTest.CancelledInference
+[       OK ] EndToEndInferenceTest.CancelledInference (30 ms)
+[----------] 1 test from EndToEndInferenceTest (30 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (30 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"EndToEndInferenceTest.CancelledInference" end time: Dec 27 22:53 GMT
+"EndToEndInferenceTest.CancelledInference" time elapsed: 00:00:00
+----------------------------------------------------------
+
+91/96 Testing: SchedulerE2ETest.FullInferenceLoop
+91/96 Test: SchedulerE2ETest.FullInferenceLoop
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=SchedulerE2ETest.FullInferenceLoop" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SchedulerE2ETest.FullInferenceLoop" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SchedulerE2ETest.FullInferenceLoop
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SchedulerE2ETest
+[ RUN      ] SchedulerE2ETest.FullInferenceLoop
+[       OK ] SchedulerE2ETest.FullInferenceLoop (0 ms)
+[----------] 1 test from SchedulerE2ETest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SchedulerE2ETest.FullInferenceLoop" end time: Dec 27 22:53 GMT
+"SchedulerE2ETest.FullInferenceLoop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+92/96 Testing: SchedulerE2ETest.MemoryPressure
+92/96 Test: SchedulerE2ETest.MemoryPressure
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=SchedulerE2ETest.MemoryPressure" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"SchedulerE2ETest.MemoryPressure" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = SchedulerE2ETest.MemoryPressure
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SchedulerE2ETest
+[ RUN      ] SchedulerE2ETest.MemoryPressure
+[       OK ] SchedulerE2ETest.MemoryPressure (0 ms)
+[----------] 1 test from SchedulerE2ETest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SchedulerE2ETest.MemoryPressure" end time: Dec 27 22:53 GMT
+"SchedulerE2ETest.MemoryPressure" time elapsed: 00:00:00
+----------------------------------------------------------
+
+93/96 Testing: AdapterE2ETest.TokenizationRoundTrip
+93/96 Test: AdapterE2ETest.TokenizationRoundTrip
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=AdapterE2ETest.TokenizationRoundTrip" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AdapterE2ETest.TokenizationRoundTrip" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AdapterE2ETest.TokenizationRoundTrip
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AdapterE2ETest
+[ RUN      ] AdapterE2ETest.TokenizationRoundTrip
+[       OK ] AdapterE2ETest.TokenizationRoundTrip (0 ms)
+[----------] 1 test from AdapterE2ETest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AdapterE2ETest.TokenizationRoundTrip" end time: Dec 27 22:53 GMT
+"AdapterE2ETest.TokenizationRoundTrip" time elapsed: 00:00:00
+----------------------------------------------------------
+
+94/96 Testing: AdapterE2ETest.ExecutionPlan
+94/96 Test: AdapterE2ETest.ExecutionPlan
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=AdapterE2ETest.ExecutionPlan" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"AdapterE2ETest.ExecutionPlan" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = AdapterE2ETest.ExecutionPlan
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AdapterE2ETest
+[ RUN      ] AdapterE2ETest.ExecutionPlan
+[       OK ] AdapterE2ETest.ExecutionPlan (0 ms)
+[----------] 1 test from AdapterE2ETest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AdapterE2ETest.ExecutionPlan" end time: Dec 27 22:53 GMT
+"AdapterE2ETest.ExecutionPlan" time elapsed: 00:00:00
+----------------------------------------------------------
+
+95/96 Testing: KernelRegistryE2ETest.AllKernelsRegistered
+95/96 Test: KernelRegistryE2ETest.AllKernelsRegistered
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=KernelRegistryE2ETest.AllKernelsRegistered" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KernelRegistryE2ETest.AllKernelsRegistered" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KernelRegistryE2ETest.AllKernelsRegistered
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KernelRegistryE2ETest
+[ RUN      ] KernelRegistryE2ETest.AllKernelsRegistered
+[       OK ] KernelRegistryE2ETest.AllKernelsRegistered (0 ms)
+[----------] 1 test from KernelRegistryE2ETest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"KernelRegistryE2ETest.AllKernelsRegistered" end time: Dec 27 22:53 GMT
+"KernelRegistryE2ETest.AllKernelsRegistered" time elapsed: 00:00:00
+----------------------------------------------------------
+
+96/96 Testing: KernelRegistryE2ETest.KernelDescriptors
+96/96 Test: KernelRegistryE2ETest.KernelDescriptors
+Command: "/home/dipankar/Code/gpuabi/build/tests/gpuabi_integration_tests" "--gtest_filter=KernelRegistryE2ETest.KernelDescriptors" "--gtest_also_run_disabled_tests"
+Directory: /home/dipankar/Code/gpuabi/build/tests
+"KernelRegistryE2ETest.KernelDescriptors" start time: Dec 27 22:53 GMT
+Output:
+----------------------------------------------------------
+Note: Google Test filter = KernelRegistryE2ETest.KernelDescriptors
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from KernelRegistryE2ETest
+[ RUN      ] KernelRegistryE2ETest.KernelDescriptors
+[       OK ] KernelRegistryE2ETest.KernelDescriptors (0 ms)
+[----------] 1 test from KernelRegistryE2ETest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"KernelRegistryE2ETest.KernelDescriptors" end time: Dec 27 22:53 GMT
+"KernelRegistryE2ETest.KernelDescriptors" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 27 22:53 GMT
