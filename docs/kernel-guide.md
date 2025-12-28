@@ -2,6 +2,8 @@
 
 This guide covers implementing GPU kernels for gpuabi, including CUDA and ROCm backends.
 
+> **Status**: All Phase 1 kernels are implemented for both CUDA and ROCm. See [Implemented Kernels](#implemented-kernels) below.
+
 ## Overview
 
 gpuabi uses a kernel registry pattern where kernels are identified by stable IDs that work across vendors. Each kernel has:
@@ -533,6 +535,54 @@ Example checklist for adding `LAYERNORM_FP16`:
 - [ ] Register in `CudaKernelRegistry::register_builtin_kernels()`
 - [ ] Add to `HipKernelRegistry` for ROCm
 - [ ] Write unit test in `tests/unit/test_kernel.cpp`
+
+## Implemented Kernels
+
+All Phase 1 kernels are complete for both CUDA (`src/kernel/kernels_cuda.cu`) and ROCm (`src/kernel/kernels_hip.cpp`):
+
+| Kernel | ID | Description | Key Optimizations |
+|--------|-----|-------------|-------------------|
+| `EMBED_FP16` | 100 | Embedding lookup | Vectorized `half2` loads, coalesced access |
+| `RMSNORM_FP16` | 200 | RMS normalization | Warp/wavefront reduction, FP16 I/O |
+| `ATTN_PREFILL_FP16` | 300 | Flash Attention (prefill) | Tiled computation, online softmax, GQA support |
+| `ATTN_DECODE_FP16` | 310 | Flash Attention (decode) | Paged KV cache, single-query optimization |
+| `MLP_SWIGLU_FP16` | 400 | SwiGLU MLP | Fused gate/up projection, SiLU activation |
+| `LM_HEAD_FP16` | 500 | Language model head | WMMA/MFMA tensor core acceleration |
+| `SAMPLE_GREEDY` | 602 | Greedy sampling | Parallel argmax reduction |
+| `SAMPLE_TOPK` | 600 | Top-k sampling | Partial sort, softmax, weighted sampling |
+| `SAMPLE_TOPP` | 601 | Top-p (nucleus) sampling | Sort, cumsum, threshold, sampling |
+
+### Flash Attention Implementation
+
+The attention kernels implement Flash Attention v2 with:
+
+- **Tiled Q/K/V**: Load tiles into shared memory for bandwidth efficiency
+- **Online softmax**: Running max and sum to avoid materializing full attention matrix
+- **Causal masking**: Efficient lower-triangular mask for autoregressive generation
+- **GQA support**: Grouped Query Attention via `kv_group_size` parameter
+- **Paged KV cache**: Page table indirection for variable sequence lengths
+
+Source files:
+- `src/kernel/flash_attention_cuda.cuh` - CUDA implementation with WMMA
+- `src/kernel/flash_attention_hip.hpp` - ROCm implementation with MFMA
+
+### Tensor Core Utilization
+
+Matrix operations leverage hardware acceleration:
+
+**CUDA (WMMA)**:
+```cpp
+#include <mma.h>
+using namespace nvcuda::wmma;
+fragment<matrix_a, 16, 16, 16, half, row_major> a_frag;
+mma_sync(c_frag, a_frag, b_frag, c_frag);
+```
+
+**ROCm (MFMA)**:
+```cpp
+// Uses 64-wide wavefronts with matrix core intrinsics
+// Configured for gfx90a (MI250) and gfx942 (MI300X)
+```
 
 ## See Also
 

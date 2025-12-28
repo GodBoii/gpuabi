@@ -2,6 +2,8 @@
 
 This document defines the system architecture, component interactions, and design decisions for gpuabi.
 
+> **Implementation Status**: Phase 1 (MVP Loop) is complete. All core components are implemented with full CUDA and ROCm kernel support. See [roadmap.md](roadmap.md) for details.
+
 ## Design Principles
 
 1. **GPU-Resident**: The runtime loop runs persistently on the GPU, minimizing CPU-GPU synchronization

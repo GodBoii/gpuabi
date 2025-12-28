@@ -29,3 +29,24 @@ serving-first runtime contract.
 - Kernel ABI and registry.
 - Model adapter interface and ModelSpec schema.
 - Phased roadmap for an MVP to production-grade runtime.
+
+## Current Status
+
+**Phase 1: MVP Loop** — Complete ✓
+
+The project has a fully functional single-model, single-GPU serving implementation with:
+
+- **96 passing tests** (70 unit + 26 integration)
+- **Full kernel suite** for CUDA and ROCm:
+  - Embedding (vectorized, FP16)
+  - RMSNorm (warp/wavefront reduction)
+  - Flash Attention v2 (prefill and paged decode)
+  - SwiGLU MLP (fused gate/up projection)
+  - LM Head (WMMA/MFMA tensor core acceleration)
+  - Sampling (greedy, top-k, top-p)
+- **Continuous batching scheduler** with prefill/decode separation
+- **Paged KV cache** with LRU eviction
+- **Streaming token output** via lock-free ring buffers
+- **Model adapter** for LLaMA with safetensors loading and tokenization
+
+See [roadmap.md](roadmap.md) for detailed progress and next phases.

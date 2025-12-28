@@ -81,12 +81,14 @@ Initial model family support (Phase 1-2):
 - [x] `commands.cpp` — Command size calculation and validation
 - [x] `completion.cpp` — Completion size helpers
 
-### Unit Tests (44 passing)
+### Unit Tests (70 passing)
 - [x] ABI tests — Header size, struct layout, constant values
 - [x] Runtime tests — Lifecycle, request handling, streaming, cancellation
 - [x] Memory tests — Allocation, pool limits, KV cache paging
 - [x] Kernel tests — Registry lookup, function pointers
 - [x] Ring buffer tests — FIFO ordering, wraparound, concurrent access
+- [x] Safetensors tests — Weight loading, tensor parsing
+- [x] Tokenizer tests — BPE encoding/decoding, special tokens
 
 ### Docker
 - [x] `Dockerfile.cuda` — CUDA 12.4 + sm_80/89/90 targets
