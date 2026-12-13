@@ -1,5 +1,0 @@
-if(EXISTS "/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests[1]_tests.cmake")
-  include("/home/dipankar/Code/gpuabi/build/tests/gpuabi_unit_tests[1]_tests.cmake")
-else()
-  add_test(gpuabi_unit_tests_NOT_BUILT gpuabi_unit_tests_NOT_BUILT)
-endif()
