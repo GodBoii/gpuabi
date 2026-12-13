@@ -1,11 +1,12 @@
 #pragma once
 
-#include "gpuabi/abi.h"
 #include <cstdint>
-#include <string>
-#include <vector>
-#include <unordered_map>
 #include <memory>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+#include "gpuabi/abi.h"
 
 namespace gpuabi {
 
@@ -18,13 +19,11 @@ public:
     virtual Status load(const std::string& path) = 0;
 
     // Encode text to token IDs
-    virtual Status encode(const std::string& text,
-                          std::vector<uint32_t>* tokens,
+    virtual Status encode(const std::string& text, std::vector<uint32_t>* tokens,
                           bool add_special_tokens = true) const = 0;
 
     // Decode token IDs to text
-    virtual Status decode(const std::vector<uint32_t>& tokens,
-                          std::string* text,
+    virtual Status decode(const std::vector<uint32_t>& tokens, std::string* text,
                           bool skip_special_tokens = true) const = 0;
 
     // Special token IDs
@@ -45,12 +44,10 @@ public:
 
     Status load(const std::string& path) override;
 
-    Status encode(const std::string& text,
-                  std::vector<uint32_t>* tokens,
+    Status encode(const std::string& text, std::vector<uint32_t>* tokens,
                   bool add_special_tokens = true) const override;
 
-    Status decode(const std::vector<uint32_t>& tokens,
-                  std::string* text,
+    Status decode(const std::vector<uint32_t>& tokens, std::string* text,
                   bool skip_special_tokens = true) const override;
 
     uint32_t get_bos_id() const override { return bos_id_; }
@@ -100,12 +97,10 @@ public:
 
     Status load(const std::string& path) override;
 
-    Status encode(const std::string& text,
-                  std::vector<uint32_t>* tokens,
+    Status encode(const std::string& text, std::vector<uint32_t>* tokens,
                   bool add_special_tokens = true) const override;
 
-    Status decode(const std::vector<uint32_t>& tokens,
-                  std::string* text,
+    Status decode(const std::vector<uint32_t>& tokens, std::string* text,
                   bool skip_special_tokens = true) const override;
 
     uint32_t get_bos_id() const override { return bos_id_; }
@@ -127,4 +122,4 @@ private:
 // Factory function to create tokenizer based on file type
 std::unique_ptr<Tokenizer> create_tokenizer(const std::string& path);
 
-} // namespace gpuabi
+}  // namespace gpuabi

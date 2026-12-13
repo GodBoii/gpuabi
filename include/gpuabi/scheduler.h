@@ -1,14 +1,15 @@
 #pragma once
 
-#include "gpuabi/abi.h"
-#include "gpuabi/memory.h"
-#include "gpuabi/adapter.h"
 #include <cstdint>
 #include <memory>
-#include <vector>
+#include <mutex>
 #include <queue>
 #include <unordered_map>
-#include <mutex>
+#include <vector>
+
+#include "gpuabi/abi.h"
+#include "gpuabi/adapter.h"
+#include "gpuabi/memory.h"
 
 namespace gpuabi {
 
@@ -17,12 +18,12 @@ namespace gpuabi {
 // ============================================================================
 
 enum class RequestState : uint32_t {
-    PENDING = 0,          // Waiting in queue
-    PREFILLING = 1,       // Running prefill
-    DECODING = 2,         // Running decode
-    COMPLETED = 3,        // Finished successfully
-    CANCELLED = 4,        // User cancelled
-    FAILED = 5,           // Error occurred
+    PENDING = 0,     // Waiting in queue
+    PREFILLING = 1,  // Running prefill
+    DECODING = 2,    // Running decode
+    COMPLETED = 3,   // Finished successfully
+    CANCELLED = 4,   // User cancelled
+    FAILED = 5,      // Error occurred
 };
 
 struct RequestContext {
@@ -42,8 +43,8 @@ struct RequestContext {
     uint32_t max_output_len;
 
     // KV cache
-    std::vector<uint32_t> kv_page_ids;    // Pages allocated for this request
-    uint32_t kv_position;                  // Current position in KV cache
+    std::vector<uint32_t> kv_page_ids;  // Pages allocated for this request
+    uint32_t kv_position;               // Current position in KV cache
 
     // Sampling
     float temperature;
@@ -74,13 +75,9 @@ struct Batch {
     uint32_t total_decode_tokens;
     uint32_t max_seq_len;
 
-    bool is_empty() const {
-        return prefill_requests.empty() && decode_requests.empty();
-    }
+    bool is_empty() const { return prefill_requests.empty() && decode_requests.empty(); }
 
-    size_t size() const {
-        return prefill_requests.size() + decode_requests.size();
-    }
+    size_t size() const { return prefill_requests.size() + decode_requests.size(); }
 };
 
 // ============================================================================
@@ -101,7 +98,7 @@ struct SchedulerConfig {
     // Scheduling policy
     bool enable_chunked_prefill = true;
     uint32_t prefill_chunk_size = 512;
-    bool preemption_enabled = true;   // Enable LRU eviction
+    bool preemption_enabled = true;  // Enable LRU eviction
 
     // Eviction policy
     float eviction_threshold = 0.9f;  // Start eviction when usage > 90%
@@ -161,9 +158,9 @@ private:
     bool can_add_to_batch(const Batch& batch, const RequestContext* request) const;
 
     // LRU eviction
-    void touch_request(RequestContext* request);  // Update access time
+    void touch_request(RequestContext* request);         // Update access time
     uint32_t evict_lru_requests(uint32_t pages_needed);  // Evict to free pages
-    RequestContext* find_lru_candidate() const;  // Find eviction candidate
+    RequestContext* find_lru_candidate() const;          // Find eviction candidate
 
     SchedulerConfig config_;
 
@@ -173,8 +170,8 @@ private:
     std::unordered_map<uint64_t, std::unique_ptr<RequestContext>> requests_;
 
     // Queues
-    std::queue<uint64_t> pending_queue_;           // Requests waiting for prefill
-    std::vector<uint64_t> running_requests_;       // Requests in decode phase
+    std::queue<uint64_t> pending_queue_;      // Requests waiting for prefill
+    std::vector<uint64_t> running_requests_;  // Requests in decode phase
 
     // KV page management
     struct PageInfo {
@@ -197,4 +194,4 @@ private:
     uint64_t requests_evicted_ = 0;
 };
 
-} // namespace gpuabi
+}  // namespace gpuabi

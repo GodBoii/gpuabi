@@ -1,6 +1,8 @@
 #include <gtest/gtest.h>
-#include "../../src/adapters/tokenizer.h"
+
 #include <fstream>
+
+#include "../../src/adapters/tokenizer.h"
 
 using namespace gpuabi;
 
@@ -11,9 +13,7 @@ protected:
         create_test_tokenizer();
     }
 
-    void TearDown() override {
-        std::remove(test_file_.c_str());
-    }
+    void TearDown() override { std::remove(test_file_.c_str()); }
 
     void create_test_tokenizer() {
         test_file_ = "/tmp/test_tokenizer.json";
@@ -152,9 +152,7 @@ protected:
         file.close();
     }
 
-    void TearDown() override {
-        std::remove(test_file_.c_str());
-    }
+    void TearDown() override { std::remove(test_file_.c_str()); }
 
     std::string test_file_;
 };

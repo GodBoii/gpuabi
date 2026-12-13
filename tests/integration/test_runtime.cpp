@@ -1,10 +1,12 @@
 #include <gtest/gtest.h>
+
+#include <chrono>
+#include <thread>
+
+#include "gpuabi/abi.h"
+#include "gpuabi/adapter.h"
 #include "gpuabi/runtime.h"
 #include "gpuabi/scheduler.h"
-#include "gpuabi/adapter.h"
-#include "gpuabi/abi.h"
-#include <thread>
-#include <chrono>
 
 using namespace gpuabi;
 

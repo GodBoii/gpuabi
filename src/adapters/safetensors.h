@@ -1,13 +1,14 @@
 #pragma once
 
-#include "gpuabi/abi.h"
-#include "gpuabi/memory.h"
-#include "gpuabi/adapter.h"
 #include <cstdint>
-#include <string>
-#include <vector>
-#include <unordered_map>
 #include <memory>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+#include "gpuabi/abi.h"
+#include "gpuabi/adapter.h"
+#include "gpuabi/memory.h"
 
 namespace gpuabi {
 
@@ -33,8 +34,8 @@ struct TensorInfo {
     std::string name;
     SafetensorsDtype dtype;
     std::vector<size_t> shape;
-    size_t data_offset;    // Offset from start of data section
-    size_t data_size;      // Size in bytes
+    size_t data_offset;  // Offset from start of data section
+    size_t data_size;    // Size in bytes
 };
 
 // Safetensors file reader
@@ -150,4 +151,4 @@ inline SafetensorsDtype parse_dtype(const std::string& dtype_str) {
     return SafetensorsDtype::F32;  // Default
 }
 
-} // namespace gpuabi
+}  // namespace gpuabi

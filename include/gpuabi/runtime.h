@@ -1,8 +1,9 @@
 #pragma once
 
-#include "gpuabi/abi.h"
 #include <memory>
 #include <string>
+
+#include "gpuabi/abi.h"
 
 namespace gpuabi {
 
@@ -57,12 +58,15 @@ public:
 
     // Low-level command interface (for advanced use)
     virtual Status submit_command(const void* cmd, size_t size) {
-        (void)cmd; (void)size;
+        (void)cmd;
+        (void)size;
         return Status::UNSUPPORTED_FEATURE;
     }
 
     virtual bool poll_raw_completion(void* out, size_t max_size, size_t* actual_size) {
-        (void)out; (void)max_size; (void)actual_size;
+        (void)out;
+        (void)max_size;
+        (void)actual_size;
         return false;
     }
 
@@ -73,4 +77,4 @@ protected:
 // Factory function
 std::unique_ptr<Runtime> create_runtime();
 
-} // namespace gpuabi
+}  // namespace gpuabi

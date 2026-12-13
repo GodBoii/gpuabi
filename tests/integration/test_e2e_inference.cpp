@@ -1,15 +1,17 @@
 #include <gtest/gtest.h>
+
+#include <chrono>
+#include <cstring>
+#include <fstream>
+#include <thread>
+#include <vector>
+
+#include "gpuabi/abi.h"
+#include "gpuabi/adapter.h"
+#include "gpuabi/kernel.h"
+#include "gpuabi/memory.h"
 #include "gpuabi/runtime.h"
 #include "gpuabi/scheduler.h"
-#include "gpuabi/adapter.h"
-#include "gpuabi/memory.h"
-#include "gpuabi/kernel.h"
-#include "gpuabi/abi.h"
-#include <thread>
-#include <chrono>
-#include <vector>
-#include <fstream>
-#include <cstring>
 
 using namespace gpuabi;
 
@@ -403,12 +405,21 @@ TEST_F(AdapterE2ETest, ExecutionPlan) {
 
     for (const auto& stage : plan->stages) {
         switch (stage.stage_type) {
-            case PlanStageType::EMBED: has_embed = true; break;
+            case PlanStageType::EMBED:
+                has_embed = true;
+                break;
             case PlanStageType::ATTENTION_PREFILL:
-            case PlanStageType::ATTENTION_DECODE: has_attention = true; break;
-            case PlanStageType::MLP: has_mlp = true; break;
-            case PlanStageType::LM_HEAD: has_lm_head = true; break;
-            default: break;
+            case PlanStageType::ATTENTION_DECODE:
+                has_attention = true;
+                break;
+            case PlanStageType::MLP:
+                has_mlp = true;
+                break;
+            case PlanStageType::LM_HEAD:
+                has_lm_head = true;
+                break;
+            default:
+                break;
         }
     }
 

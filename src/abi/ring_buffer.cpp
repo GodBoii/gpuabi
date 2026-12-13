@@ -1,7 +1,8 @@
-#include "gpuabi/abi.h"
+#include <algorithm>
 #include <atomic>
 #include <cstring>
-#include <algorithm>
+
+#include "gpuabi/abi.h"
 
 namespace gpuabi {
 
@@ -11,10 +12,9 @@ namespace gpuabi {
 class RingBuffer {
 public:
     RingBuffer(size_t entry_size, size_t capacity, void* shared_memory)
-        : entry_size_(entry_size)
-        , capacity_(capacity)
-        , memory_(static_cast<uint8_t*>(shared_memory))
-    {
+        : entry_size_(entry_size),
+          capacity_(capacity),
+          memory_(static_cast<uint8_t*>(shared_memory)) {
         // Layout: head (4) | tail (4) | doorbell (4) | padding (52) | entries
         head_ = reinterpret_cast<std::atomic<uint32_t>*>(memory_);
         tail_ = reinterpret_cast<std::atomic<uint32_t>*>(memory_ + 4);
@@ -75,8 +75,7 @@ public:
     }
 
     bool is_empty() const {
-        return head_->load(std::memory_order_acquire) ==
-               tail_->load(std::memory_order_acquire);
+        return head_->load(std::memory_order_acquire) == tail_->load(std::memory_order_acquire);
     }
 
     bool is_full() const {
@@ -110,4 +109,4 @@ private:
     uint8_t* entries_;
 };
 
-} // namespace gpuabi
+}  // namespace gpuabi

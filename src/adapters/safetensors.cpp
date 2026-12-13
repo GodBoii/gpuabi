@@ -1,11 +1,13 @@
 #include "safetensors.h"
+
+#include <dirent.h>
 #include <fcntl.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <unistd.h>
-#include <dirent.h>
-#include <cstring>
+
 #include <algorithm>
+#include <cstring>
 
 namespace gpuabi {
 
@@ -37,12 +39,24 @@ const char* parse_string(const char* p, const char* end, std::string& out) {
         if (*p == '\\' && p + 1 < end) {
             p++;
             switch (*p) {
-                case 'n': out += '\n'; break;
-                case 't': out += '\t'; break;
-                case 'r': out += '\r'; break;
-                case '"': out += '"'; break;
-                case '\\': out += '\\'; break;
-                default: out += *p; break;
+                case 'n':
+                    out += '\n';
+                    break;
+                case 't':
+                    out += '\t';
+                    break;
+                case 'r':
+                    out += '\r';
+                    break;
+                case '"':
+                    out += '"';
+                    break;
+                case '\\':
+                    out += '\\';
+                    break;
+                default:
+                    out += *p;
+                    break;
             }
         } else {
             out += *p;
@@ -151,13 +165,15 @@ const char* parse_tensor_info(const char* p, const char* end, TensorInfo& info) 
                         in_string = false;
                     }
                 } else {
-                    if (*p == '"') in_string = true;
-                    else if (*p == '{' || *p == '[') depth++;
+                    if (*p == '"')
+                        in_string = true;
+                    else if (*p == '{' || *p == '[')
+                        depth++;
                     else if (*p == '}' || *p == ']') {
                         if (depth == 0) break;
                         depth--;
-                    }
-                    else if (*p == ',' && depth == 0) break;
+                    } else if (*p == ',' && depth == 0)
+                        break;
                 }
                 p++;
             }
@@ -212,10 +228,15 @@ bool parse_header(const char* json, size_t len,
                     }
                     if (*p == '"') in_string = false;
                 } else {
-                    if (*p == '"') in_string = true;
-                    else if (*p == '{') depth++;
+                    if (*p == '"')
+                        in_string = true;
+                    else if (*p == '{')
+                        depth++;
                     else if (*p == '}') {
-                        if (depth == 0) { p++; break; }
+                        if (depth == 0) {
+                            p++;
+                            break;
+                        }
                         depth--;
                     }
                 }
@@ -245,9 +266,7 @@ bool parse_header(const char* json, size_t len,
 // SafetensorsReader Implementation
 // ============================================================================
 
-SafetensorsReader::~SafetensorsReader() {
-    close();
-}
+SafetensorsReader::~SafetensorsReader() { close(); }
 
 Status SafetensorsReader::open(const std::string& path) {
     close();
@@ -455,4 +474,4 @@ std::vector<std::string> WeightLoader::get_weight_names() const {
     return names;
 }
 
-} // namespace gpuabi
+}  // namespace gpuabi

@@ -1,6 +1,7 @@
-#include "gpuabi/kernel.h"
-#include <unordered_map>
 #include <memory>
+#include <unordered_map>
+
+#include "gpuabi/kernel.h"
 
 namespace gpuabi {
 
@@ -44,9 +45,7 @@ public:
         return it->second.func;
     }
 
-    size_t get_kernel_count() const override {
-        return kernels_.size();
-    }
+    size_t get_kernel_count() const override { return kernels_.size(); }
 
 private:
     struct KernelEntry {
@@ -106,7 +105,8 @@ std::unique_ptr<KernelRegistry> create_kernel_registry() {
     attn_prefill_desc.abi_major = 1;
     attn_prefill_desc.abi_minor = 0;
     attn_prefill_desc.num_args = 8;
-    registry->register_kernel(KernelId::ATTN_PREFILL_FP16, attn_prefill_desc, mock_attention_kernel);
+    registry->register_kernel(KernelId::ATTN_PREFILL_FP16, attn_prefill_desc,
+                              mock_attention_kernel);
 
     KernelDesc attn_decode_desc = {};
     attn_decode_desc.kernel_id = static_cast<uint32_t>(KernelId::ATTN_DECODE_FP16);
@@ -139,4 +139,4 @@ std::unique_ptr<KernelRegistry> create_kernel_registry() {
     return registry;
 }
 
-} // namespace gpuabi
+}  // namespace gpuabi

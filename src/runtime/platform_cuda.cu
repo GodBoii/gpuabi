@@ -1,6 +1,7 @@
-#include "gpuabi/platform.h"
-#include <cuda_runtime.h>
 #include <cuda.h>
+#include <cuda_runtime.h>
+
+#include "gpuabi/platform.h"
 
 namespace gpuabi {
 namespace platform {
@@ -113,15 +114,15 @@ GpuError memcpy_d2d(void* dst, const void* src, size_t size) {
 }
 
 GpuError memcpy_h2d_async(void* dst, const void* src, size_t size, void* stream) {
-    cudaError_t err = cudaMemcpyAsync(dst, src, size, cudaMemcpyHostToDevice,
-                                       static_cast<cudaStream_t>(stream));
+    cudaError_t err =
+        cudaMemcpyAsync(dst, src, size, cudaMemcpyHostToDevice, static_cast<cudaStream_t>(stream));
     last_error = err;
     return from_cuda_error(err);
 }
 
 GpuError memcpy_d2h_async(void* dst, const void* src, size_t size, void* stream) {
-    cudaError_t err = cudaMemcpyAsync(dst, src, size, cudaMemcpyDeviceToHost,
-                                       static_cast<cudaStream_t>(stream));
+    cudaError_t err =
+        cudaMemcpyAsync(dst, src, size, cudaMemcpyDeviceToHost, static_cast<cudaStream_t>(stream));
     last_error = err;
     return from_cuda_error(err);
 }
@@ -165,8 +166,8 @@ GpuError event_destroy(void* event) {
 }
 
 GpuError event_record(void* event, void* stream) {
-    cudaError_t err = cudaEventRecord(static_cast<cudaEvent_t>(event),
-                                       static_cast<cudaStream_t>(stream));
+    cudaError_t err =
+        cudaEventRecord(static_cast<cudaEvent_t>(event), static_cast<cudaStream_t>(stream));
     last_error = err;
     return from_cuda_error(err);
 }
@@ -178,9 +179,8 @@ GpuError event_synchronize(void* event) {
 }
 
 GpuError event_elapsed_time(float* ms, void* start, void* end) {
-    cudaError_t err = cudaEventElapsedTime(ms,
-                                            static_cast<cudaEvent_t>(start),
-                                            static_cast<cudaEvent_t>(end));
+    cudaError_t err =
+        cudaEventElapsedTime(ms, static_cast<cudaEvent_t>(start), static_cast<cudaEvent_t>(end));
     last_error = err;
     return from_cuda_error(err);
 }
@@ -191,9 +191,7 @@ GpuError device_synchronize() {
     return from_cuda_error(err);
 }
 
-GpuError get_last_error() {
-    return from_cuda_error(last_error);
-}
+GpuError get_last_error() { return from_cuda_error(last_error); }
 
 const char* get_error_string(GpuError error) {
     switch (error) {
@@ -214,5 +212,5 @@ const char* get_error_string(GpuError error) {
     }
 }
 
-} // namespace platform
-} // namespace gpuabi
+}  // namespace platform
+}  // namespace gpuabi

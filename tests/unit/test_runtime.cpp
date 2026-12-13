@@ -1,8 +1,10 @@
 #include <gtest/gtest.h>
-#include "gpuabi/runtime.h"
-#include "gpuabi/abi.h"
-#include <thread>
+
 #include <chrono>
+#include <thread>
+
+#include "gpuabi/abi.h"
+#include "gpuabi/runtime.h"
 
 using namespace gpuabi;
 
@@ -22,9 +24,7 @@ protected:
     std::unique_ptr<Runtime> runtime_;
 };
 
-TEST_F(RuntimeTest, CreateRuntime) {
-    EXPECT_NE(runtime_, nullptr);
-}
+TEST_F(RuntimeTest, CreateRuntime) { EXPECT_NE(runtime_, nullptr); }
 
 TEST_F(RuntimeTest, Initialize) {
     RuntimeConfig config = {};

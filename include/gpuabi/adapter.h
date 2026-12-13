@@ -1,12 +1,13 @@
 #pragma once
 
-#include "gpuabi/abi.h"
-#include "gpuabi/kernel.h"
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
-#include <functional>
+
+#include "gpuabi/abi.h"
+#include "gpuabi/kernel.h"
 
 namespace gpuabi {
 
@@ -21,7 +22,7 @@ enum class ModelType : uint32_t {
 
 enum class ActivationType : uint32_t {
     GELU = 0,
-    SILU = 1,      // SwiGLU
+    SILU = 1,  // SwiGLU
     RELU = 2,
 };
 
@@ -32,7 +33,7 @@ enum class NormType : uint32_t {
 
 enum class PositionEmbedType : uint32_t {
     ABSOLUTE = 0,
-    ROTARY = 1,    // RoPE
+    ROTARY = 1,  // RoPE
     ALIBI = 2,
 };
 
@@ -44,8 +45,8 @@ enum class AttentionType : uint32_t {
 
 struct ModelSpec {
     // Identity
-    char model_family[64];      // e.g., "llama", "mistral", "qwen"
-    char model_variant[64];     // e.g., "7b", "13b", "70b"
+    char model_family[64];   // e.g., "llama", "mistral", "qwen"
+    char model_variant[64];  // e.g., "7b", "13b", "70b"
     uint32_t model_version;
 
     // Architecture
@@ -54,7 +55,7 @@ struct ModelSpec {
     uint32_t hidden_dim;
     uint32_t intermediate_dim;
     uint32_t num_attention_heads;
-    uint32_t num_kv_heads;       // For GQA/MQA
+    uint32_t num_kv_heads;  // For GQA/MQA
     uint32_t head_dim;
     uint32_t vocab_size;
     uint32_t max_seq_len;
@@ -66,11 +67,11 @@ struct ModelSpec {
     AttentionType attention_type;
 
     // Precision
-    uint32_t dtype_mask;         // Supported dtypes (FP16, BF16, etc.)
+    uint32_t dtype_mask;  // Supported dtypes (FP16, BF16, etc.)
 
     // Memory
-    uint32_t kv_page_size;       // Tokens per KV cache page
-    float eps;                   // Normalization epsilon
+    uint32_t kv_page_size;  // Tokens per KV cache page
+    float eps;              // Normalization epsilon
 
     // RoPE parameters (if applicable)
     float rope_theta;
@@ -87,7 +88,7 @@ struct ShapeClass {
     uint32_t max_seq_len;
     uint32_t min_batch_size;
     uint32_t max_batch_size;
-    uint32_t plan_id;            // Associated execution plan
+    uint32_t plan_id;  // Associated execution plan
 };
 
 // ============================================================================
@@ -107,7 +108,7 @@ enum class PlanStageType : uint32_t {
 struct PlanStage {
     PlanStageType stage_type;
     KernelId kernel_id;
-    uint32_t layer_idx;          // Which layer (0 for non-layer ops)
+    uint32_t layer_idx;  // Which layer (0 for non-layer ops)
     uint32_t flags;
 };
 
@@ -125,7 +126,7 @@ struct WeightHandle {
     BufferHandle buffer;
     size_t offset;
     size_t size;
-    uint32_t dtype;              // FP16, BF16, INT8, etc.
+    uint32_t dtype;  // FP16, BF16, INT8, etc.
 };
 
 struct LayerWeights {
@@ -136,7 +137,7 @@ struct LayerWeights {
     WeightHandle o_proj;
 
     // MLP
-    WeightHandle gate_proj;      // For SwiGLU
+    WeightHandle gate_proj;  // For SwiGLU
     WeightHandle up_proj;
     WeightHandle down_proj;
 
@@ -211,12 +212,11 @@ private:
 };
 
 // Helper macro to register adapters
-#define REGISTER_ADAPTER(family, AdapterClass) \
-    static bool _registered_##AdapterClass = []() { \
-        AdapterRegistry::instance().register_adapter(family, []() { \
-            return std::make_unique<AdapterClass>(); \
-        }); \
-        return true; \
+#define REGISTER_ADAPTER(family, AdapterClass)                          \
+    static bool _registered_##AdapterClass = []() {                     \
+        AdapterRegistry::instance().register_adapter(                   \
+            family, []() { return std::make_unique<AdapterClass>(); }); \
+        return true;                                                    \
     }()
 
-} // namespace gpuabi
+}  // namespace gpuabi

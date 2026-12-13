@@ -1,5 +1,6 @@
-#include "gpuabi/abi.h"
 #include <cstring>
+
+#include "gpuabi/abi.h"
 
 namespace gpuabi {
 
@@ -37,4 +38,4 @@ bool validate_command(const void* data, size_t size) {
     return size >= expected;
 }
 
-} // namespace gpuabi
+}  // namespace gpuabi

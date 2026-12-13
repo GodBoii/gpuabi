@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
-#include "gpuabi/memory.h"
+
 #include "gpuabi/abi.h"
+#include "gpuabi/memory.h"
 
 using namespace gpuabi;
 

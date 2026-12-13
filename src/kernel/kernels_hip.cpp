@@ -1,12 +1,14 @@
-#include "gpuabi/kernel.h"
-#include "gpuabi/abi.h"
-#include "flash_attention_hip.hpp"
-#include <hip/hip_runtime.h>
 #include <hip/hip_fp16.h>
+#include <hip/hip_runtime.h>
 #include <hiprand/hiprand_kernel.h>
-#include <unordered_map>
-#include <memory>
+
 #include <cmath>
+#include <memory>
+#include <unordered_map>
+
+#include "flash_attention_hip.hpp"
+#include "gpuabi/abi.h"
+#include "gpuabi/kernel.h"
 
 namespace gpuabi {
 
@@ -105,13 +107,10 @@ struct SampleParams {
 // Optimized Embedding Kernel (Vectorized)
 // ============================================================================
 
-__global__ void embed_kernel_fp16_hip(
-    const uint32_t* __restrict__ token_ids,
-    const __half* __restrict__ embed_table,
-    __half* __restrict__ output,
-    const uint32_t total_tokens,
-    const uint32_t hidden_dim
-) {
+__global__ void embed_kernel_fp16_hip(const uint32_t* __restrict__ token_ids,
+                                      const __half* __restrict__ embed_table,
+                                      __half* __restrict__ output, const uint32_t total_tokens,
+                                      const uint32_t hidden_dim) {
     const int token_idx = blockIdx.x;
     const int tid = threadIdx.x;
 
@@ -129,14 +128,11 @@ __global__ void embed_kernel_fp16_hip(
 // Optimized RMSNorm Kernel
 // ============================================================================
 
-template<int HIDDEN_DIM>
-__global__ void rmsnorm_kernel_fp16_hip(
-    const __half* __restrict__ input,
-    const __half* __restrict__ weight,
-    __half* __restrict__ output,
-    const float eps,
-    const uint32_t num_tokens
-) {
+template <int HIDDEN_DIM>
+__global__ void rmsnorm_kernel_fp16_hip(const __half* __restrict__ input,
+                                        const __half* __restrict__ weight,
+                                        __half* __restrict__ output, const float eps,
+                                        const uint32_t num_tokens) {
     const int pos = blockIdx.x;
     const int tid = threadIdx.x;
     const int num_threads = blockDim.x;
@@ -156,8 +152,8 @@ __global__ void rmsnorm_kernel_fp16_hip(
         sum_sq += val * val;
     }
 
-    // Warp-level reduction (64-wide wavefront on AMD)
-    #pragma unroll
+// Warp-level reduction (64-wide wavefront on AMD)
+#pragma unroll
     for (int offset = 32; offset > 0; offset /= 2) {
         sum_sq += __shfl_xor(sum_sq, offset);
     }
@@ -173,7 +169,7 @@ __global__ void rmsnorm_kernel_fp16_hip(
 
     if (warp_id == 0 && lane < (num_threads / 64)) {
         sum_sq = sdata[lane];
-        #pragma unroll
+#pragma unroll
         for (int offset = 32; offset > 0; offset /= 2) {
             sum_sq += __shfl_xor(sum_sq, offset);
         }
@@ -196,14 +192,10 @@ __global__ void rmsnorm_kernel_fp16_hip(
 // LM Head GEMM
 // ============================================================================
 
-__global__ void lm_head_kernel_fp16_hip(
-    const __half* __restrict__ input,
-    const __half* __restrict__ weight,
-    float* __restrict__ logits,
-    const uint32_t batch_size,
-    const uint32_t hidden_dim,
-    const uint32_t vocab_size
-) {
+__global__ void lm_head_kernel_fp16_hip(const __half* __restrict__ input,
+                                        const __half* __restrict__ weight,
+                                        float* __restrict__ logits, const uint32_t batch_size,
+                                        const uint32_t hidden_dim, const uint32_t vocab_size) {
     const int batch_idx = blockIdx.y;
     const int vocab_idx = blockIdx.x * blockDim.x + threadIdx.x;
 
@@ -226,12 +218,10 @@ __global__ void lm_head_kernel_fp16_hip(
 // Sampling Kernels
 // ============================================================================
 
-__global__ void sample_greedy_kernel_hip(
-    const float* __restrict__ logits,
-    uint32_t* __restrict__ output_tokens,
-    float* __restrict__ output_logprobs,
-    const uint32_t vocab_size
-) {
+__global__ void sample_greedy_kernel_hip(const float* __restrict__ logits,
+                                         uint32_t* __restrict__ output_tokens,
+                                         float* __restrict__ output_logprobs,
+                                         const uint32_t vocab_size) {
     const int batch_idx = blockIdx.x;
     const int tid = threadIdx.x;
     const int num_threads = blockDim.x;
@@ -276,15 +266,11 @@ __global__ void sample_greedy_kernel_hip(
     }
 }
 
-__global__ void sample_topk_kernel_hip(
-    const float* __restrict__ logits,
-    uint32_t* __restrict__ output_tokens,
-    float* __restrict__ output_logprobs,
-    const float temperature,
-    const uint32_t top_k,
-    const uint32_t vocab_size,
-    const uint64_t seed
-) {
+__global__ void sample_topk_kernel_hip(const float* __restrict__ logits,
+                                       uint32_t* __restrict__ output_tokens,
+                                       float* __restrict__ output_logprobs, const float temperature,
+                                       const uint32_t top_k, const uint32_t vocab_size,
+                                       const uint64_t seed) {
     const int batch_idx = blockIdx.x;
     const int tid = threadIdx.x;
 
@@ -349,15 +335,11 @@ __global__ void sample_topk_kernel_hip(
     }
 }
 
-__global__ void sample_topp_kernel_hip(
-    const float* __restrict__ logits,
-    uint32_t* __restrict__ output_tokens,
-    float* __restrict__ output_logprobs,
-    const float temperature,
-    const float top_p,
-    const uint32_t vocab_size,
-    const uint64_t seed
-) {
+__global__ void sample_topp_kernel_hip(const float* __restrict__ logits,
+                                       uint32_t* __restrict__ output_tokens,
+                                       float* __restrict__ output_logprobs, const float temperature,
+                                       const float top_p, const uint32_t vocab_size,
+                                       const uint64_t seed) {
     const int batch_idx = blockIdx.x;
 
     if (threadIdx.x != 0) return;
@@ -409,10 +391,9 @@ void launch_embed_fp16(void** args, const KernelLaunchParams* params) {
     dim3 grid(total_tokens);
     dim3 block(min(256u, p->hidden_dim));
 
-    hipLaunchKernelGGL(embed_kernel_fp16_hip,
-        grid, block, 0, static_cast<hipStream_t>(params->stream),
-        p->token_ids, p->embed_table, p->output, total_tokens, p->hidden_dim
-    );
+    hipLaunchKernelGGL(embed_kernel_fp16_hip, grid, block, 0,
+                       static_cast<hipStream_t>(params->stream), p->token_ids, p->embed_table,
+                       p->output, total_tokens, p->hidden_dim);
 }
 
 void launch_rmsnorm_fp16(void** args, const KernelLaunchParams* params) {
@@ -424,20 +405,17 @@ void launch_rmsnorm_fp16(void** args, const KernelLaunchParams* params) {
     size_t shared_mem = 32 * sizeof(float);
 
     if (p->hidden_dim == 4096) {
-        hipLaunchKernelGGL(rmsnorm_kernel_fp16_hip<4096>,
-            grid, block, shared_mem, static_cast<hipStream_t>(params->stream),
-            p->input, p->weight, p->output, p->eps, num_tokens
-        );
+        hipLaunchKernelGGL(rmsnorm_kernel_fp16_hip<4096>, grid, block, shared_mem,
+                           static_cast<hipStream_t>(params->stream), p->input, p->weight, p->output,
+                           p->eps, num_tokens);
     } else if (p->hidden_dim == 8192) {
-        hipLaunchKernelGGL(rmsnorm_kernel_fp16_hip<8192>,
-            grid, block, shared_mem, static_cast<hipStream_t>(params->stream),
-            p->input, p->weight, p->output, p->eps, num_tokens
-        );
+        hipLaunchKernelGGL(rmsnorm_kernel_fp16_hip<8192>, grid, block, shared_mem,
+                           static_cast<hipStream_t>(params->stream), p->input, p->weight, p->output,
+                           p->eps, num_tokens);
     } else {
-        hipLaunchKernelGGL(rmsnorm_kernel_fp16_hip<4096>,
-            grid, block, shared_mem, static_cast<hipStream_t>(params->stream),
-            p->input, p->weight, p->output, p->eps, num_tokens
-        );
+        hipLaunchKernelGGL(rmsnorm_kernel_fp16_hip<4096>, grid, block, shared_mem,
+                           static_cast<hipStream_t>(params->stream), p->input, p->weight, p->output,
+                           p->eps, num_tokens);
     }
 }
 
@@ -449,24 +427,22 @@ void launch_attention_prefill_fp16(void** args, const KernelLaunchParams* params
     dim3 grid(num_q_tiles, p->num_heads, p->batch_size);
     dim3 block(flash_hip::NUM_WARPS * flash_hip::WARP_SIZE);
 
-    size_t shared_mem = (flash_hip::BLOCK_M * p->head_dim +
-                         flash_hip::BLOCK_N * p->head_dim +
-                         flash_hip::BLOCK_N * p->head_dim +
-                         flash_hip::BLOCK_M * flash_hip::BLOCK_N) * sizeof(__half) +
-                        flash_hip::NUM_WARPS * sizeof(float);
+    size_t shared_mem =
+        (flash_hip::BLOCK_M * p->head_dim + flash_hip::BLOCK_N * p->head_dim +
+         flash_hip::BLOCK_N * p->head_dim + flash_hip::BLOCK_M * flash_hip::BLOCK_N) *
+            sizeof(__half) +
+        flash_hip::NUM_WARPS * sizeof(float);
 
     if (p->head_dim == 64) {
-        hipLaunchKernelGGL(flash_hip::flash_attention_prefill_kernel_hip<64>,
-            grid, block, shared_mem, static_cast<hipStream_t>(params->stream),
-            p->q, p->k, p->v, p->output, p->scale,
-            p->seq_len, p->num_heads, p->num_kv_heads, p->batch_size
-        );
+        hipLaunchKernelGGL(flash_hip::flash_attention_prefill_kernel_hip<64>, grid, block,
+                           shared_mem, static_cast<hipStream_t>(params->stream), p->q, p->k, p->v,
+                           p->output, p->scale, p->seq_len, p->num_heads, p->num_kv_heads,
+                           p->batch_size);
     } else if (p->head_dim == 128) {
-        hipLaunchKernelGGL(flash_hip::flash_attention_prefill_kernel_hip<128>,
-            grid, block, shared_mem, static_cast<hipStream_t>(params->stream),
-            p->q, p->k, p->v, p->output, p->scale,
-            p->seq_len, p->num_heads, p->num_kv_heads, p->batch_size
-        );
+        hipLaunchKernelGGL(flash_hip::flash_attention_prefill_kernel_hip<128>, grid, block,
+                           shared_mem, static_cast<hipStream_t>(params->stream), p->q, p->k, p->v,
+                           p->output, p->scale, p->seq_len, p->num_heads, p->num_kv_heads,
+                           p->batch_size);
     }
 }
 
@@ -478,19 +454,15 @@ void launch_attention_decode_fp16(void** args, const KernelLaunchParams* params)
     size_t shared_mem = p->head_dim * sizeof(__half) + 128 * sizeof(float);
 
     if (p->head_dim == 128 && p->page_size == 16) {
-        hipLaunchKernelGGL(flash_hip::flash_attention_decode_kernel_hip<128, 16>,
-            grid, block, shared_mem, static_cast<hipStream_t>(params->stream),
-            p->q, p->output, p->kv_cache, p->page_table, p->seq_lens,
-            p->scale, p->num_heads, p->num_kv_heads,
-            p->max_pages_per_seq, p->num_pages_total
-        );
+        hipLaunchKernelGGL(flash_hip::flash_attention_decode_kernel_hip<128, 16>, grid, block,
+                           shared_mem, static_cast<hipStream_t>(params->stream), p->q, p->output,
+                           p->kv_cache, p->page_table, p->seq_lens, p->scale, p->num_heads,
+                           p->num_kv_heads, p->max_pages_per_seq, p->num_pages_total);
     } else if (p->head_dim == 64 && p->page_size == 16) {
-        hipLaunchKernelGGL(flash_hip::flash_attention_decode_kernel_hip<64, 16>,
-            grid, block, shared_mem, static_cast<hipStream_t>(params->stream),
-            p->q, p->output, p->kv_cache, p->page_table, p->seq_lens,
-            p->scale, p->num_heads, p->num_kv_heads,
-            p->max_pages_per_seq, p->num_pages_total
-        );
+        hipLaunchKernelGGL(flash_hip::flash_attention_decode_kernel_hip<64, 16>, grid, block,
+                           shared_mem, static_cast<hipStream_t>(params->stream), p->q, p->output,
+                           p->kv_cache, p->page_table, p->seq_lens, p->scale, p->num_heads,
+                           p->num_kv_heads, p->max_pages_per_seq, p->num_pages_total);
     }
 }
 
@@ -503,21 +475,19 @@ void launch_mlp_swiglu_fp16(void** args, const KernelLaunchParams* params) {
         dim3 grid((batch_seq * p->intermediate_dim + 255) / 256);
         dim3 block(256);
 
-        hipLaunchKernelGGL(flash_hip::swiglu_mlp_kernel_hip,
-            grid, block, 0, static_cast<hipStream_t>(params->stream),
-            p->input, p->gate_weight, p->up_weight, p->down_weight,
-            p->output, p->workspace, batch_seq, p->hidden_dim, p->intermediate_dim
-        );
+        hipLaunchKernelGGL(flash_hip::swiglu_mlp_kernel_hip, grid, block, 0,
+                           static_cast<hipStream_t>(params->stream), p->input, p->gate_weight,
+                           p->up_weight, p->down_weight, p->output, p->workspace, batch_seq,
+                           p->hidden_dim, p->intermediate_dim);
     }
 
     {
         dim3 grid((batch_seq * p->hidden_dim + 255) / 256);
         dim3 block(256);
 
-        hipLaunchKernelGGL(flash_hip::mlp_down_proj_kernel_hip,
-            grid, block, 0, static_cast<hipStream_t>(params->stream),
-            p->workspace, p->down_weight, p->output, batch_seq, p->hidden_dim, p->intermediate_dim
-        );
+        hipLaunchKernelGGL(flash_hip::mlp_down_proj_kernel_hip, grid, block, 0,
+                           static_cast<hipStream_t>(params->stream), p->workspace, p->down_weight,
+                           p->output, batch_seq, p->hidden_dim, p->intermediate_dim);
     }
 }
 
@@ -527,10 +497,9 @@ void launch_lm_head_fp16(void** args, const KernelLaunchParams* params) {
     dim3 grid((p->vocab_size + 255) / 256, p->batch_size);
     dim3 block(256);
 
-    hipLaunchKernelGGL(lm_head_kernel_fp16_hip,
-        grid, block, 0, static_cast<hipStream_t>(params->stream),
-        p->input, p->weight, p->logits, p->batch_size, p->hidden_dim, p->vocab_size
-    );
+    hipLaunchKernelGGL(lm_head_kernel_fp16_hip, grid, block, 0,
+                       static_cast<hipStream_t>(params->stream), p->input, p->weight, p->logits,
+                       p->batch_size, p->hidden_dim, p->vocab_size);
 }
 
 void launch_sample_greedy(void** args, const KernelLaunchParams* params) {
@@ -540,10 +509,9 @@ void launch_sample_greedy(void** args, const KernelLaunchParams* params) {
     dim3 block(256);
     size_t shared_mem = 256 * (sizeof(float) + sizeof(uint32_t));
 
-    hipLaunchKernelGGL(sample_greedy_kernel_hip,
-        grid, block, shared_mem, static_cast<hipStream_t>(params->stream),
-        p->logits, p->output_tokens, p->output_logprobs, p->vocab_size
-    );
+    hipLaunchKernelGGL(sample_greedy_kernel_hip, grid, block, shared_mem,
+                       static_cast<hipStream_t>(params->stream), p->logits, p->output_tokens,
+                       p->output_logprobs, p->vocab_size);
 }
 
 void launch_sample_topk(void** args, const KernelLaunchParams* params) {
@@ -553,11 +521,9 @@ void launch_sample_topk(void** args, const KernelLaunchParams* params) {
     dim3 block(256);
     size_t shared_mem = p->top_k * (sizeof(float) + sizeof(uint32_t)) + p->top_k * sizeof(float);
 
-    hipLaunchKernelGGL(sample_topk_kernel_hip,
-        grid, block, shared_mem, static_cast<hipStream_t>(params->stream),
-        p->logits, p->output_tokens, p->output_logprobs,
-        p->temperature, p->top_k, p->vocab_size, p->seed
-    );
+    hipLaunchKernelGGL(sample_topk_kernel_hip, grid, block, shared_mem,
+                       static_cast<hipStream_t>(params->stream), p->logits, p->output_tokens,
+                       p->output_logprobs, p->temperature, p->top_k, p->vocab_size, p->seed);
 }
 
 void launch_sample_topp(void** args, const KernelLaunchParams* params) {
@@ -566,11 +532,9 @@ void launch_sample_topp(void** args, const KernelLaunchParams* params) {
     dim3 grid(p->batch_size);
     dim3 block(1);
 
-    hipLaunchKernelGGL(sample_topp_kernel_hip,
-        grid, block, 0, static_cast<hipStream_t>(params->stream),
-        p->logits, p->output_tokens, p->output_logprobs,
-        p->temperature, p->top_p, p->vocab_size, p->seed
-    );
+    hipLaunchKernelGGL(sample_topp_kernel_hip, grid, block, 0,
+                       static_cast<hipStream_t>(params->stream), p->logits, p->output_tokens,
+                       p->output_logprobs, p->temperature, p->top_p, p->vocab_size, p->seed);
 }
 
 // ============================================================================
@@ -579,9 +543,7 @@ void launch_sample_topp(void** args, const KernelLaunchParams* params) {
 
 class HipKernelRegistry : public KernelRegistry {
 public:
-    HipKernelRegistry() {
-        register_builtin_kernels();
-    }
+    HipKernelRegistry() { register_builtin_kernels(); }
 
     bool register_kernel(KernelId id, const KernelDesc& desc, KernelFunc func) override {
         auto key = static_cast<uint32_t>(id);
@@ -606,9 +568,7 @@ public:
         return it->second.func;
     }
 
-    size_t get_kernel_count() const override {
-        return kernels_.size();
-    }
+    size_t get_kernel_count() const override { return kernels_.size(); }
 
 private:
     void register_builtin_kernels() {
@@ -719,4 +679,4 @@ std::unique_ptr<KernelRegistry> create_kernel_registry() {
     return std::make_unique<HipKernelRegistry>();
 }
 
-} // namespace gpuabi
+}  // namespace gpuabi

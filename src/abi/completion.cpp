@@ -17,4 +17,4 @@ size_t get_completion_size(CompletionType type) {
     }
 }
 
-} // namespace gpuabi
+}  // namespace gpuabi

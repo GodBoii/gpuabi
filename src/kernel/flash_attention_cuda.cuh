@@ -3,18 +3,19 @@
 
 #pragma once
 
-#include <cuda_runtime.h>
 #include <cuda_fp16.h>
+#include <cuda_runtime.h>
 #include <mma.h>
+
 #include <cstdint>
 
 namespace gpuabi {
 namespace flash {
 
 // Configuration constants
-constexpr int BLOCK_M = 64;      // Tile size for Q (rows)
-constexpr int BLOCK_N = 64;      // Tile size for K,V (cols)
-constexpr int BLOCK_K = 64;      // Head dimension tile
+constexpr int BLOCK_M = 64;  // Tile size for Q (rows)
+constexpr int BLOCK_N = 64;  // Tile size for K,V (cols)
+constexpr int BLOCK_K = 64;  // Head dimension tile
 constexpr int WARP_SIZE = 32;
 constexpr int NUM_WARPS = 4;
 
@@ -30,7 +31,7 @@ using namespace nvcuda::wmma;
 // ============================================================================
 
 __device__ __forceinline__ float warp_reduce_sum(float val) {
-    #pragma unroll
+#pragma unroll
     for (int offset = WARP_SIZE / 2; offset > 0; offset /= 2) {
         val += __shfl_xor_sync(0xffffffff, val, offset);
     }
@@ -38,7 +39,7 @@ __device__ __forceinline__ float warp_reduce_sum(float val) {
 }
 
 __device__ __forceinline__ float warp_reduce_max(float val) {
-    #pragma unroll
+#pragma unroll
     for (int offset = WARP_SIZE / 2; offset > 0; offset /= 2) {
         val = fmaxf(val, __shfl_xor_sync(0xffffffff, val, offset));
     }
@@ -91,18 +92,14 @@ __device__ __forceinline__ float block_reduce_sum(float val, float* shared) {
 
 // Memory-efficient attention with online softmax
 // Based on Flash Attention v2 algorithm
-template<int HEAD_DIM>
+template <int HEAD_DIM>
 __global__ void flash_attention_prefill_kernel(
-    const half* __restrict__ Q,      // [batch, seq_len, num_heads, head_dim]
-    const half* __restrict__ K,      // [batch, seq_len, num_kv_heads, head_dim]
-    const half* __restrict__ V,      // [batch, seq_len, num_kv_heads, head_dim]
-    half* __restrict__ O,            // [batch, seq_len, num_heads, head_dim]
-    const float scale,
-    const int seq_len,
-    const int num_heads,
-    const int num_kv_heads,
-    const int batch_size
-) {
+    const half* __restrict__ Q,  // [batch, seq_len, num_heads, head_dim]
+    const half* __restrict__ K,  // [batch, seq_len, num_kv_heads, head_dim]
+    const half* __restrict__ V,  // [batch, seq_len, num_kv_heads, head_dim]
+    half* __restrict__ O,        // [batch, seq_len, num_heads, head_dim]
+    const float scale, const int seq_len, const int num_heads, const int num_kv_heads,
+    const int batch_size) {
     // Determine GQA group size
     const int kv_group_size = num_heads / num_kv_heads;
 
@@ -133,19 +130,20 @@ __global__ void flash_attention_prefill_kernel(
     const int tid = threadIdx.x;
     const int num_threads = blockDim.x;
 
-    // Initialize accumulators
-    #pragma unroll
+// Initialize accumulators
+#pragma unroll
     for (int i = 0; i < HEAD_DIM / WARP_SIZE + 1; i++) {
         O_acc[i] = 0.0f;
     }
-    #pragma unroll
+#pragma unroll
     for (int i = 0; i < BLOCK_M / (NUM_WARPS * WARP_SIZE) + 1; i++) {
         row_max[i] = -INFINITY;
         row_sum[i] = 0.0f;
     }
 
     // Pointers to global memory
-    const half* Q_ptr = Q + (batch_idx * seq_len * num_heads + q_start * num_heads + head_idx) * HEAD_DIM;
+    const half* Q_ptr =
+        Q + (batch_idx * seq_len * num_heads + q_start * num_heads + head_idx) * HEAD_DIM;
     const half* K_ptr = K + (batch_idx * seq_len * num_kv_heads + kv_head_idx) * HEAD_DIM;
     const half* V_ptr = V + (batch_idx * seq_len * num_kv_heads + kv_head_idx) * HEAD_DIM;
     half* O_ptr = O + (batch_idx * seq_len * num_heads + q_start * num_heads + head_idx) * HEAD_DIM;
@@ -185,7 +183,7 @@ __global__ void flash_attention_prefill_kernel(
             int k_col = i % kv_len;
 
             float sum = 0.0f;
-            #pragma unroll
+#pragma unroll
             for (int d = 0; d < HEAD_DIM; d++) {
                 float q_val = __half2float(Q_tile[q_row * HEAD_DIM + d]);
                 float k_val = __half2float(K_tile[k_col * HEAD_DIM + d]);
@@ -256,19 +254,15 @@ __global__ void flash_attention_prefill_kernel(
 // Flash Attention Decode Kernel (Paged KV Cache)
 // ============================================================================
 
-template<int HEAD_DIM, int PAGE_SIZE>
+template <int HEAD_DIM, int PAGE_SIZE>
 __global__ void flash_attention_decode_kernel(
-    const half* __restrict__ Q,           // [batch, 1, num_heads, head_dim]
-    half* __restrict__ O,                 // [batch, 1, num_heads, head_dim]
-    const half* __restrict__ KV_cache,    // [num_pages, 2, page_size, num_kv_heads, head_dim]
-    const int* __restrict__ page_table,   // [batch, max_pages_per_seq]
-    const int* __restrict__ seq_lens,     // [batch]
-    const float scale,
-    const int num_heads,
-    const int num_kv_heads,
-    const int max_pages_per_seq,
-    const int num_pages_total
-) {
+    const half* __restrict__ Q,          // [batch, 1, num_heads, head_dim]
+    half* __restrict__ O,                // [batch, 1, num_heads, head_dim]
+    const half* __restrict__ KV_cache,   // [num_pages, 2, page_size, num_kv_heads, head_dim]
+    const int* __restrict__ page_table,  // [batch, max_pages_per_seq]
+    const int* __restrict__ seq_lens,    // [batch]
+    const float scale, const int num_heads, const int num_kv_heads, const int max_pages_per_seq,
+    const int num_pages_total) {
     const int kv_group_size = num_heads / num_kv_heads;
 
     const int batch_idx = blockIdx.y;
@@ -297,7 +291,7 @@ __global__ void flash_attention_decode_kernel(
     float sum_exp = 0.0f;
     float O_acc[HEAD_DIM / 128 + 1];  // Partial accumulator per thread
 
-    #pragma unroll
+#pragma unroll
     for (int i = 0; i < HEAD_DIM / 128 + 1; i++) {
         O_acc[i] = 0.0f;
     }
@@ -314,15 +308,17 @@ __global__ void flash_attention_decode_kernel(
 
         // KV cache layout: [num_pages, 2, page_size, num_kv_heads, head_dim]
         // K: offset 0, V: offset 1
-        const half* K_page = KV_cache + (physical_page * 2 + 0) * PAGE_SIZE * num_kv_heads * HEAD_DIM
-                             + kv_head_idx * HEAD_DIM;
-        const half* V_page = KV_cache + (physical_page * 2 + 1) * PAGE_SIZE * num_kv_heads * HEAD_DIM
-                             + kv_head_idx * HEAD_DIM;
+        const half* K_page = KV_cache +
+                             (physical_page * 2 + 0) * PAGE_SIZE * num_kv_heads * HEAD_DIM +
+                             kv_head_idx * HEAD_DIM;
+        const half* V_page = KV_cache +
+                             (physical_page * 2 + 1) * PAGE_SIZE * num_kv_heads * HEAD_DIM +
+                             kv_head_idx * HEAD_DIM;
 
         // Compute attention scores for this page
         for (int kv_idx = tid; kv_idx < page_len; kv_idx += num_threads) {
             float score = 0.0f;
-            #pragma unroll
+#pragma unroll
             for (int d = 0; d < HEAD_DIM; d++) {
                 float q = __half2float(Q_shared[d]);
                 float k = __half2float(K_page[kv_idx * num_kv_heads * HEAD_DIM + d]);
@@ -393,17 +389,12 @@ __global__ void flash_attention_decode_kernel(
 // WMMA-accelerated GEMM for MLP
 // ============================================================================
 
-template<int M_TILE, int N_TILE, int K_TILE>
-__global__ void wmma_gemm_kernel(
-    const half* __restrict__ A,  // [M, K]
-    const half* __restrict__ B,  // [K, N]
-    half* __restrict__ C,        // [M, N]
-    const int M,
-    const int N,
-    const int K,
-    const half alpha,
-    const half beta
-) {
+template <int M_TILE, int N_TILE, int K_TILE>
+__global__ void wmma_gemm_kernel(const half* __restrict__ A,  // [M, K]
+                                 const half* __restrict__ B,  // [K, N]
+                                 half* __restrict__ C,        // [M, N]
+                                 const int M, const int N, const int K, const half alpha,
+                                 const half beta) {
     // WMMA fragments
     fragment<matrix_a, WMMA_M, WMMA_N, WMMA_K, half, row_major> a_frag;
     fragment<matrix_b, WMMA_M, WMMA_N, WMMA_K, half, col_major> b_frag;
@@ -441,23 +432,19 @@ __global__ void wmma_gemm_kernel(
 }
 
 // SiLU activation: x * sigmoid(x)
-__device__ __forceinline__ float silu(float x) {
-    return x / (1.0f + expf(-x));
-}
+__device__ __forceinline__ float silu(float x) { return x / (1.0f + expf(-x)); }
 
 // Fused SwiGLU MLP kernel
 // out = down_proj(silu(gate_proj(x)) * up_proj(x))
 __global__ void swiglu_mlp_kernel(
-    const half* __restrict__ input,       // [batch, seq_len, hidden]
-    const half* __restrict__ gate_weight, // [intermediate, hidden]
-    const half* __restrict__ up_weight,   // [intermediate, hidden]
-    const half* __restrict__ down_weight, // [hidden, intermediate]
-    half* __restrict__ output,            // [batch, seq_len, hidden]
-    half* __restrict__ intermediate,      // [batch, seq_len, intermediate] workspace
-    const int batch_seq,                  // batch * seq_len
-    const int hidden_dim,
-    const int intermediate_dim
-) {
+    const half* __restrict__ input,        // [batch, seq_len, hidden]
+    const half* __restrict__ gate_weight,  // [intermediate, hidden]
+    const half* __restrict__ up_weight,    // [intermediate, hidden]
+    const half* __restrict__ down_weight,  // [hidden, intermediate]
+    half* __restrict__ output,             // [batch, seq_len, hidden]
+    half* __restrict__ intermediate,       // [batch, seq_len, intermediate] workspace
+    const int batch_seq,                   // batch * seq_len
+    const int hidden_dim, const int intermediate_dim) {
     const int idx = blockIdx.x * blockDim.x + threadIdx.x;
     const int token_idx = idx / intermediate_dim;
     const int inter_idx = idx % intermediate_dim;
@@ -482,13 +469,10 @@ __global__ void swiglu_mlp_kernel(
 }
 
 __global__ void mlp_down_proj_kernel(
-    const half* __restrict__ intermediate, // [batch_seq, intermediate]
-    const half* __restrict__ down_weight,  // [hidden, intermediate]
-    half* __restrict__ output,             // [batch_seq, hidden]
-    const int batch_seq,
-    const int hidden_dim,
-    const int intermediate_dim
-) {
+    const half* __restrict__ intermediate,  // [batch_seq, intermediate]
+    const half* __restrict__ down_weight,   // [hidden, intermediate]
+    half* __restrict__ output,              // [batch_seq, hidden]
+    const int batch_seq, const int hidden_dim, const int intermediate_dim) {
     const int idx = blockIdx.x * blockDim.x + threadIdx.x;
     const int token_idx = idx / hidden_dim;
     const int hidden_idx = idx % hidden_dim;
@@ -499,11 +483,12 @@ __global__ void mlp_down_proj_kernel(
 
     float sum = 0.0f;
     for (int i = 0; i < intermediate_dim; i++) {
-        sum += __half2float(inter[i]) * __half2float(down_weight[hidden_idx * intermediate_dim + i]);
+        sum +=
+            __half2float(inter[i]) * __half2float(down_weight[hidden_idx * intermediate_dim + i]);
     }
 
     output[token_idx * hidden_dim + hidden_idx] = __float2half(sum);
 }
 
-} // namespace flash
-} // namespace gpuabi
+}  // namespace flash
+}  // namespace gpuabi

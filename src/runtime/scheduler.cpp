@@ -1,18 +1,17 @@
 #include "gpuabi/scheduler.h"
+
 #include <algorithm>
 #include <chrono>
 
 namespace gpuabi {
 
 Scheduler::Scheduler(const SchedulerConfig& config)
-    : config_(config)
-    , pages_(config.max_kv_pages)
-{}
+    : config_(config), pages_(config.max_kv_pages) {}
 
 Scheduler::~Scheduler() = default;
 
 Status Scheduler::add_request(const RequestDesc& desc, const std::vector<uint32_t>& tokens,
-                               uint64_t* request_id) {
+                              uint64_t* request_id) {
     std::lock_guard<std::mutex> lock(mutex_);
 
     // Check capacity
@@ -38,8 +37,8 @@ Status Scheduler::add_request(const RequestDesc& desc, const std::vector<uint32_
     ctx->tokens_streamed = 0;
 
     auto now = std::chrono::steady_clock::now();
-    ctx->submit_time_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-        now.time_since_epoch()).count();
+    ctx->submit_time_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch()).count();
     ctx->start_time_ns = 0;
     ctx->first_token_time_ns = 0;
     ctx->complete_time_ns = 0;
@@ -67,8 +66,7 @@ Status Scheduler::cancel_request(uint64_t request_id) {
     }
 
     auto* ctx = it->second.get();
-    if (ctx->state == RequestState::COMPLETED ||
-        ctx->state == RequestState::CANCELLED ||
+    if (ctx->state == RequestState::COMPLETED || ctx->state == RequestState::CANCELLED ||
         ctx->state == RequestState::FAILED) {
         return Status::INVALID_STATE;
     }
@@ -109,15 +107,12 @@ Batch Scheduler::schedule_batch() {
 
         batch.decode_requests.push_back(ctx);
         batch.total_decode_tokens += 1;  // One token per decode step
-        batch.max_seq_len = std::max(batch.max_seq_len,
-            ctx->input_len + ctx->output_len);
+        batch.max_seq_len = std::max(batch.max_seq_len, ctx->input_len + ctx->output_len);
     }
 
     // Then, add prefill requests if we have capacity
-    while (!pending_queue_.empty() &&
-           batch.prefill_requests.size() < config_.max_prefill_batch &&
+    while (!pending_queue_.empty() && batch.prefill_requests.size() < config_.max_prefill_batch &&
            batch.total_prefill_tokens < config_.max_prefill_tokens) {
-
         uint64_t id = pending_queue_.front();
 
         auto it = requests_.find(id);
@@ -143,8 +138,8 @@ Batch Scheduler::schedule_batch() {
         }
 
         // Allocate KV pages
-        uint32_t pages_needed = (ctx->input_len + ctx->max_output_len +
-                                 config_.kv_page_size - 1) / config_.kv_page_size;
+        uint32_t pages_needed = (ctx->input_len + ctx->max_output_len + config_.kv_page_size - 1) /
+                                config_.kv_page_size;
         if (allocate_kv_pages(ctx, pages_needed) != Status::OK) {
             break;  // No memory, wait
         }
@@ -153,8 +148,8 @@ Batch Scheduler::schedule_batch() {
         ctx->state = RequestState::PREFILLING;
 
         auto now = std::chrono::steady_clock::now();
-        ctx->start_time_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-            now.time_since_epoch()).count();
+        ctx->start_time_ns =
+            std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch()).count();
 
         batch.prefill_requests.push_back(ctx);
         batch.total_prefill_tokens += prefill_len;
@@ -188,15 +183,13 @@ void Scheduler::complete_batch(const Batch& batch, const std::vector<uint32_t>& 
     }
 
     // Clean up completed requests from running list
-    running_requests_.erase(
-        std::remove_if(running_requests_.begin(), running_requests_.end(),
-            [this](uint64_t id) {
-                auto it = requests_.find(id);
-                if (it == requests_.end()) return true;
-                return it->second->state != RequestState::DECODING;
-            }),
-        running_requests_.end()
-    );
+    running_requests_.erase(std::remove_if(running_requests_.begin(), running_requests_.end(),
+                                           [this](uint64_t id) {
+                                               auto it = requests_.find(id);
+                                               if (it == requests_.end()) return true;
+                                               return it->second->state != RequestState::DECODING;
+                                           }),
+                            running_requests_.end());
 }
 
 Status Scheduler::allocate_kv_pages(RequestContext* request, uint32_t num_pages) {
@@ -214,8 +207,8 @@ Status Scheduler::allocate_kv_pages(RequestContext* request, uint32_t num_pages)
     }
 
     auto now = std::chrono::steady_clock::now();
-    uint64_t now_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-        now.time_since_epoch()).count();
+    uint64_t now_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch()).count();
 
     request->kv_page_ids.clear();
     for (uint32_t i = 0; i < config_.max_kv_pages && request->kv_page_ids.size() < num_pages; i++) {
@@ -257,8 +250,8 @@ void Scheduler::free_kv_pages(RequestContext* request) {
 
 void Scheduler::touch_request(RequestContext* request) {
     auto now = std::chrono::steady_clock::now();
-    uint64_t now_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-        now.time_since_epoch()).count();
+    uint64_t now_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch()).count();
 
     request_last_access_[request->request_id] = now_ns;
 
@@ -309,8 +302,7 @@ uint32_t Scheduler::evict_lru_requests(uint32_t pages_needed) {
         // Remove from running requests
         running_requests_.erase(
             std::remove(running_requests_.begin(), running_requests_.end(), victim->request_id),
-            running_requests_.end()
-        );
+            running_requests_.end());
     }
 
     return pages_freed;
@@ -372,8 +364,8 @@ void Scheduler::advance_request(RequestContext* request, uint32_t new_token) {
     // Record first token time
     if (request->output_len == 1) {
         auto now = std::chrono::steady_clock::now();
-        request->first_token_time_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-            now.time_since_epoch()).count();
+        request->first_token_time_ns =
+            std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch()).count();
     }
 
     // Stream token if enabled
@@ -397,21 +389,21 @@ void Scheduler::advance_request(RequestContext* request, uint32_t new_token) {
 }
 
 void Scheduler::complete_request(RequestContext* request, Status status) {
-    request->state = (status == Status::OK) ? RequestState::COMPLETED :
-                     (status == Status::CANCELLED) ? RequestState::CANCELLED :
-                     RequestState::FAILED;
+    request->state = (status == Status::OK)          ? RequestState::COMPLETED
+                     : (status == Status::CANCELLED) ? RequestState::CANCELLED
+                                                     : RequestState::FAILED;
 
     auto now = std::chrono::steady_clock::now();
-    request->complete_time_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-        now.time_since_epoch()).count();
+    request->complete_time_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch()).count();
 
     // Emit final streaming token if streaming
     if (request->streaming_enabled) {
         StreamingCompletionDesc token;
         token.request_id = request->request_id;
-        token.status = (status == Status::OK) ? STREAM_STATUS_COMPLETE :
-                       (status == Status::CANCELLED) ? STREAM_STATUS_CANCELLED :
-                       STREAM_STATUS_ERROR;
+        token.status = (status == Status::OK)          ? STREAM_STATUS_COMPLETE
+                       : (status == Status::CANCELLED) ? STREAM_STATUS_CANCELLED
+                                                       : STREAM_STATUS_ERROR;
         token.token_index = request->tokens_streamed;
         token.token_id = 0;
         token.logprob = 0.0f;
@@ -464,4 +456,4 @@ bool Scheduler::can_add_to_batch(const Batch& batch, const RequestContext* reque
     return true;
 }
 
-} // namespace gpuabi
+}  // namespace gpuabi

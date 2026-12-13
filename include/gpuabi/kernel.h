@@ -1,7 +1,7 @@
 #pragma once
 
-#include <cstdint>
 #include <cstddef>
+#include <cstdint>
 #include <functional>
 #include <memory>
 
@@ -70,7 +70,7 @@ struct KernelLaunchParams {
 #pragma pack(pop)
 
 // Kernel function pointer type
-using KernelFunc = void(*)(void** args, const KernelLaunchParams* params);
+using KernelFunc = void (*)(void** args, const KernelLaunchParams* params);
 
 // Kernel registry
 class KernelRegistry {
@@ -86,4 +86,4 @@ public:
 // Factory function (implemented per backend)
 std::unique_ptr<KernelRegistry> create_kernel_registry();
 
-} // namespace gpuabi
+}  // namespace gpuabi

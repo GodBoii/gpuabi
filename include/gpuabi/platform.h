@@ -1,38 +1,38 @@
 #pragma once
 
-#include <cstdint>
 #include <cstddef>
+#include <cstdint>
 
 // Platform detection and abstraction
 
 #if defined(GPU_BACKEND_CUDA)
-    #include <cuda_runtime.h>
-    #include <cuda.h>
-    #define GPU_DEVICE_FUNC __device__
-    #define GPU_HOST_FUNC __host__
-    #define GPU_GLOBAL_FUNC __global__
-    #define GPU_SHARED __shared__
-    #define GPU_SYNCTHREADS() __syncthreads()
-    #define GPU_THREADFENCE() __threadfence()
-    #define THREADS_PER_GROUP 32
+#include <cuda.h>
+#include <cuda_runtime.h>
+#define GPU_DEVICE_FUNC __device__
+#define GPU_HOST_FUNC __host__
+#define GPU_GLOBAL_FUNC __global__
+#define GPU_SHARED __shared__
+#define GPU_SYNCTHREADS() __syncthreads()
+#define GPU_THREADFENCE() __threadfence()
+#define THREADS_PER_GROUP 32
 #elif defined(GPU_BACKEND_ROCM)
-    #include <hip/hip_runtime.h>
-    #define GPU_DEVICE_FUNC __device__
-    #define GPU_HOST_FUNC __host__
-    #define GPU_GLOBAL_FUNC __global__
-    #define GPU_SHARED __shared__
-    #define GPU_SYNCTHREADS() __syncthreads()
-    #define GPU_THREADFENCE() __threadfence()
-    #define THREADS_PER_GROUP 64
+#include <hip/hip_runtime.h>
+#define GPU_DEVICE_FUNC __device__
+#define GPU_HOST_FUNC __host__
+#define GPU_GLOBAL_FUNC __global__
+#define GPU_SHARED __shared__
+#define GPU_SYNCTHREADS() __syncthreads()
+#define GPU_THREADFENCE() __threadfence()
+#define THREADS_PER_GROUP 64
 #else
-    // Mock backend
-    #define GPU_DEVICE_FUNC
-    #define GPU_HOST_FUNC
-    #define GPU_GLOBAL_FUNC
-    #define GPU_SHARED
-    #define GPU_SYNCTHREADS()
-    #define GPU_THREADFENCE()
-    #define THREADS_PER_GROUP 32
+// Mock backend
+#define GPU_DEVICE_FUNC
+#define GPU_HOST_FUNC
+#define GPU_GLOBAL_FUNC
+#define GPU_SHARED
+#define GPU_SYNCTHREADS()
+#define GPU_THREADFENCE()
+#define THREADS_PER_GROUP 32
 #endif
 
 namespace gpuabi {
@@ -92,5 +92,5 @@ GpuError device_synchronize();
 GpuError get_last_error();
 const char* get_error_string(GpuError error);
 
-} // namespace platform
-} // namespace gpuabi
+}  // namespace platform
+}  // namespace gpuabi

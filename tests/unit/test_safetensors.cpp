@@ -1,8 +1,10 @@
 #include <gtest/gtest.h>
+
+#include <cstring>
+#include <fstream>
+
 #include "../../src/adapters/safetensors.h"
 #include "gpuabi/memory.h"
-#include <fstream>
-#include <cstring>
 
 using namespace gpuabi;
 
@@ -191,8 +193,10 @@ protected:
         // Note: Skipping __metadata__ as it contains string values
         std::string header =
             "{\"embed.weight\":{\"dtype\":\"F16\",\"shape\":[32000,4096],\"data_offsets\":[0,32]},"
-            "\"layer.0.attention.q_proj.weight\":{\"dtype\":\"F16\",\"shape\":[4096,4096],\"data_offsets\":[32,64]},"
-            "\"layer.0.attention.k_proj.weight\":{\"dtype\":\"F16\",\"shape\":[4096,4096],\"data_offsets\":[64,96]}}";
+            "\"layer.0.attention.q_proj.weight\":{\"dtype\":\"F16\",\"shape\":[4096,4096],\"data_"
+            "offsets\":[32,64]},"
+            "\"layer.0.attention.k_proj.weight\":{\"dtype\":\"F16\",\"shape\":[4096,4096],\"data_"
+            "offsets\":[64,96]}}";
 
         while (header.size() % 8 != 0) {
             header += ' ';
@@ -212,9 +216,7 @@ protected:
         pool_ = create_memory_pool(1024 * 1024);
     }
 
-    void TearDown() override {
-        std::remove(test_file_.c_str());
-    }
+    void TearDown() override { std::remove(test_file_.c_str()); }
 
     std::string test_file_;
     std::unique_ptr<MemoryPool> pool_;

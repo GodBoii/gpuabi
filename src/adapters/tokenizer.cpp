@@ -1,10 +1,11 @@
 #include "tokenizer.h"
-#include <fstream>
-#include <sstream>
+
 #include <algorithm>
 #include <cctype>
-#include <cstring>
 #include <climits>
+#include <cstring>
+#include <fstream>
+#include <sstream>
 
 namespace gpuabi {
 
@@ -40,11 +41,21 @@ const char* parse_json_string(const char* p, const char* end, std::string& out) 
         if (*p == '\\' && p + 1 < end) {
             p++;
             switch (*p) {
-                case 'n': out += '\n'; break;
-                case 't': out += '\t'; break;
-                case 'r': out += '\r'; break;
-                case '"': out += '"'; break;
-                case '\\': out += '\\'; break;
+                case 'n':
+                    out += '\n';
+                    break;
+                case 't':
+                    out += '\t';
+                    break;
+                case 'r':
+                    out += '\r';
+                    break;
+                case '"':
+                    out += '"';
+                    break;
+                case '\\':
+                    out += '\\';
+                    break;
                 case 'u':
                     // Unicode escape - simplified handling
                     if (p + 4 < end) {
@@ -53,9 +64,12 @@ const char* parse_json_string(const char* p, const char* end, std::string& out) 
                         for (int i = 0; i < 4; i++) {
                             p++;
                             char c = *p;
-                            if (c >= '0' && c <= '9') code = code * 16 + (c - '0');
-                            else if (c >= 'a' && c <= 'f') code = code * 16 + (c - 'a' + 10);
-                            else if (c >= 'A' && c <= 'F') code = code * 16 + (c - 'A' + 10);
+                            if (c >= '0' && c <= '9')
+                                code = code * 16 + (c - '0');
+                            else if (c >= 'a' && c <= 'f')
+                                code = code * 16 + (c - 'a' + 10);
+                            else if (c >= 'A' && c <= 'F')
+                                code = code * 16 + (c - 'A' + 10);
                         }
                         // Convert to UTF-8
                         if (code < 0x80) {
@@ -70,7 +84,9 @@ const char* parse_json_string(const char* p, const char* end, std::string& out) 
                         }
                     }
                     break;
-                default: out += *p; break;
+                default:
+                    out += *p;
+                    break;
             }
         } else {
             out += *p;
@@ -138,13 +154,15 @@ const char* find_json_key(const char* json, const char* end, const std::string& 
                 }
                 if (*p == '"') in_string = false;
             } else {
-                if (*p == '"') in_string = true;
-                else if (*p == '{' || *p == '[') depth++;
+                if (*p == '"')
+                    in_string = true;
+                else if (*p == '{' || *p == '[')
+                    depth++;
                 else if (*p == '}' || *p == ']') {
                     if (depth == 0) break;
                     depth--;
-                }
-                else if (*p == ',' && depth == 0) break;
+                } else if (*p == ',' && depth == 0)
+                    break;
             }
             p++;
         }
@@ -276,8 +294,10 @@ Status BPETokenizer::load(const std::string& path) {
                     int depth = 1;
                     while (obj_end < end && depth > 0) {
                         obj_end++;
-                        if (*obj_end == '{') depth++;
-                        else if (*obj_end == '}') depth--;
+                        if (*obj_end == '{')
+                            depth++;
+                        else if (*obj_end == '}')
+                            depth--;
                     }
 
                     const char* content_ptr = find_json_key(added_ptr, obj_end, "content");
@@ -368,13 +388,17 @@ void BPETokenizer::bpe_encode(const std::string& word, std::vector<uint32_t>* to
 
     // Split into characters (UTF-8 aware)
     std::vector<std::string> parts;
-    for (size_t i = 0; i < word.size(); ) {
+    for (size_t i = 0; i < word.size();) {
         size_t char_len = 1;
         unsigned char c = static_cast<unsigned char>(word[i]);
-        if ((c & 0x80) == 0) char_len = 1;
-        else if ((c & 0xE0) == 0xC0) char_len = 2;
-        else if ((c & 0xF0) == 0xE0) char_len = 3;
-        else if ((c & 0xF8) == 0xF0) char_len = 4;
+        if ((c & 0x80) == 0)
+            char_len = 1;
+        else if ((c & 0xE0) == 0xC0)
+            char_len = 2;
+        else if ((c & 0xF0) == 0xE0)
+            char_len = 3;
+        else if ((c & 0xF8) == 0xF0)
+            char_len = 4;
 
         parts.push_back(word.substr(i, char_len));
         i += char_len;
@@ -413,8 +437,7 @@ void BPETokenizer::bpe_encode(const std::string& word, std::vector<uint32_t>* to
     }
 }
 
-Status BPETokenizer::encode(const std::string& text,
-                            std::vector<uint32_t>* tokens,
+Status BPETokenizer::encode(const std::string& text, std::vector<uint32_t>* tokens,
                             bool add_special_tokens) const {
     if (!loaded_) return Status::INVALID_STATE;
 
@@ -452,8 +475,7 @@ Status BPETokenizer::encode(const std::string& text,
     return Status::OK;
 }
 
-Status BPETokenizer::decode(const std::vector<uint32_t>& tokens,
-                            std::string* text,
+Status BPETokenizer::decode(const std::vector<uint32_t>& tokens, std::string* text,
                             bool skip_special_tokens) const {
     if (!loaded_) return Status::INVALID_STATE;
 
@@ -507,9 +529,8 @@ Status SentencePieceTokenizer::load(const std::string& path) {
     return Status::OK;
 }
 
-Status SentencePieceTokenizer::encode(const std::string& text,
-                                       std::vector<uint32_t>* tokens,
-                                       bool add_special_tokens) const {
+Status SentencePieceTokenizer::encode(const std::string& text, std::vector<uint32_t>* tokens,
+                                      bool add_special_tokens) const {
     if (!loaded_) return Status::INVALID_STATE;
 
     tokens->clear();
@@ -527,9 +548,8 @@ Status SentencePieceTokenizer::encode(const std::string& text,
     return Status::OK;
 }
 
-Status SentencePieceTokenizer::decode(const std::vector<uint32_t>& tokens,
-                                       std::string* text,
-                                       bool skip_special_tokens) const {
+Status SentencePieceTokenizer::decode(const std::vector<uint32_t>& tokens, std::string* text,
+                                      bool skip_special_tokens) const {
     if (!loaded_) return Status::INVALID_STATE;
 
     text->clear();
@@ -580,4 +600,4 @@ std::unique_ptr<Tokenizer> create_tokenizer(const std::string& path) {
     return nullptr;
 }
 
-} // namespace gpuabi
+}  // namespace gpuabi

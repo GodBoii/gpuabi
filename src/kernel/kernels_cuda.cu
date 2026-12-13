@@ -1,12 +1,14 @@
-#include "gpuabi/kernel.h"
-#include "gpuabi/abi.h"
-#include "flash_attention_cuda.cuh"
-#include <cuda_runtime.h>
 #include <cuda_fp16.h>
-#include <mma.h>
+#include <cuda_runtime.h>
 #include <curand_kernel.h>
-#include <unordered_map>
+#include <mma.h>
+
 #include <memory>
+#include <unordered_map>
+
+#include "flash_attention_cuda.cuh"
+#include "gpuabi/abi.h"
+#include "gpuabi/kernel.h"
 
 namespace gpuabi {
 
@@ -17,9 +19,9 @@ using namespace nvcuda::wmma;
 // ============================================================================
 
 struct EmbedParams {
-    const uint32_t* token_ids;    // [batch_size, seq_len]
-    const half* embed_table;      // [vocab_size, hidden_dim]
-    half* output;                 // [batch_size, seq_len, hidden_dim]
+    const uint32_t* token_ids;  // [batch_size, seq_len]
+    const half* embed_table;    // [vocab_size, hidden_dim]
+    half* output;               // [batch_size, seq_len, hidden_dim]
     uint32_t batch_size;
     uint32_t seq_len;
     uint32_t vocab_size;
@@ -27,9 +29,9 @@ struct EmbedParams {
 };
 
 struct RMSNormParams {
-    const half* input;            // [batch_size, seq_len, hidden_dim]
-    const half* weight;           // [hidden_dim]
-    half* output;                 // [batch_size, seq_len, hidden_dim]
+    const half* input;   // [batch_size, seq_len, hidden_dim]
+    const half* weight;  // [hidden_dim]
+    half* output;        // [batch_size, seq_len, hidden_dim]
     float eps;
     uint32_t batch_size;
     uint32_t seq_len;
@@ -37,13 +39,13 @@ struct RMSNormParams {
 };
 
 struct AttentionPrefillParams {
-    const half* q;                // [batch_size, seq_len, num_heads, head_dim]
-    const half* k;                // [batch_size, seq_len, num_kv_heads, head_dim]
-    const half* v;                // [batch_size, seq_len, num_kv_heads, head_dim]
-    half* output;                 // [batch_size, seq_len, num_heads, head_dim]
-    half* kv_cache;               // Paged KV cache
-    const int* page_table;        // Page table for this request
-    float scale;                  // 1/sqrt(head_dim)
+    const half* q;          // [batch_size, seq_len, num_heads, head_dim]
+    const half* k;          // [batch_size, seq_len, num_kv_heads, head_dim]
+    const half* v;          // [batch_size, seq_len, num_kv_heads, head_dim]
+    half* output;           // [batch_size, seq_len, num_heads, head_dim]
+    half* kv_cache;         // Paged KV cache
+    const int* page_table;  // Page table for this request
+    float scale;            // 1/sqrt(head_dim)
     uint32_t batch_size;
     uint32_t seq_len;
     uint32_t num_heads;
@@ -53,11 +55,11 @@ struct AttentionPrefillParams {
 };
 
 struct AttentionDecodeParams {
-    const half* q;                // [batch_size, 1, num_heads, head_dim]
-    half* output;                 // [batch_size, 1, num_heads, head_dim]
-    const half* kv_cache;         // Paged KV cache
-    const int* page_table;        // Page table per request
-    const int* seq_lens;          // Sequence length per request
+    const half* q;          // [batch_size, 1, num_heads, head_dim]
+    half* output;           // [batch_size, 1, num_heads, head_dim]
+    const half* kv_cache;   // Paged KV cache
+    const int* page_table;  // Page table per request
+    const int* seq_lens;    // Sequence length per request
     float scale;
     uint32_t batch_size;
     uint32_t num_heads;
@@ -70,12 +72,12 @@ struct AttentionDecodeParams {
 };
 
 struct MLPParams {
-    const half* input;            // [batch_size, seq_len, hidden_dim]
-    const half* gate_weight;      // [intermediate_dim, hidden_dim]
-    const half* up_weight;        // [intermediate_dim, hidden_dim]
-    const half* down_weight;      // [hidden_dim, intermediate_dim]
-    half* output;                 // [batch_size, seq_len, hidden_dim]
-    half* workspace;              // [batch_size, seq_len, intermediate_dim]
+    const half* input;        // [batch_size, seq_len, hidden_dim]
+    const half* gate_weight;  // [intermediate_dim, hidden_dim]
+    const half* up_weight;    // [intermediate_dim, hidden_dim]
+    const half* down_weight;  // [hidden_dim, intermediate_dim]
+    half* output;             // [batch_size, seq_len, hidden_dim]
+    half* workspace;          // [batch_size, seq_len, intermediate_dim]
     uint32_t batch_size;
     uint32_t seq_len;
     uint32_t hidden_dim;
@@ -83,18 +85,18 @@ struct MLPParams {
 };
 
 struct LMHeadParams {
-    const half* input;            // [batch_size, hidden_dim]
-    const half* weight;           // [vocab_size, hidden_dim]
-    float* logits;                // [batch_size, vocab_size]
+    const half* input;   // [batch_size, hidden_dim]
+    const half* weight;  // [vocab_size, hidden_dim]
+    float* logits;       // [batch_size, vocab_size]
     uint32_t batch_size;
     uint32_t hidden_dim;
     uint32_t vocab_size;
 };
 
 struct SampleParams {
-    const float* logits;          // [batch_size, vocab_size]
-    uint32_t* output_tokens;      // [batch_size]
-    float* output_logprobs;       // [batch_size] (optional)
+    const float* logits;      // [batch_size, vocab_size]
+    uint32_t* output_tokens;  // [batch_size]
+    float* output_logprobs;   // [batch_size] (optional)
     float temperature;
     float top_p;
     uint32_t top_k;
@@ -107,13 +109,10 @@ struct SampleParams {
 // Optimized Embedding Kernel (Vectorized)
 // ============================================================================
 
-__global__ void embed_kernel_fp16_vectorized(
-    const uint32_t* __restrict__ token_ids,
-    const half* __restrict__ embed_table,
-    half* __restrict__ output,
-    const uint32_t total_tokens,
-    const uint32_t hidden_dim
-) {
+__global__ void embed_kernel_fp16_vectorized(const uint32_t* __restrict__ token_ids,
+                                             const half* __restrict__ embed_table,
+                                             half* __restrict__ output, const uint32_t total_tokens,
+                                             const uint32_t hidden_dim) {
     // Use half2 for vectorized memory access
     const int token_idx = blockIdx.x;
     const int tid = threadIdx.x;
@@ -141,14 +140,11 @@ __global__ void embed_kernel_fp16_vectorized(
 // Optimized RMSNorm Kernel
 // ============================================================================
 
-template<int HIDDEN_DIM>
-__global__ void rmsnorm_kernel_fp16_optimized(
-    const half* __restrict__ input,
-    const half* __restrict__ weight,
-    half* __restrict__ output,
-    const float eps,
-    const uint32_t num_tokens
-) {
+template <int HIDDEN_DIM>
+__global__ void rmsnorm_kernel_fp16_optimized(const half* __restrict__ input,
+                                              const half* __restrict__ weight,
+                                              half* __restrict__ output, const float eps,
+                                              const uint32_t num_tokens) {
     const int pos = blockIdx.x;
     const int tid = threadIdx.x;
     const int num_threads = blockDim.x;
@@ -174,8 +170,8 @@ __global__ void rmsnorm_kernel_fp16_optimized(
         sum_sq += fval.x * fval.x + fval.y * fval.y;
     }
 
-    // Warp-level reduction
-    #pragma unroll
+// Warp-level reduction
+#pragma unroll
     for (int offset = 16; offset > 0; offset /= 2) {
         sum_sq += __shfl_xor_sync(0xffffffff, sum_sq, offset);
     }
@@ -191,7 +187,7 @@ __global__ void rmsnorm_kernel_fp16_optimized(
 
     if (warp_id == 0) {
         sum_sq = (lane < (num_threads / 32)) ? sdata[lane] : 0.0f;
-        #pragma unroll
+#pragma unroll
         for (int offset = 16; offset > 0; offset /= 2) {
             sum_sq += __shfl_xor_sync(0xffffffff, sum_sq, offset);
         }
@@ -226,14 +222,9 @@ __global__ void rmsnorm_kernel_fp16_optimized(
 
 // Tiled GEMM for LM head: logits = input @ weight.T
 // input: [batch, hidden], weight: [vocab, hidden], logits: [batch, vocab]
-__global__ void lm_head_kernel_wmma(
-    const half* __restrict__ input,
-    const half* __restrict__ weight,
-    float* __restrict__ logits,
-    const int batch_size,
-    const int hidden_dim,
-    const int vocab_size
-) {
+__global__ void lm_head_kernel_wmma(const half* __restrict__ input, const half* __restrict__ weight,
+                                    float* __restrict__ logits, const int batch_size,
+                                    const int hidden_dim, const int vocab_size) {
     // Each block computes a tile of the output
     const int WMMA_M = 16, WMMA_N = 16, WMMA_K = 16;
 
@@ -285,14 +276,9 @@ __global__ void lm_head_kernel_wmma(
 }
 
 // Fallback for non-tensor-core compatible sizes
-__global__ void lm_head_kernel_fp16(
-    const half* __restrict__ input,
-    const half* __restrict__ weight,
-    float* __restrict__ logits,
-    const uint32_t batch_size,
-    const uint32_t hidden_dim,
-    const uint32_t vocab_size
-) {
+__global__ void lm_head_kernel_fp16(const half* __restrict__ input, const half* __restrict__ weight,
+                                    float* __restrict__ logits, const uint32_t batch_size,
+                                    const uint32_t hidden_dim, const uint32_t vocab_size) {
     const int batch_idx = blockIdx.y;
     const int vocab_idx = blockIdx.x * blockDim.x + threadIdx.x;
 
@@ -324,12 +310,10 @@ __global__ void lm_head_kernel_fp16(
 // ============================================================================
 
 // Greedy sampling with efficient argmax
-__global__ void sample_greedy_kernel_optimized(
-    const float* __restrict__ logits,
-    uint32_t* __restrict__ output_tokens,
-    float* __restrict__ output_logprobs,
-    const uint32_t vocab_size
-) {
+__global__ void sample_greedy_kernel_optimized(const float* __restrict__ logits,
+                                               uint32_t* __restrict__ output_tokens,
+                                               float* __restrict__ output_logprobs,
+                                               const uint32_t vocab_size) {
     const int batch_idx = blockIdx.x;
     const int tid = threadIdx.x;
     const int num_threads = blockDim.x;
@@ -376,15 +360,11 @@ __global__ void sample_greedy_kernel_optimized(
 }
 
 // Top-k sampling with partial sort
-__global__ void sample_topk_kernel_optimized(
-    const float* __restrict__ logits,
-    uint32_t* __restrict__ output_tokens,
-    float* __restrict__ output_logprobs,
-    const float temperature,
-    const uint32_t top_k,
-    const uint32_t vocab_size,
-    const uint64_t seed
-) {
+__global__ void sample_topk_kernel_optimized(const float* __restrict__ logits,
+                                             uint32_t* __restrict__ output_tokens,
+                                             float* __restrict__ output_logprobs,
+                                             const float temperature, const uint32_t top_k,
+                                             const uint32_t vocab_size, const uint64_t seed) {
     const int batch_idx = blockIdx.x;
     const int tid = threadIdx.x;
 
@@ -412,8 +392,7 @@ __global__ void sample_topk_kernel_optimized(
             for (int j = 0; j < top_k; j++) {
                 if (val > topk_vals[j]) {
                     // Shift and insert (need atomics for correctness)
-                    atomicMax(reinterpret_cast<int*>(&topk_vals[j]),
-                              __float_as_int(val));
+                    atomicMax(reinterpret_cast<int*>(&topk_vals[j]), __float_as_int(val));
                     break;
                 }
             }
@@ -458,15 +437,11 @@ __global__ void sample_topk_kernel_optimized(
 }
 
 // Top-p (nucleus) sampling
-__global__ void sample_topp_kernel_optimized(
-    const float* __restrict__ logits,
-    uint32_t* __restrict__ output_tokens,
-    float* __restrict__ output_logprobs,
-    const float temperature,
-    const float top_p,
-    const uint32_t vocab_size,
-    const uint64_t seed
-) {
+__global__ void sample_topp_kernel_optimized(const float* __restrict__ logits,
+                                             uint32_t* __restrict__ output_tokens,
+                                             float* __restrict__ output_logprobs,
+                                             const float temperature, const float top_p,
+                                             const uint32_t vocab_size, const uint64_t seed) {
     const int batch_idx = blockIdx.x;
 
     if (threadIdx.x != 0) return;
@@ -524,8 +499,7 @@ void launch_embed_fp16(void** args, const KernelLaunchParams* params) {
     dim3 block(min(256u, (p->hidden_dim + 1) / 2));
 
     embed_kernel_fp16_vectorized<<<grid, block, 0, static_cast<cudaStream_t>(params->stream)>>>(
-        p->token_ids, p->embed_table, p->output, total_tokens, p->hidden_dim
-    );
+        p->token_ids, p->embed_table, p->output, total_tokens, p->hidden_dim);
 }
 
 void launch_rmsnorm_fp16(void** args, const KernelLaunchParams* params) {
@@ -538,26 +512,22 @@ void launch_rmsnorm_fp16(void** args, const KernelLaunchParams* params) {
 
     // Template dispatch based on hidden_dim (common sizes)
     if (p->hidden_dim == 4096) {
-        rmsnorm_kernel_fp16_optimized<4096><<<grid, block, shared_mem,
-            static_cast<cudaStream_t>(params->stream)>>>(
-            p->input, p->weight, p->output, p->eps, num_tokens
-        );
+        rmsnorm_kernel_fp16_optimized<4096>
+            <<<grid, block, shared_mem, static_cast<cudaStream_t>(params->stream)>>>(
+                p->input, p->weight, p->output, p->eps, num_tokens);
     } else if (p->hidden_dim == 5120) {
-        rmsnorm_kernel_fp16_optimized<5120><<<grid, block, shared_mem,
-            static_cast<cudaStream_t>(params->stream)>>>(
-            p->input, p->weight, p->output, p->eps, num_tokens
-        );
+        rmsnorm_kernel_fp16_optimized<5120>
+            <<<grid, block, shared_mem, static_cast<cudaStream_t>(params->stream)>>>(
+                p->input, p->weight, p->output, p->eps, num_tokens);
     } else if (p->hidden_dim == 8192) {
-        rmsnorm_kernel_fp16_optimized<8192><<<grid, block, shared_mem,
-            static_cast<cudaStream_t>(params->stream)>>>(
-            p->input, p->weight, p->output, p->eps, num_tokens
-        );
+        rmsnorm_kernel_fp16_optimized<8192>
+            <<<grid, block, shared_mem, static_cast<cudaStream_t>(params->stream)>>>(
+                p->input, p->weight, p->output, p->eps, num_tokens);
     } else {
         // Fallback for other sizes - use dynamic shared memory
-        rmsnorm_kernel_fp16_optimized<4096><<<grid, block, shared_mem,
-            static_cast<cudaStream_t>(params->stream)>>>(
-            p->input, p->weight, p->output, p->eps, num_tokens
-        );
+        rmsnorm_kernel_fp16_optimized<4096>
+            <<<grid, block, shared_mem, static_cast<cudaStream_t>(params->stream)>>>(
+                p->input, p->weight, p->output, p->eps, num_tokens);
     }
 }
 
@@ -571,25 +541,22 @@ void launch_attention_prefill_fp16(void** args, const KernelLaunchParams* params
     dim3 block(flash::NUM_WARPS * flash::WARP_SIZE);
 
     // Shared memory for Q, K, V tiles and S matrix
-    size_t shared_mem = (flash::BLOCK_M * p->head_dim +
-                         flash::BLOCK_N * p->head_dim +
-                         flash::BLOCK_N * p->head_dim +
-                         flash::BLOCK_M * flash::BLOCK_N) * sizeof(half) +
+    size_t shared_mem = (flash::BLOCK_M * p->head_dim + flash::BLOCK_N * p->head_dim +
+                         flash::BLOCK_N * p->head_dim + flash::BLOCK_M * flash::BLOCK_N) *
+                            sizeof(half) +
                         flash::NUM_WARPS * sizeof(float);
 
     // Dispatch based on head dimension
     if (p->head_dim == 64) {
-        flash::flash_attention_prefill_kernel<64><<<grid, block, shared_mem,
-            static_cast<cudaStream_t>(params->stream)>>>(
-            p->q, p->k, p->v, p->output, p->scale,
-            p->seq_len, p->num_heads, p->num_kv_heads, p->batch_size
-        );
+        flash::flash_attention_prefill_kernel<64>
+            <<<grid, block, shared_mem, static_cast<cudaStream_t>(params->stream)>>>(
+                p->q, p->k, p->v, p->output, p->scale, p->seq_len, p->num_heads, p->num_kv_heads,
+                p->batch_size);
     } else if (p->head_dim == 128) {
-        flash::flash_attention_prefill_kernel<128><<<grid, block, shared_mem,
-            static_cast<cudaStream_t>(params->stream)>>>(
-            p->q, p->k, p->v, p->output, p->scale,
-            p->seq_len, p->num_heads, p->num_kv_heads, p->batch_size
-        );
+        flash::flash_attention_prefill_kernel<128>
+            <<<grid, block, shared_mem, static_cast<cudaStream_t>(params->stream)>>>(
+                p->q, p->k, p->v, p->output, p->scale, p->seq_len, p->num_heads, p->num_kv_heads,
+                p->batch_size);
     }
 }
 
@@ -602,19 +569,17 @@ void launch_attention_decode_fp16(void** args, const KernelLaunchParams* params)
 
     // Dispatch based on head dimension and page size
     if (p->head_dim == 128 && p->page_size == 16) {
-        flash::flash_attention_decode_kernel<128, 16><<<grid, block, shared_mem,
-            static_cast<cudaStream_t>(params->stream)>>>(
-            p->q, p->output, p->kv_cache, p->page_table, reinterpret_cast<const int*>(p->seq_lens),
-            p->scale, p->num_heads, p->num_kv_heads,
-            p->max_pages_per_seq, p->num_pages_total
-        );
+        flash::flash_attention_decode_kernel<128, 16>
+            <<<grid, block, shared_mem, static_cast<cudaStream_t>(params->stream)>>>(
+                p->q, p->output, p->kv_cache, p->page_table,
+                reinterpret_cast<const int*>(p->seq_lens), p->scale, p->num_heads, p->num_kv_heads,
+                p->max_pages_per_seq, p->num_pages_total);
     } else if (p->head_dim == 64 && p->page_size == 16) {
-        flash::flash_attention_decode_kernel<64, 16><<<grid, block, shared_mem,
-            static_cast<cudaStream_t>(params->stream)>>>(
-            p->q, p->output, p->kv_cache, p->page_table, reinterpret_cast<const int*>(p->seq_lens),
-            p->scale, p->num_heads, p->num_kv_heads,
-            p->max_pages_per_seq, p->num_pages_total
-        );
+        flash::flash_attention_decode_kernel<64, 16>
+            <<<grid, block, shared_mem, static_cast<cudaStream_t>(params->stream)>>>(
+                p->q, p->output, p->kv_cache, p->page_table,
+                reinterpret_cast<const int*>(p->seq_lens), p->scale, p->num_heads, p->num_kv_heads,
+                p->max_pages_per_seq, p->num_pages_total);
     }
 }
 
@@ -629,9 +594,8 @@ void launch_mlp_swiglu_fp16(void** args, const KernelLaunchParams* params) {
         dim3 block(256);
 
         flash::swiglu_mlp_kernel<<<grid, block, 0, static_cast<cudaStream_t>(params->stream)>>>(
-            p->input, p->gate_weight, p->up_weight, p->down_weight,
-            p->output, p->workspace, batch_seq, p->hidden_dim, p->intermediate_dim
-        );
+            p->input, p->gate_weight, p->up_weight, p->down_weight, p->output, p->workspace,
+            batch_seq, p->hidden_dim, p->intermediate_dim);
     }
 
     // Second kernel: down projection
@@ -640,8 +604,7 @@ void launch_mlp_swiglu_fp16(void** args, const KernelLaunchParams* params) {
         dim3 block(256);
 
         flash::mlp_down_proj_kernel<<<grid, block, 0, static_cast<cudaStream_t>(params->stream)>>>(
-            p->workspace, p->down_weight, p->output, batch_seq, p->hidden_dim, p->intermediate_dim
-        );
+            p->workspace, p->down_weight, p->output, batch_seq, p->hidden_dim, p->intermediate_dim);
     }
 }
 
@@ -654,17 +617,15 @@ void launch_lm_head_fp16(void** args, const KernelLaunchParams* params) {
         dim3 block(32, 4);  // 4 warps
 
         lm_head_kernel_wmma<<<grid, block, 16 * 16 * sizeof(float),
-            static_cast<cudaStream_t>(params->stream)>>>(
-            p->input, p->weight, p->logits, p->batch_size, p->hidden_dim, p->vocab_size
-        );
+                              static_cast<cudaStream_t>(params->stream)>>>(
+            p->input, p->weight, p->logits, p->batch_size, p->hidden_dim, p->vocab_size);
     } else {
         // Fallback kernel
         dim3 grid((p->vocab_size + 255) / 256, p->batch_size);
         dim3 block(256);
 
         lm_head_kernel_fp16<<<grid, block, 0, static_cast<cudaStream_t>(params->stream)>>>(
-            p->input, p->weight, p->logits, p->batch_size, p->hidden_dim, p->vocab_size
-        );
+            p->input, p->weight, p->logits, p->batch_size, p->hidden_dim, p->vocab_size);
     }
 }
 
@@ -676,9 +637,8 @@ void launch_sample_greedy(void** args, const KernelLaunchParams* params) {
     size_t shared_mem = 256 * (sizeof(float) + sizeof(uint32_t));
 
     sample_greedy_kernel_optimized<<<grid, block, shared_mem,
-        static_cast<cudaStream_t>(params->stream)>>>(
-        p->logits, p->output_tokens, p->output_logprobs, p->vocab_size
-    );
+                                     static_cast<cudaStream_t>(params->stream)>>>(
+        p->logits, p->output_tokens, p->output_logprobs, p->vocab_size);
 }
 
 void launch_sample_topk(void** args, const KernelLaunchParams* params) {
@@ -689,10 +649,9 @@ void launch_sample_topk(void** args, const KernelLaunchParams* params) {
     size_t shared_mem = p->top_k * (sizeof(float) + sizeof(uint32_t)) + p->top_k * sizeof(float);
 
     sample_topk_kernel_optimized<<<grid, block, shared_mem,
-        static_cast<cudaStream_t>(params->stream)>>>(
-        p->logits, p->output_tokens, p->output_logprobs,
-        p->temperature, p->top_k, p->vocab_size, p->seed
-    );
+                                   static_cast<cudaStream_t>(params->stream)>>>(
+        p->logits, p->output_tokens, p->output_logprobs, p->temperature, p->top_k, p->vocab_size,
+        p->seed);
 }
 
 void launch_sample_topp(void** args, const KernelLaunchParams* params) {
@@ -701,11 +660,9 @@ void launch_sample_topp(void** args, const KernelLaunchParams* params) {
     dim3 grid(p->batch_size);
     dim3 block(1);  // Single thread per batch for simplicity
 
-    sample_topp_kernel_optimized<<<grid, block, 0,
-        static_cast<cudaStream_t>(params->stream)>>>(
-        p->logits, p->output_tokens, p->output_logprobs,
-        p->temperature, p->top_p, p->vocab_size, p->seed
-    );
+    sample_topp_kernel_optimized<<<grid, block, 0, static_cast<cudaStream_t>(params->stream)>>>(
+        p->logits, p->output_tokens, p->output_logprobs, p->temperature, p->top_p, p->vocab_size,
+        p->seed);
 }
 
 // ============================================================================
@@ -714,9 +671,7 @@ void launch_sample_topp(void** args, const KernelLaunchParams* params) {
 
 class CudaKernelRegistry : public KernelRegistry {
 public:
-    CudaKernelRegistry() {
-        register_builtin_kernels();
-    }
+    CudaKernelRegistry() { register_builtin_kernels(); }
 
     bool register_kernel(KernelId id, const KernelDesc& desc, KernelFunc func) override {
         auto key = static_cast<uint32_t>(id);
@@ -741,9 +696,7 @@ public:
         return it->second.func;
     }
 
-    size_t get_kernel_count() const override {
-        return kernels_.size();
-    }
+    size_t get_kernel_count() const override { return kernels_.size(); }
 
 private:
     void register_builtin_kernels() {
@@ -856,4 +809,4 @@ std::unique_ptr<KernelRegistry> create_kernel_registry() {
     return std::make_unique<CudaKernelRegistry>();
 }
 
-} // namespace gpuabi
+}  // namespace gpuabi

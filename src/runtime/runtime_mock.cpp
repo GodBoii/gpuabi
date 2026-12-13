@@ -1,13 +1,14 @@
-#include "gpuabi/runtime.h"
-#include "gpuabi/abi.h"
 #include <atomic>
-#include <cstring>
-#include <thread>
 #include <chrono>
-#include <queue>
+#include <cstring>
 #include <mutex>
-#include <unordered_map>
+#include <queue>
 #include <set>
+#include <thread>
+#include <unordered_map>
+
+#include "gpuabi/abi.h"
+#include "gpuabi/runtime.h"
 
 namespace gpuabi {
 
@@ -15,10 +16,7 @@ namespace gpuabi {
 
 class MockRuntime : public Runtime {
 public:
-    MockRuntime()
-        : running_(false)
-        , next_request_id_(1)
-    {
+    MockRuntime() : running_(false), next_request_id_(1) {
         config_.abi_major = ABI_MAJOR;
         config_.abi_minor = ABI_MINOR;
         config_.max_batch_size = 32;
@@ -26,9 +24,7 @@ public:
         config_.kv_cache_pages = 1024;
     }
 
-    ~MockRuntime() override {
-        stop();
-    }
+    ~MockRuntime() override { stop(); }
 
     Status initialize(const RuntimeConfig& config) override {
         config_ = config;
@@ -109,9 +105,7 @@ public:
         return Status::OK;
     }
 
-    const RuntimeConfig& get_config() const override {
-        return config_;
-    }
+    const RuntimeConfig& get_config() const override { return config_; }
 
     RuntimeStats get_stats() const override {
         RuntimeStats stats = {};
@@ -230,8 +224,6 @@ private:
     std::atomic<uint64_t> tokens_generated_{0};
 };
 
-std::unique_ptr<Runtime> create_runtime() {
-    return std::make_unique<MockRuntime>();
-}
+std::unique_ptr<Runtime> create_runtime() { return std::make_unique<MockRuntime>(); }
 
-} // namespace gpuabi
+}  // namespace gpuabi

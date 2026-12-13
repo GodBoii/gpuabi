@@ -1,6 +1,7 @@
-#include "gpuabi/platform.h"
 #include <cstdlib>
 #include <cstring>
+
+#include "gpuabi/platform.h"
 
 namespace gpuabi {
 namespace platform {
@@ -100,43 +101,29 @@ GpuError stream_create(void** stream) {
     return GpuError::SUCCESS;
 }
 
-GpuError stream_destroy(void* /*stream*/) {
-    return GpuError::SUCCESS;
-}
+GpuError stream_destroy(void* /*stream*/) { return GpuError::SUCCESS; }
 
-GpuError stream_synchronize(void* /*stream*/) {
-    return GpuError::SUCCESS;
-}
+GpuError stream_synchronize(void* /*stream*/) { return GpuError::SUCCESS; }
 
 GpuError event_create(void** event) {
     *event = reinterpret_cast<void*>(1);  // Mock event handle
     return GpuError::SUCCESS;
 }
 
-GpuError event_destroy(void* /*event*/) {
-    return GpuError::SUCCESS;
-}
+GpuError event_destroy(void* /*event*/) { return GpuError::SUCCESS; }
 
-GpuError event_record(void* /*event*/, void* /*stream*/) {
-    return GpuError::SUCCESS;
-}
+GpuError event_record(void* /*event*/, void* /*stream*/) { return GpuError::SUCCESS; }
 
-GpuError event_synchronize(void* /*event*/) {
-    return GpuError::SUCCESS;
-}
+GpuError event_synchronize(void* /*event*/) { return GpuError::SUCCESS; }
 
 GpuError event_elapsed_time(float* ms, void* /*start*/, void* /*end*/) {
     *ms = 1.0f;  // Mock elapsed time
     return GpuError::SUCCESS;
 }
 
-GpuError device_synchronize() {
-    return GpuError::SUCCESS;
-}
+GpuError device_synchronize() { return GpuError::SUCCESS; }
 
-GpuError get_last_error() {
-    return GpuError::SUCCESS;
-}
+GpuError get_last_error() { return GpuError::SUCCESS; }
 
 const char* get_error_string(GpuError error) {
     switch (error) {
@@ -157,5 +144,5 @@ const char* get_error_string(GpuError error) {
     }
 }
 
-} // namespace platform
-} // namespace gpuabi
+}  // namespace platform
+}  // namespace gpuabi

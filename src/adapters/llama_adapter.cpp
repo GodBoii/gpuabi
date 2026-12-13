@@ -1,6 +1,7 @@
-#include "gpuabi/adapter.h"
-#include <fstream>
 #include <cstring>
+#include <fstream>
+
+#include "gpuabi/adapter.h"
 
 namespace gpuabi {
 
@@ -10,9 +11,7 @@ namespace gpuabi {
 
 class LlamaAdapter : public ModelAdapter {
 public:
-    LlamaAdapter() {
-        std::memset(&spec_, 0, sizeof(spec_));
-    }
+    LlamaAdapter() { std::memset(&spec_, 0, sizeof(spec_)); }
 
     Status load(const std::string& path) override {
         model_path_ = path;
@@ -57,13 +56,9 @@ public:
         return Status::OK;
     }
 
-    const ModelSpec& get_spec() const override {
-        return spec_;
-    }
+    const ModelSpec& get_spec() const override { return spec_; }
 
-    std::vector<ShapeClass> get_shape_classes() const override {
-        return shape_classes_;
-    }
+    std::vector<ShapeClass> get_shape_classes() const override { return shape_classes_; }
 
     const ExecutionPlan* get_plan(uint32_t shape_class_id) const override {
         for (const auto& plan : plans_) {
@@ -74,9 +69,7 @@ public:
         return nullptr;
     }
 
-    const ModelWeights& get_weights() const override {
-        return weights_;
-    }
+    const ModelWeights& get_weights() const override { return weights_; }
 
     Status tokenize(const std::string& text, std::vector<uint32_t>* tokens) const override {
         // TODO: Implement SentencePiece tokenization
@@ -269,7 +262,8 @@ void AdapterRegistry::register_adapter(const std::string& model_family, AdapterF
     adapters_[model_family] = std::move(factory);
 }
 
-std::unique_ptr<ModelAdapter> AdapterRegistry::create_adapter(const std::string& model_family) const {
+std::unique_ptr<ModelAdapter> AdapterRegistry::create_adapter(
+    const std::string& model_family) const {
     auto it = adapters_.find(model_family);
     if (it == adapters_.end()) {
         return nullptr;
@@ -285,4 +279,4 @@ std::vector<std::string> AdapterRegistry::list_adapters() const {
     return result;
 }
 
-} // namespace gpuabi
+}  // namespace gpuabi

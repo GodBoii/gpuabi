@@ -1,13 +1,15 @@
-#include "gpuabi/runtime.h"
-#include "gpuabi/abi.h"
-#include "gpuabi/platform.h"
 #include <hip/hip_runtime.h>
+
 #include <atomic>
-#include <thread>
 #include <mutex>
 #include <queue>
+#include <thread>
 #include <unordered_map>
 #include <vector>
+
+#include "gpuabi/abi.h"
+#include "gpuabi/platform.h"
+#include "gpuabi/runtime.h"
 
 namespace gpuabi {
 
@@ -21,17 +23,11 @@ struct alignas(64) DeviceRingHeader {
 
 // Persistent kernel that runs on device
 // Note: HIP uses __global__ just like CUDA
-__global__ void persistent_runtime_kernel(
-    DeviceRingHeader* h2d_ring,
-    void* h2d_entries,
-    size_t h2d_entry_size,
-    size_t h2d_capacity,
-    DeviceRingHeader* d2h_ring,
-    void* d2h_entries,
-    size_t d2h_entry_size,
-    size_t d2h_capacity,
-    volatile uint32_t* shutdown_flag
-) {
+__global__ void persistent_runtime_kernel(DeviceRingHeader* h2d_ring, void* h2d_entries,
+                                          size_t h2d_entry_size, size_t h2d_capacity,
+                                          DeviceRingHeader* d2h_ring, void* d2h_entries,
+                                          size_t d2h_entry_size, size_t d2h_capacity,
+                                          volatile uint32_t* shutdown_flag) {
     // Only thread 0 processes commands (single-threaded for now)
     // Note: AMD wavefront is 64 threads, but we still use thread 0
     if (threadIdx.x != 0 || blockIdx.x != 0) return;
@@ -71,20 +67,20 @@ __global__ void persistent_runtime_kernel(
 
         // Yield - HIP doesn't have __nanosleep, use busy wait or s_sleep
         // s_sleep is AMD-specific intrinsic
-        for (volatile int i = 0; i < 1000; i++) {}
+        for (volatile int i = 0; i < 1000; i++) {
+        }
     }
 }
 
 class HipRuntime : public Runtime {
 public:
     HipRuntime()
-        : running_(false)
-        , shutdown_flag_(nullptr)
-        , h2d_ring_(nullptr)
-        , h2d_entries_(nullptr)
-        , d2h_ring_(nullptr)
-        , d2h_entries_(nullptr)
-    {}
+        : running_(false),
+          shutdown_flag_(nullptr),
+          h2d_ring_(nullptr),
+          h2d_entries_(nullptr),
+          d2h_ring_(nullptr),
+          d2h_entries_(nullptr) {}
 
     ~HipRuntime() override {
         stop();
@@ -106,8 +102,7 @@ public:
         *shutdown_flag_ = 0;
 
         // Allocate H2D ring buffer
-        size_t h2d_size = sizeof(DeviceRingHeader) +
-                          (config.h2d_queue_size * sizeof(RequestDesc));
+        size_t h2d_size = sizeof(DeviceRingHeader) + (config.h2d_queue_size * sizeof(RequestDesc));
         if (hipMallocManaged(&h2d_ring_, h2d_size) != hipSuccess) {
             cleanup();
             return Status::OUT_OF_MEMORY;
@@ -119,8 +114,8 @@ public:
         h2d_capacity_ = config.h2d_queue_size;
 
         // Allocate D2H ring buffer
-        size_t d2h_size = sizeof(DeviceRingHeader) +
-                          (config.d2h_queue_size * sizeof(StreamingCompletionDesc));
+        size_t d2h_size =
+            sizeof(DeviceRingHeader) + (config.d2h_queue_size * sizeof(StreamingCompletionDesc));
         if (hipMallocManaged(&d2h_ring_, d2h_size) != hipSuccess) {
             cleanup();
             return Status::OUT_OF_MEMORY;
@@ -149,18 +144,10 @@ public:
 
         // Launch persistent kernel
         // Note: Using 64 threads per block (one wavefront) for AMD
-        hipLaunchKernelGGL(persistent_runtime_kernel,
-            dim3(1), dim3(64), 0, kernel_stream_,
-            h2d_ring_,
-            h2d_entries_,
-            sizeof(RequestDesc),
-            h2d_capacity_,
-            d2h_ring_,
-            d2h_entries_,
-            sizeof(StreamingCompletionDesc),
-            d2h_capacity_,
-            shutdown_flag_
-        );
+        hipLaunchKernelGGL(persistent_runtime_kernel, dim3(1), dim3(64), 0, kernel_stream_,
+                           h2d_ring_, h2d_entries_, sizeof(RequestDesc), h2d_capacity_, d2h_ring_,
+                           d2h_entries_, sizeof(StreamingCompletionDesc), d2h_capacity_,
+                           shutdown_flag_);
 
         hipError_t err = hipGetLastError();
         if (err != hipSuccess) {
@@ -208,9 +195,8 @@ public:
 
         // Assign request ID
         uint64_t id = next_request_id_++;
-        RequestDesc* entry = reinterpret_cast<RequestDesc*>(
-            static_cast<uint8_t*>(h2d_entries_) + (head * sizeof(RequestDesc))
-        );
+        RequestDesc* entry = reinterpret_cast<RequestDesc*>(static_cast<uint8_t*>(h2d_entries_) +
+                                                            (head * sizeof(RequestDesc)));
 
         *entry = request;
         entry->request_id = id;
@@ -242,9 +228,8 @@ public:
             uint64_t request_id;
         };
 
-        CancelCmd* entry = reinterpret_cast<CancelCmd*>(
-            static_cast<uint8_t*>(h2d_entries_) + (head * sizeof(RequestDesc))
-        );
+        CancelCmd* entry = reinterpret_cast<CancelCmd*>(static_cast<uint8_t*>(h2d_entries_) +
+                                                        (head * sizeof(RequestDesc)));
         entry->cmd_type = static_cast<uint32_t>(CommandType::CANCEL_REQUEST);
         entry->request_id = request_id;
 
@@ -284,9 +269,7 @@ public:
         return Status::OK;
     }
 
-    const RuntimeConfig& get_config() const override {
-        return config_;
-    }
+    const RuntimeConfig& get_config() const override { return config_; }
 
     RuntimeStats get_stats() const override {
         RuntimeStats stats = {};
@@ -322,8 +305,7 @@ private:
 
             while (head != tail) {
                 StreamingCompletionDesc* entry = reinterpret_cast<StreamingCompletionDesc*>(
-                    static_cast<uint8_t*>(d2h_entries_) + (tail * sizeof(StreamingCompletionDesc))
-                );
+                    static_cast<uint8_t*>(d2h_entries_) + (tail * sizeof(StreamingCompletionDesc)));
 
                 {
                     std::lock_guard<std::mutex> lock(streaming_mutex_);
@@ -382,8 +364,6 @@ private:
     std::atomic<uint64_t> tokens_generated_{0};
 };
 
-std::unique_ptr<Runtime> create_runtime() {
-    return std::make_unique<HipRuntime>();
-}
+std::unique_ptr<Runtime> create_runtime() { return std::make_unique<HipRuntime>(); }
 
-} // namespace gpuabi
+}  // namespace gpuabi

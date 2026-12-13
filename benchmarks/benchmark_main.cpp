@@ -1,15 +1,16 @@
 // Simple benchmarking framework for gpuabi
 // Runs without requiring Google Benchmark
 
+#include <chrono>
+#include <cmath>
+#include <iomanip>
+#include <iostream>
+#include <thread>
+#include <vector>
+
+#include "gpuabi/adapter.h"
 #include "gpuabi/runtime.h"
 #include "gpuabi/scheduler.h"
-#include "gpuabi/adapter.h"
-#include <chrono>
-#include <iostream>
-#include <vector>
-#include <thread>
-#include <iomanip>
-#include <cmath>
 
 using namespace gpuabi;
 
@@ -26,7 +27,7 @@ struct BenchmarkResult {
     size_t iterations;
 };
 
-template<typename Func>
+template <typename Func>
 BenchmarkResult run_benchmark(const std::string& name, size_t iterations, Func&& fn) {
     std::vector<double> times;
     times.reserve(iterations);
@@ -69,12 +70,11 @@ BenchmarkResult run_benchmark(const std::string& name, size_t iterations, Func&&
 }
 
 void print_result(const BenchmarkResult& r) {
-    std::cout << std::left << std::setw(40) << r.name
-              << std::right << std::setw(10) << std::fixed << std::setprecision(3) << r.mean_ms << " ms"
+    std::cout << std::left << std::setw(40) << r.name << std::right << std::setw(10) << std::fixed
+              << std::setprecision(3) << r.mean_ms << " ms"
               << " +/- " << std::setw(8) << r.stddev_ms << " ms"
               << " [" << std::setw(8) << r.min_ms << " - " << std::setw(8) << r.max_ms << "]"
-              << " (" << r.iterations << " iters)"
-              << std::endl;
+              << " (" << r.iterations << " iters)" << std::endl;
 }
 
 // ============================================================================
@@ -181,8 +181,9 @@ void benchmark_tokenization() {
     }
     adapter->load("");
 
-    std::string text = "The quick brown fox jumps over the lazy dog. "
-                       "This is a sample text for benchmarking tokenization performance.";
+    std::string text =
+        "The quick brown fox jumps over the lazy dog. "
+        "This is a sample text for benchmarking tokenization performance.";
 
     auto result = run_benchmark("Tokenization (placeholder)", 10000, [&]() {
         std::vector<uint32_t> tokens;
@@ -319,11 +320,10 @@ void benchmark_concurrent_throughput() {
 
     runtime->stop();
 
-    std::cout << std::left << std::setw(40) << "Throughput test"
-              << std::right << std::setw(10) << std::fixed << std::setprecision(3)
-              << (num_requests / (total_ms / 1000.0)) << " req/s"
-              << " (" << num_requests << " requests in " << total_ms << " ms)"
-              << std::endl;
+    std::cout << std::left << std::setw(40) << "Throughput test" << std::right << std::setw(10)
+              << std::fixed << std::setprecision(3) << (num_requests / (total_ms / 1000.0))
+              << " req/s"
+              << " (" << num_requests << " requests in " << total_ms << " ms)" << std::endl;
 }
 
 // ============================================================================

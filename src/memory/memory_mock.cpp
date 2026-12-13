@@ -1,7 +1,8 @@
-#include "gpuabi/memory.h"
-#include <unordered_map>
-#include <mutex>
 #include <cstdlib>
+#include <mutex>
+#include <unordered_map>
+
+#include "gpuabi/memory.h"
 
 namespace gpuabi {
 
@@ -9,11 +10,7 @@ namespace gpuabi {
 
 class MockMemoryPool : public MemoryPool {
 public:
-    MockMemoryPool(size_t pool_size)
-        : pool_size_(pool_size)
-        , allocated_(0)
-        , next_handle_(1)
-    {}
+    MockMemoryPool(size_t pool_size) : pool_size_(pool_size), allocated_(0), next_handle_(1) {}
 
     ~MockMemoryPool() override {
         // Free all allocations
@@ -78,17 +75,11 @@ public:
         return it->second;
     }
 
-    size_t get_total_size() const override {
-        return pool_size_;
-    }
+    size_t get_total_size() const override { return pool_size_; }
 
-    size_t get_allocated_size() const override {
-        return allocated_;
-    }
+    size_t get_allocated_size() const override { return allocated_; }
 
-    size_t get_free_size() const override {
-        return pool_size_ - allocated_;
-    }
+    size_t get_free_size() const override { return pool_size_ - allocated_; }
 
 private:
     size_t pool_size_;
@@ -108,13 +99,10 @@ std::unique_ptr<MemoryPool> create_memory_pool(size_t size) {
 
 class MockKVCache : public KVCache {
 public:
-    MockKVCache(const KVCacheConfig& config)
-        : config_(config)
-        , next_page_(0)
-    {
+    MockKVCache(const KVCacheConfig& config) : config_(config), next_page_(0) {
         // Allocate all pages upfront
-        size_t page_bytes = config.page_size * config.num_layers *
-                           config.num_heads * config.head_dim * 2 * sizeof(float);  // K + V
+        size_t page_bytes = config.page_size * config.num_layers * config.num_heads *
+                            config.head_dim * 2 * sizeof(float);  // K + V
 
         for (uint32_t i = 0; i < config.max_pages; i++) {
             void* ptr = std::malloc(page_bytes);
@@ -162,17 +150,11 @@ public:
         return pages_[page_id];
     }
 
-    const KVCacheConfig& get_config() const override {
-        return config_;
-    }
+    const KVCacheConfig& get_config() const override { return config_; }
 
-    size_t get_total_pages() const override {
-        return pages_.size();
-    }
+    size_t get_total_pages() const override { return pages_.size(); }
 
-    size_t get_free_pages() const override {
-        return free_pages_.size();
-    }
+    size_t get_free_pages() const override { return free_pages_.size(); }
 
 private:
     KVCacheConfig config_;
@@ -187,4 +169,4 @@ std::unique_ptr<KVCache> create_kv_cache(const KVCacheConfig& config) {
     return std::make_unique<MockKVCache>(config);
 }
 
-} // namespace gpuabi
+}  // namespace gpuabi

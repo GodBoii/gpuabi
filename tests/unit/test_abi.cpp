@@ -1,4 +1,5 @@
 #include <gtest/gtest.h>
+
 #include "gpuabi/abi.h"
 
 using namespace gpuabi;
