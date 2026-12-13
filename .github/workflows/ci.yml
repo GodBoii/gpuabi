@@ -5,6 +5,7 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+  workflow_dispatch:
 
 env:
   BUILD_TYPE: Release
@@ -21,13 +22,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build
 
-      - name: Install GoogleTest
-        run: |
-          git clone --depth 1 --branch v1.14.0 https://github.com/google/googletest.git
-          cd googletest
-          cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr/local
-          cmake --build build
-          sudo cmake --install build
+      # GoogleTest is fetched by CMake (FetchContent) when not installed.
 
       - name: Configure CMake
         run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DGPU_BACKEND=MOCK -DBUILD_TESTS=ON
@@ -45,18 +40,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Pinned so the check matches the version used for the reformat commit.
       - name: Install clang-format
-        run: sudo apt-get update && sudo apt-get install -y clang-format
+        run: pip install clang-format==18.1.8
 
       - name: Check formatting
         run: |
-          find src include tests -name "*.cpp" -o -name "*.h" -o -name "*.cu" -o -name "*.cuh" | \
+          find src include tests benchmarks \( -name "*.cpp" -o -name "*.h" -o -name "*.hpp" -o -name "*.cu" -o -name "*.cuh" \) | \
             xargs clang-format --dry-run --Werror
 
   # CUDA build (self-hosted runner with GPU)
   build-cuda:
     runs-on: ubuntu-22.04
-    if: false  # Enable when self-hosted GPU runner is available
+    # Skipped: needs an NVIDIA GPU, which GitHub-hosted runners don't have.
+    # Enable when a self-hosted GPU runner is available.
+    if: false
     container:
       image: nvidia/cuda:12.4.0-devel-ubuntu22.04
     steps:
@@ -88,7 +86,9 @@ jobs:
   # ROCm build (self-hosted runner with AMD GPU)
   build-rocm:
     runs-on: ubuntu-22.04
-    if: false  # Enable when self-hosted AMD GPU runner is available
+    # Skipped: needs an AMD GPU, which GitHub-hosted runners don't have.
+    # Enable when a self-hosted AMD GPU runner is available.
+    if: false
     container:
       image: rocm/dev-ubuntu-22.04:6.0
     steps:
