@@ -18,7 +18,7 @@ gpuabi provides a low-level, targetable ABI that lets multiple frontends and mod
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/gpuabi.git
+git clone https://github.com/skelf-labs/gpuabi.git
 cd gpuabi
 
 # Build with mock backend (no GPU required)

@@ -102,7 +102,7 @@ vastai search offers 'gpu_name=A100_PCIE_80GB reliability>0.95 dph<1.5'
 vastai create instance OFFER_ID \
   --image nvcr.io/nvidia/pytorch:24.01-py3 \
   --disk 100 \
-  --onstart-cmd "git clone https://github.com/user/gpuabi && cd gpuabi && ./setup.sh"
+  --onstart-cmd "git clone https://github.com/skelf-labs/gpuabi && cd gpuabi && ./setup.sh"
 ```
 
 ### RunPod Template (CI/CD)
@@ -277,7 +277,7 @@ def handler(event):
     commit = event['input'].get('commit', 'main')
 
     # Clone and checkout
-    subprocess.run(['git', 'clone', 'https://github.com/user/gpuabi'])
+    subprocess.run(['git', 'clone', 'https://github.com/skelf-labs/gpuabi'])
     subprocess.run(['git', 'checkout', commit], cwd='gpuabi')
 
     # Build and test

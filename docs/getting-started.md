@@ -26,7 +26,7 @@ This guide walks you through building gpuabi and running your first inference re
 ### 1. Clone and Build
 
 ```bash
-git clone https://github.com/your-org/gpuabi.git
+git clone https://github.com/skelf-labs/gpuabi.git
 cd gpuabi
 
 # Build with mock backend (no GPU required)
