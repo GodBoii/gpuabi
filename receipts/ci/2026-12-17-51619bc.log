@@ -1,0 +1,305 @@
+# Local CI replay of .github/workflows/ci.yml (jobs build-mock and format-check)
+# repo: skelf-labs/gpuabi  commit: 51619bc4face3f00b82f7d5f5935abd20b26e569
+# date: 2026-12-17T01:40:26Z  host: x86_64 Ubuntu 26.04, 2 build jobs, no GPU
+# note: the workflow runs on ubuntu-22.04 (gcc 11, cmake 3.22); this host has newer gcc/cmake. Docker was unavailable on the host for an exact image replay.
+# command: bash receipts/ci/run-ci-local.sh <fresh clone>
+
+toolchain: cmake version 4.2.3; ninja 1.13.2; c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+== job build-mock ==
+
+-- cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGPU_BACKEND=MOCK -DBUILD_TESTS=ON
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- No GPU backend selected, building host-only (mock) version
+-- Building with mock backend (no GPU)
+CMake Warning (dev) at /usr/share/cmake-4.2/Modules/FetchContent.cmake:1383 (message):
+  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+  not set.  The policy's OLD behavior will be used.  When using a URL
+  download, the timestamps of extracted files should preferably be that of
+  the time of extraction, otherwise code that depends on the extracted
+  contents might not be rebuilt if the URL changes.  The OLD behavior
+  preserves the timestamps from the archive instead, but this is usually not
+  what you want.  Update your project to the NEW behavior or specify the
+  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+  robustness issue.
+Call Stack (most recent call first):
+  CMakeLists.txt:125 (FetchContent_Declare)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- The C compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Python3: ~/.local/bin/python3.12 (found version "3.12.14") found components: Interpreter
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- 
+-- gpuabi configuration:
+--   Version:      0.1.0
+--   CUDA backend: OFF
+--   ROCm backend: OFF
+--   Mock backend: ON
+--   Tests:        ON
+--   Benchmarks:   OFF
+-- 
+-- Configuring done (19.1s)
+-- Generating done (0.0s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    GPU_BACKEND
+
+
+-- Build files have been written to: <clone>/build
+   [exit 0]
+
+-- cmake --build build -j 2
+[1/33] Building CXX object CMakeFiles/gpuabi.dir/src/abi/commands.cpp.o
+[2/33] Building CXX object CMakeFiles/gpuabi.dir/src/abi/completion.cpp.o
+[3/33] Building CXX object CMakeFiles/gpuabi.dir/src/abi/ring_buffer.cpp.o
+[4/33] Building CXX object CMakeFiles/gpuabi.dir/src/runtime/scheduler.cpp.o
+[5/33] Building CXX object CMakeFiles/gpuabi.dir/src/adapters/llama_adapter.cpp.o
+[6/33] Building CXX object CMakeFiles/gpuabi.dir/src/adapters/safetensors.cpp.o
+[7/33] Building CXX object CMakeFiles/gpuabi.dir/src/adapters/tokenizer.cpp.o
+[8/33] Building CXX object CMakeFiles/gpuabi.dir/src/runtime/runtime_mock.cpp.o
+[9/33] Building CXX object CMakeFiles/gpuabi.dir/src/runtime/platform_mock.cpp.o
+[10/33] Building CXX object CMakeFiles/gpuabi.dir/src/memory/memory_mock.cpp.o
+[11/33] Building CXX object CMakeFiles/gpuabi.dir/src/kernel/kernel_mock.cpp.o
+[12/33] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
+[13/33] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
+[14/33] Linking CXX static library lib/libgtest.a
+[15/33] Linking CXX static library libgpuabi.a
+[16/33] Linking CXX static library lib/libgmock.a
+[17/33] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o
+[18/33] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+[19/33] Building CXX object tests/CMakeFiles/gpuabi_unit_tests.dir/unit/main.cpp.o
+[20/33] Building CXX object tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_abi.cpp.o
+[21/33] Building CXX object tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_runtime.cpp.o
+[22/33] Building CXX object tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_memory.cpp.o
+[23/33] Building CXX object tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_kernel.cpp.o
+[24/33] Building CXX object tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_ring_buffer.cpp.o
+[25/33] Building CXX object tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_safetensors.cpp.o
+[26/33] Building CXX object tests/CMakeFiles/gpuabi_integration_tests.dir/integration/main.cpp.o
+[27/33] Building CXX object tests/CMakeFiles/gpuabi_unit_tests.dir/unit/test_tokenizer.cpp.o
+[28/33] Building CXX object tests/CMakeFiles/gpuabi_integration_tests.dir/integration/test_runtime.cpp.o
+[29/33] Linking CXX static library lib/libgmock_main.a
+[30/33] Linking CXX static library lib/libgtest_main.a
+[31/33] Linking CXX executable tests/gpuabi_unit_tests
+[32/33] Building CXX object tests/CMakeFiles/gpuabi_integration_tests.dir/integration/test_e2e_inference.cpp.o
+[33/33] Linking CXX executable tests/gpuabi_integration_tests
+   [exit 0]
+
+-- ctest --output-on-failure (in build/)
+Test project <clone>/build
+      Start  1: AbiTest.AbiVersionConstants
+ 1/96 Test  #1: AbiTest.AbiVersionConstants .....................   Passed    0.00 sec
+      Start  2: AbiTest.AbiHeaderSize
+ 2/96 Test  #2: AbiTest.AbiHeaderSize ...........................   Passed    0.00 sec
+      Start  3: AbiTest.RequestDescSize
+ 3/96 Test  #3: AbiTest.RequestDescSize .........................   Passed    0.00 sec
+      Start  4: AbiTest.CompletionDescSize
+ 4/96 Test  #4: AbiTest.CompletionDescSize ......................   Passed    0.00 sec
+      Start  5: AbiTest.StreamingCompletionDesc
+ 5/96 Test  #5: AbiTest.StreamingCompletionDesc .................   Passed    0.00 sec
+      Start  6: AbiTest.CommandTypes
+ 6/96 Test  #6: AbiTest.CommandTypes ............................   Passed    0.00 sec
+      Start  7: AbiTest.StatusCodes
+ 7/96 Test  #7: AbiTest.StatusCodes .............................   Passed    0.00 sec
+      Start  8: RuntimeTest.CreateRuntime
+ 8/96 Test  #8: RuntimeTest.CreateRuntime .......................   Passed    0.00 sec
+      Start  9: RuntimeTest.Initialize
+ 9/96 Test  #9: RuntimeTest.Initialize ..........................   Passed    0.00 sec
+      Start 10: RuntimeTest.StartStop
+10/96 Test #10: RuntimeTest.StartStop ...........................   Passed    0.00 sec
+      Start 11: RuntimeTest.EnqueueRequest
+11/96 Test #11: RuntimeTest.EnqueueRequest ......................   Passed    0.00 sec
+      Start 12: RuntimeTest.StreamingRequest
+12/96 Test #12: RuntimeTest.StreamingRequest ....................   Passed    0.10 sec
+      Start 13: RuntimeTest.CancelRequest
+13/96 Test #13: RuntimeTest.CancelRequest .......................   Passed    0.00 sec
+      Start 14: RuntimeTest.GetStats
+14/96 Test #14: RuntimeTest.GetStats ............................   Passed    0.01 sec
+      Start 15: MemoryPoolTest.CreatePool
+15/96 Test #15: MemoryPoolTest.CreatePool .......................   Passed    0.00 sec
+      Start 16: MemoryPoolTest.Allocate
+16/96 Test #16: MemoryPoolTest.Allocate .........................   Passed    0.00 sec
+      Start 17: MemoryPoolTest.AllocateAndFree
+17/96 Test #17: MemoryPoolTest.AllocateAndFree ..................   Passed    0.00 sec
+      Start 18: MemoryPoolTest.GetPointer
+18/96 Test #18: MemoryPoolTest.GetPointer .......................   Passed    0.00 sec
+      Start 19: MemoryPoolTest.GetSize
+19/96 Test #19: MemoryPoolTest.GetSize ..........................   Passed    0.00 sec
+      Start 20: MemoryPoolTest.OutOfMemory
+20/96 Test #20: MemoryPoolTest.OutOfMemory ......................   Passed    0.00 sec
+      Start 21: MemoryPoolTest.InvalidHandle
+21/96 Test #21: MemoryPoolTest.InvalidHandle ....................   Passed    0.00 sec
+      Start 22: KVCacheTest.CreateCache
+22/96 Test #22: KVCacheTest.CreateCache .........................   Passed    0.00 sec
+      Start 23: KVCacheTest.AllocatePage
+23/96 Test #23: KVCacheTest.AllocatePage ........................   Passed    0.00 sec
+      Start 24: KVCacheTest.FreePage
+24/96 Test #24: KVCacheTest.FreePage ............................   Passed    0.00 sec
+      Start 25: KVCacheTest.GetPagePointer
+25/96 Test #25: KVCacheTest.GetPagePointer ......................   Passed    0.00 sec
+      Start 26: KVCacheTest.AllocateAllPages
+26/96 Test #26: KVCacheTest.AllocateAllPages ....................   Passed    0.00 sec
+      Start 27: KernelRegistryTest.CreateRegistry
+27/96 Test #27: KernelRegistryTest.CreateRegistry ...............   Passed    0.00 sec
+      Start 28: KernelRegistryTest.GetKernel
+28/96 Test #28: KernelRegistryTest.GetKernel ....................   Passed    0.00 sec
+      Start 29: KernelRegistryTest.GetKernelFunc
+29/96 Test #29: KernelRegistryTest.GetKernelFunc ................   Passed    0.00 sec
+      Start 30: KernelRegistryTest.GetNonexistentKernel
+30/96 Test #30: KernelRegistryTest.GetNonexistentKernel .........   Passed    0.00 sec
+      Start 31: KernelRegistryTest.GetNonexistentKernelFunc
+31/96 Test #31: KernelRegistryTest.GetNonexistentKernelFunc .....   Passed    0.00 sec
+      Start 32: KernelRegistryTest.RegisteredKernelAbiVersion
+32/96 Test #32: KernelRegistryTest.RegisteredKernelAbiVersion ...   Passed    0.00 sec
+      Start 33: KernelRegistryTest.AttentionKernels
+33/96 Test #33: KernelRegistryTest.AttentionKernels .............   Passed    0.00 sec
+      Start 34: KernelRegistryTest.MLPKernel
+34/96 Test #34: KernelRegistryTest.MLPKernel ....................   Passed    0.00 sec
+      Start 35: KernelRegistryTest.SamplingKernel
+35/96 Test #35: KernelRegistryTest.SamplingKernel ...............   Passed    0.00 sec
+      Start 36: RingBufferTest.InitiallyEmpty
+36/96 Test #36: RingBufferTest.InitiallyEmpty ...................   Passed    0.00 sec
+      Start 37: RingBufferTest.PushPop
+37/96 Test #37: RingBufferTest.PushPop ..........................   Passed    0.00 sec
+      Start 38: RingBufferTest.PopEmpty
+38/96 Test #38: RingBufferTest.PopEmpty .........................   Passed    0.00 sec
+      Start 39: RingBufferTest.FillBuffer
+39/96 Test #39: RingBufferTest.FillBuffer .......................   Passed    0.00 sec
+      Start 40: RingBufferTest.FIFO
+40/96 Test #40: RingBufferTest.FIFO .............................   Passed    0.00 sec
+      Start 41: RingBufferTest.Wraparound
+41/96 Test #41: RingBufferTest.Wraparound .......................   Passed    0.00 sec
+      Start 42: RingBufferTest.OversizedData
+42/96 Test #42: RingBufferTest.OversizedData ....................   Passed    0.00 sec
+      Start 43: RingBufferTest.MemorySize
+43/96 Test #43: RingBufferTest.MemorySize .......................   Passed    0.00 sec
+      Start 44: RingBufferTest.ConcurrentPushPop
+44/96 Test #44: RingBufferTest.ConcurrentPushPop ................   Passed    0.01 sec
+      Start 45: SafetensorsTest.OpenValidFile
+45/96 Test #45: SafetensorsTest.OpenValidFile ...................   Passed    0.00 sec
+      Start 46: SafetensorsTest.OpenNonexistentFile
+46/96 Test #46: SafetensorsTest.OpenNonexistentFile .............   Passed    0.00 sec
+      Start 47: SafetensorsTest.GetTensorNames
+47/96 Test #47: SafetensorsTest.GetTensorNames ..................   Passed    0.00 sec
+      Start 48: SafetensorsTest.GetTensorInfo
+48/96 Test #48: SafetensorsTest.GetTensorInfo ...................   Passed    0.00 sec
+      Start 49: SafetensorsTest.GetTensorInfoNonexistent
+49/96 Test #49: SafetensorsTest.GetTensorInfoNonexistent ........   Passed    0.00 sec
+      Start 50: SafetensorsTest.GetTensorData
+50/96 Test #50: SafetensorsTest.GetTensorData ...................   Passed    0.00 sec
+      Start 51: SafetensorsTest.DtypeSizes
+51/96 Test #51: SafetensorsTest.DtypeSizes ......................   Passed    0.00 sec
+      Start 52: SafetensorsTest.ParseDtype
+52/96 Test #52: SafetensorsTest.ParseDtype ......................   Passed    0.00 sec
+      Start 53: WeightLoaderTest.LoadFile
+53/96 Test #53: WeightLoaderTest.LoadFile .......................   Passed    0.00 sec
+      Start 54: WeightLoaderTest.GetWeight
+54/96 Test #54: WeightLoaderTest.GetWeight ......................   Passed    0.00 sec
+      Start 55: WeightLoaderTest.GetWeightNames
+55/96 Test #55: WeightLoaderTest.GetWeightNames .................   Passed    0.00 sec
+      Start 56: WeightLoaderTest.TotalSize
+56/96 Test #56: WeightLoaderTest.TotalSize ......................   Passed    0.00 sec
+      Start 57: MultiTensorTest.ParseMultipleTensors
+57/96 Test #57: MultiTensorTest.ParseMultipleTensors ............   Passed    0.00 sec
+      Start 58: MultiTensorTest.LoadMultipleTensors
+58/96 Test #58: MultiTensorTest.LoadMultipleTensors .............   Passed    0.00 sec
+      Start 59: TokenizerTest.LoadTokenizer
+59/96 Test #59: TokenizerTest.LoadTokenizer .....................   Passed    0.00 sec
+      Start 60: TokenizerTest.LoadNonexistentFile
+60/96 Test #60: TokenizerTest.LoadNonexistentFile ...............   Passed    0.00 sec
+      Start 61: TokenizerTest.SpecialTokenIds
+61/96 Test #61: TokenizerTest.SpecialTokenIds ...................   Passed    0.00 sec
+      Start 62: TokenizerTest.EncodeSimple
+62/96 Test #62: TokenizerTest.EncodeSimple ......................   Passed    0.01 sec
+      Start 63: TokenizerTest.EncodeWithoutSpecialTokens
+63/96 Test #63: TokenizerTest.EncodeWithoutSpecialTokens ........   Passed    0.00 sec
+      Start 64: TokenizerTest.DecodeEmpty
+64/96 Test #64: TokenizerTest.DecodeEmpty .......................   Passed    0.00 sec
+      Start 65: TokenizerTest.DecodeSkipSpecial
+65/96 Test #65: TokenizerTest.DecodeSkipSpecial .................   Passed    0.00 sec
+      Start 66: TokenizerTest.CreateTokenizerFromPath
+66/96 Test #66: TokenizerTest.CreateTokenizerFromPath ...........   Passed    0.00 sec
+      Start 67: TokenizerTest.CreateTokenizerNonexistent
+67/96 Test #67: TokenizerTest.CreateTokenizerNonexistent ........   Passed    0.00 sec
+      Start 68: SentencePieceTest.LoadPlaceholder
+68/96 Test #68: SentencePieceTest.LoadPlaceholder ...............   Passed    0.00 sec
+      Start 69: SentencePieceTest.EncodePlaceholder
+69/96 Test #69: SentencePieceTest.EncodePlaceholder .............   Passed    0.00 sec
+      Start 70: SentencePieceTest.DecodePlaceholder
+70/96 Test #70: SentencePieceTest.DecodePlaceholder .............   Passed    0.00 sec
+      Start 71: RuntimeIntegrationTest.StartStop
+71/96 Test #71: RuntimeIntegrationTest.StartStop ................   Passed    0.10 sec
+      Start 72: RuntimeIntegrationTest.SingleRequest
+72/96 Test #72: RuntimeIntegrationTest.SingleRequest ............   Passed    0.11 sec
+      Start 73: RuntimeIntegrationTest.StreamingRequest
+73/96 Test #73: RuntimeIntegrationTest.StreamingRequest .........   Passed    0.07 sec
+      Start 74: RuntimeIntegrationTest.CancelRequest
+74/96 Test #74: RuntimeIntegrationTest.CancelRequest ............   Passed    0.01 sec
+      Start 75: RuntimeIntegrationTest.ConcurrentRequests
+75/96 Test #75: RuntimeIntegrationTest.ConcurrentRequests .......   Passed    0.16 sec
+      Start 76: SchedulerIntegrationTest.AddRequest
+76/96 Test #76: SchedulerIntegrationTest.AddRequest .............   Passed    0.00 sec
+      Start 77: SchedulerIntegrationTest.ScheduleBatch
+77/96 Test #77: SchedulerIntegrationTest.ScheduleBatch ..........   Passed    0.00 sec
+      Start 78: SchedulerIntegrationTest.CompleteBatch
+78/96 Test #78: SchedulerIntegrationTest.CompleteBatch ..........   Passed    0.00 sec
+      Start 79: SchedulerIntegrationTest.KVPageManagement
+79/96 Test #79: SchedulerIntegrationTest.KVPageManagement .......   Passed    0.00 sec
+      Start 80: LRUEvictionTest.EvictionTriggered
+80/96 Test #80: LRUEvictionTest.EvictionTriggered ...............   Passed    0.00 sec
+      Start 81: LRUEvictionTest.StatsTrackEvictions
+81/96 Test #81: LRUEvictionTest.StatsTrackEvictions .............   Passed    0.00 sec
+      Start 82: AdapterIntegrationTest.GetSpec
+82/96 Test #82: AdapterIntegrationTest.GetSpec ..................   Passed    0.00 sec
+      Start 83: AdapterIntegrationTest.GetShapeClasses
+83/96 Test #83: AdapterIntegrationTest.GetShapeClasses ..........   Passed    0.00 sec
+      Start 84: AdapterIntegrationTest.GetPlan
+84/96 Test #84: AdapterIntegrationTest.GetPlan ..................   Passed    0.00 sec
+      Start 85: AdapterIntegrationTest.Tokenize
+85/96 Test #85: AdapterIntegrationTest.Tokenize .................   Passed    0.00 sec
+      Start 86: AdapterIntegrationTest.Detokenize
+86/96 Test #86: AdapterIntegrationTest.Detokenize ...............   Passed    0.00 sec
+      Start 87: EndToEndInferenceTest.BasicInference
+87/96 Test #87: EndToEndInferenceTest.BasicInference ............   Passed    0.07 sec
+      Start 88: EndToEndInferenceTest.StreamingInference
+88/96 Test #88: EndToEndInferenceTest.StreamingInference ........   Passed    0.11 sec
+      Start 89: EndToEndInferenceTest.BatchedInference
+89/96 Test #89: EndToEndInferenceTest.BatchedInference ..........   Passed    0.07 sec
+      Start 90: EndToEndInferenceTest.CancelledInference
+90/96 Test #90: EndToEndInferenceTest.CancelledInference ........   Passed    0.04 sec
+      Start 91: SchedulerE2ETest.FullInferenceLoop
+91/96 Test #91: SchedulerE2ETest.FullInferenceLoop ..............   Passed    0.00 sec
+      Start 92: SchedulerE2ETest.MemoryPressure
+92/96 Test #92: SchedulerE2ETest.MemoryPressure .................   Passed    0.00 sec
+      Start 93: AdapterE2ETest.TokenizationRoundTrip
+93/96 Test #93: AdapterE2ETest.TokenizationRoundTrip ............   Passed    0.00 sec
+      Start 94: AdapterE2ETest.ExecutionPlan
+94/96 Test #94: AdapterE2ETest.ExecutionPlan ....................   Passed    0.00 sec
+      Start 95: KernelRegistryE2ETest.AllKernelsRegistered
+95/96 Test #95: KernelRegistryE2ETest.AllKernelsRegistered ......   Passed    0.00 sec
+      Start 96: KernelRegistryE2ETest.KernelDescriptors
+96/96 Test #96: KernelRegistryE2ETest.KernelDescriptors .........   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 96
+
+Total Test time (real) =   1.74 sec
+   [exit 0]
+== job format-check ==
+clang-format version 18.1.8
+-- find src include tests benchmarks ... | xargs clang-format --dry-run --Werror
+   [exit 0]
+== jobs build-cuda, build-rocm: NOT RUN (disabled with 'if: false' in the workflow; they need an NVIDIA or AMD GPU and toolkit, and this host has neither) ==
+
+OVERALL: PASS
+exit: 0
