@@ -45,6 +45,11 @@ backends have never been compiled in CI, and there are no performance results.
 - The `runpod` and `vastai` cloud-GPU CLIs moved from the Python project's
   dependencies to an optional `infra` dependency group (`uv sync --group infra`).
   Nothing was removed.
+- `uv.lock` refreshed (`uv lock --upgrade`): runpod 1.10.1 to 1.11.0, vastai
+  1.0.0.dev2 to 1.15.1; nltk and transformers are no longer pulled in. This
+  closes most Dependabot alerts on the lock file; pillow (needed by vastai) has
+  an advisory with no fixed release yet. Check:
+  `receipts/ci/2026-12-23-infra-lock.log`.
 
 [Unreleased]: https://github.com/skelf-labs/gpuabi/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/skelf-labs/gpuabi/releases/tag/v0.1.0

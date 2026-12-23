@@ -138,7 +138,7 @@ int main() {
 | `docs/` | Specifications (ABI, runtime loop, memory, streaming), guides and roadmap |
 | `docker/` | Dev images: `Dockerfile.cuda`, `Dockerfile.rocm`, `Dockerfile.dev` (mock backend) |
 | `scripts/` | `build.sh` (mock/cuda/rocm builds) and cloud-GPU dev helpers |
-| `receipts/ci/` | Local CI run logs and the script that replays `.github/workflows/ci.yml` |
+| `receipts/ci/` | Local CI run logs, the script that replays `.github/workflows/ci.yml`, and lock-file checks |
 | `.github/` | CI (mock build, tests, clang-format, README test-count check), CodeQL, OpenSSF Scorecard, Dependabot, issue and PR templates |
 | `main.py`, `pyproject.toml`, `uv.lock`, `.python-version` | Python stub (prints a greeting); the optional `infra` group locks the `runpod`/`vastai` CLIs for renting GPUs |
 | `CLAIMS.md` | Every number in the README and docs, with evidence |
