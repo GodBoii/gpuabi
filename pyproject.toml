@@ -1,10 +1,23 @@
 [project]
 name = "gpuabi"
 version = "0.1.0"
-description = "Python helpers for gpuabi development (cloud GPU rental CLIs); the runtime itself is C++"
+description = "Python side of gpuabi, a C++ GPU-resident LLM serving runtime: a placeholder entry point plus optional cloud-GPU helper CLIs for development"
+readme = "README.md"
 license = "MIT OR Apache-2.0"
+authors = [{ name = "Skelf Labs contributors" }]
 requires-python = ">=3.11"
-dependencies = [
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/skelf-labs/gpuabi"
+Repository = "https://github.com/skelf-labs/gpuabi"
+Issues = "https://github.com/skelf-labs/gpuabi/issues"
+Changelog = "https://github.com/skelf-labs/gpuabi/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+# Cloud-GPU rental CLIs used by scripts/start-dev.sh and docs/dev-infrastructure.md.
+# Not needed to build or test the runtime. Install with: uv sync --group infra
+infra = [
     "runpod>=1.8.1",
     "vastai>=0.5.0",
 ]

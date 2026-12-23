@@ -1,0 +1,23 @@
+name: Feature or improvement
+description: Propose a change to the runtime, the ABI, the docs or the tests.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The problem this solves, or who needs it.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where
+      description: The files, structs or docs involved, if you know them.
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: What the change should do. If it touches the ABI (include/gpuabi/abi.h), say whether it is backward compatible.
+    validations:
+      required: true

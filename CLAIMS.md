@@ -8,8 +8,8 @@ There are no measured performance results yet. The only measured numbers are tes
 
 | Claim | Where it appears | Evidence | Command | Commit | Hardware |
 |---|---|---|---|---|---|
-| 96 tests pass on the mock backend | README (Headline, Status), `docs/getting-started.md:51`, `docs/development.md:5`, `docs/overview.md:39` | [`receipts/ci/2026-12-17-51619bc.log`](receipts/ci/2026-12-17-51619bc.log) (`100% tests passed, 0 tests failed out of 96`) | `bash receipts/ci/run-ci-local.sh <fresh clone>` | `51619bc` | x86_64 CPU, Ubuntu 26.04, GCC 15.2, no GPU |
-| 70 unit tests, 26 integration tests | README (Repo map, Status), `docs/roadmap.md:175-176` | Same log; `ctest -N -V` in `build/` splits them as 70 `unit_tests` and 26 `integration_tests` | as above | `51619bc` | as above |
+| 96 tests pass on the mock backend | README (Headline, Status), `CHANGELOG.md` (0.1.0), `docs/getting-started.md:51`, `docs/development.md:5`, `docs/overview.md:39` | [`receipts/ci/2026-12-23-621ab7d.log`](receipts/ci/2026-12-23-621ab7d.log) (`100% tests passed, 0 tests failed out of 96`; `ctest -N`: `Total Tests: 96`); earlier run [`receipts/ci/2026-12-17-51619bc.log`](receipts/ci/2026-12-17-51619bc.log) | `bash receipts/ci/run-ci-local.sh <fresh clone>`; count: `ctest -N` in `build/`. CI's "README test count matches ctest -N" step fails if the README headline differs | `621ab7d` (and `51619bc`) | x86_64 CPU, Ubuntu 26.04, GCC 15.2, no GPU |
+| 70 unit tests, 26 integration tests | README (Headline, Repo map, Status), `docs/roadmap.md:175-176` | Same logs; `ctest -N -V` in `build/` splits them as 70 `unit_tests` and 26 `integration_tests` | as above | `621ab7d` | as above |
 | 14 safetensors tests (8 `SafetensorsTest`, 2 `MultiTensorTest`, 4 `WeightLoaderTest`) | README (What doesn't work yet) | Same log, test names | as above | `51619bc` | as above |
 | clang-format check passes | CI | Same log, `format-check` job | as above | `51619bc` | clang-format 18.1.8 |
 

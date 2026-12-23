@@ -7,6 +7,9 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 env:
   BUILD_TYPE: Release
 
@@ -15,7 +18,9 @@ jobs:
   build-mock:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install dependencies
         run: |
@@ -34,11 +39,24 @@ jobs:
         working-directory: build
         run: ctest --output-on-failure
 
+      # The README headline states the test count; fail if it drifts from what ctest discovers.
+      - name: README test count matches ctest -N
+        working-directory: build
+        run: |
+          n=$(ctest -N | sed -n 's/^Total Tests: //p')
+          echo "ctest -N: $n tests"
+          grep -q "the mock backend passes $n tests" ../README.md || {
+            echo "::error file=README.md::README headline test count is stale; ctest -N reports $n tests"
+            exit 1
+          }
+
   # Format check
   format-check:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # Pinned so the check matches the version used for the reformat commit.
       - name: Install clang-format
@@ -58,7 +76,9 @@ jobs:
     container:
       image: nvidia/cuda:12.4.0-devel-ubuntu22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install dependencies
         run: |
@@ -92,7 +112,9 @@ jobs:
     container:
       image: rocm/dev-ubuntu-22.04:6.0
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install dependencies
         run: |

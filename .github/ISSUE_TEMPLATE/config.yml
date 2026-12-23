@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/skelf-labs/gpuabi/security/advisories/new
+    about: Please report security problems privately, not in a public issue.
+  - name: Good first issues
+    url: https://github.com/skelf-labs/gpuabi/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22
+    about: Small, CPU-only tasks with the file, the expected behaviour and the test to write.

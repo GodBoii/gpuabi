@@ -6,6 +6,10 @@ ARG UBUNTU_VERSION=22.04
 
 FROM rocm/dev-ubuntu-${UBUNTU_VERSION}:${ROCM_VERSION}
 
+LABEL org.opencontainers.image.source="https://github.com/skelf-labs/gpuabi" \
+      org.opencontainers.image.licenses="MIT OR Apache-2.0" \
+      org.opencontainers.image.vendor="Skelf Labs"
+
 # Prevent interactive prompts
 ENV DEBIAN_FRONTEND=noninteractive
 

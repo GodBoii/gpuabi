@@ -6,6 +6,10 @@ ARG UBUNTU_VERSION=22.04
 
 FROM nvidia/cuda:${CUDA_VERSION}-devel-ubuntu${UBUNTU_VERSION}
 
+LABEL org.opencontainers.image.source="https://github.com/skelf-labs/gpuabi" \
+      org.opencontainers.image.licenses="MIT OR Apache-2.0" \
+      org.opencontainers.image.vendor="Skelf Labs"
+
 # Prevent interactive prompts
 ENV DEBIAN_FRONTEND=noninteractive
 

@@ -3,7 +3,7 @@ message: "If you use gpuabi, please cite it as below."
 title: "gpuabi: a GPU-resident LLM serving runtime with a stable ABI"
 type: software
 authors:
-  - name: "the Skelf Labs contributors"
+  - name: "Skelf Labs contributors"
 repository-code: "https://github.com/skelf-labs/gpuabi"
 license:
   - MIT

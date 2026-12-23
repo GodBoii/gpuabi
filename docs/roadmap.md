@@ -121,8 +121,8 @@ See [dev-infrastructure.md](dev-infrastructure.md) for full details.
 **Monthly budget estimate**: $150-200 for active development.
 
 ### Setup Status
-- [x] `vastai` CLI installed via uv
-- [x] `runpod` CLI installed via uv
+- [x] `vastai` CLI in the optional `infra` dependency group (`uv sync --group infra`)
+- [x] `runpod` CLI in the optional `infra` dependency group
 - [x] Development scripts ready (`start-dev.sh`, `sync.sh`, `remote-test.sh`)
 
 ---

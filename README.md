@@ -1,23 +1,49 @@
-# gpuabi
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="gpuabi" width="120" height="120">
+</p>
 
-Lets several serving front-ends drive one long-running GPU inference loop through a small, versioned interface, so serving code does not have to be rewritten for each model or GPU vendor.
+<h1 align="center">gpuabi</h1>
 
-gpuabi is a GPU-resident serving runtime with a stable ABI (application binary interface) for LLM inference. Front-ends and model adapters enqueue requests into ring buffers; a persistent scheduler owns batching, kernel dispatch, and the paged KV cache.
+<p align="center">
+  <strong>Write LLM serving code once, against a small, versioned interface to an inference loop that stays on the GPU, whatever the model or GPU vendor.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/skelf-labs/gpuabi/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/skelf-labs/gpuabi/ci.yml?branch=main&style=flat-square&logo=github&label=CI%20(mock%20backend)" alt="CI"></a>
+  <a href="https://github.com/skelf-labs/gpuabi/releases"><img src="https://img.shields.io/github/v/release/skelf-labs/gpuabi?include_prereleases&style=flat-square&label=release" alt="Release"></a>
+  <img src="https://img.shields.io/badge/status-pre--alpha-orange?style=flat-square" alt="Status: pre-alpha">
+  <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue?style=flat-square" alt="License: MIT OR Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="docs/getting-started.md">Getting started</a> •
+  <a href="docs/abi.md">ABI spec</a> •
+  <a href="docs/architecture.md">Architecture</a> •
+  <a href="CLAIMS.md">Claims</a> •
+  <a href="https://github.com/skelf-labs/gpuabi/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">Good first issues</a> •
+  <a href="https://github.com/skelf-labs">Skelf Labs</a>
+</p>
+
+---
 
 ## Headline result
 
-**No measured result yet.** No model with real weights has run end to end, and no GPU throughput or latency has been measured. What is verified today is the CPU mock backend: it builds and passes all 96 tests (70 unit + 26 integration), see the local CI log [`receipts/ci/2026-12-17-51619bc.log`](receipts/ci/2026-12-17-51619bc.log). Every number in this repo is listed with its evidence in [CLAIMS.md](CLAIMS.md).
+**No measured result yet: the mock backend passes 96 tests; no real-weight inference has run.**
+The 96 tests (70 unit, 26 integration) run on the CPU mock backend, and the count is what `ctest -N` reports; CI fails if this line drifts from it. Receipt: the local CI replay [`receipts/ci/2026-12-23-621ab7d.log`](receipts/ci/2026-12-23-621ab7d.log). No GPU throughput or latency has been measured. Every number in this repo is listed with its evidence in [CLAIMS.md](CLAIMS.md).
+
+gpuabi is a serving runtime for LLM inference with a stable ABI (application binary interface): front-ends and model adapters enqueue requests into ring buffers, and a persistent scheduler that owns batching, kernel dispatch and the paged KV cache does the rest. Front-ends talk to the ABI, not to the model or the GPU vendor's API.
 
 ## What doesn't work yet
 
-- **No real-weight inference.** `LlamaAdapter` does not yet load `config.json`, `tokenizer.json` or safetensors weights (`src/adapters/llama_adapter.cpp:19-21`), and returns placeholder tokens. The safetensors parser and weight loader exist and pass 14 tests, but only on small files the tests write themselves.
+- **No real-weight inference.** `LlamaAdapter` does not yet load `config.json`, `tokenizer.json` or safetensors weights (`src/adapters/llama_adapter.cpp:19-21`), and returns placeholder tokens. The safetensors parser and weight loader exist and pass 14 tests, but only on small files the tests write themselves: the parser rejects any file with a `__metadata__` entry, which files saved by Hugging Face tools carry, so it cannot open a real checkpoint yet.
 - **CUDA and ROCm backends are unbuilt and untested.** The CUDA and HIP runtimes leave request processing and cancellation as TODOs (`src/runtime/runtime_cuda.cu:48,53`, `src/runtime/runtime_hip.cpp:48,52`). The `build-cuda` and `build-rocm` CI jobs are disabled (`if: false`) because there is no GPU runner, and these backends have never been compiled in CI.
 - **GPU kernels are unoptimised and unmeasured.** The flash-attention and other CUDA/HIP kernels have not run on a GPU. `benchmarks/benchmark_main.cpp` exists but has never produced a published number.
-- **SentencePiece tokenisation is a placeholder** (byte encoding, `src/adapters/tokenizer.cpp:509-562`).
+- **Tokenisation is incomplete.** SentencePiece `.model` loading is a placeholder (byte encoding, `src/adapters/tokenizer.cpp:509-562`). The `tokenizer.json` BPE path assumes GPT-2 style byte-level pre-tokenisation, so LLaMA-2 style (`▁` metaspace) tokenizers do not encode correctly, and merges stored as pairs are ignored.
+- **Mock kernels are no-ops.** The CPU backend exercises the ABI, queues, scheduler and memory accounting, but its kernels compute nothing (`src/kernel/kernel_mock.cpp:61-83`), so the mock runtime emits placeholder token IDs.
 - **Scheduler gaps:** log-probs are always 0, EOS is not detected, and the completion output handle is 0 (`src/runtime/scheduler.cpp:378,385,420`).
 - **The ABI is not frozen.** ABI v1.0 has not been reviewed externally or frozen (`docs/roadmap.md`, Phase 0).
 - **Performance figures in `docs/` are targets, not results**, for example "90% of vLLM throughput" (`docs/roadmap.md:260`) and "within 10% between vendors" (`docs/hardware-abstraction.md:555`).
-- **The Python package is a stub.** `main.py` prints a greeting; `pyproject.toml` only carries the `runpod`/`vastai` helpers used by `scripts/start-dev.sh` for renting GPUs.
+- **The Python package is a stub.** `main.py` prints a greeting. `pyproject.toml` has no runtime dependencies; the `runpod`/`vastai` CLIs used by `scripts/start-dev.sh` for renting GPUs are in the optional `infra` dependency group (`uv sync --group infra`).
 
 ## Features
 
@@ -113,8 +139,11 @@ int main() {
 | `docker/` | Dev images: `Dockerfile.cuda`, `Dockerfile.rocm`, `Dockerfile.dev` (mock backend) |
 | `scripts/` | `build.sh` (mock/cuda/rocm builds) and cloud-GPU dev helpers |
 | `receipts/ci/` | Local CI run logs and the script that replays `.github/workflows/ci.yml` |
-| `main.py`, `pyproject.toml`, `uv.lock`, `.python-version` | Python stub; locked `runpod`/`vastai` helpers for renting GPUs |
+| `.github/` | CI (mock build, tests, clang-format, README test-count check), CodeQL, OpenSSF Scorecard, Dependabot, issue and PR templates |
+| `main.py`, `pyproject.toml`, `uv.lock`, `.python-version` | Python stub (prints a greeting); the optional `infra` group locks the `runpod`/`vastai` CLIs for renting GPUs |
 | `CLAIMS.md` | Every number in the README and docs, with evidence |
+| `CHANGELOG.md` | Release notes (Keep a Changelog) |
+| `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` | How to contribute, conduct, private vulnerability reporting |
 | `CITATION.cff` | How to cite this repo |
 | `LICENSE-MIT`, `LICENSE-APACHE` | Dual licence |
 
@@ -176,13 +205,13 @@ int main() {
 **Phase 1: MVP Loop** — In progress
 
 - [x] Core ABI definitions and ring buffers
-- [x] Mock backend with full test coverage
-- [x] CUDA and ROCm platform stubs
+- [x] Mock (CPU) backend with unit and integration tests
+- [x] CUDA and ROCm platform and runtime skeletons (never compiled in CI)
 - [x] Continuous batching scheduler
-- [x] LLaMA model adapter
+- [x] LLaMA adapter skeleton (shape classes and execution plans; no weight loading yet)
 - [x] 96 tests passing on the mock backend (70 unit + 26 integration)
 - [ ] Optimized Flash Attention kernels
-- [x] Safetensors parser and weight loader (tested on files the tests write)
+- [x] Safetensors parser and weight loader (tested only on files the tests write; files with `__metadata__` are rejected)
 - [ ] LLaMA adapter loading real weights, config and tokenizer
 - [ ] End-to-end inference with real weights
 
@@ -201,18 +230,26 @@ See [Roadmap](docs/roadmap.md) for full development plan.
 
 ## Contributing
 
-See [Development Guide](docs/development.md) for contribution guidelines.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [good first issues](https://github.com/skelf-labs/gpuabi/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): all of them run on the CPU mock backend. The [Development Guide](docs/development.md) has the longer version. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## License
 
-Dual-licensed under either of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. Copyright the Skelf Labs contributors.
+MIT OR Apache-2.0: dual-licensed under either of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. Copyright the Skelf Labs contributors.
+
+### Third-party code
+
+No third-party source code is vendored in this repository. GoogleTest (BSD-3-Clause) is downloaded by CMake at build time, only when tests are built (`CMakeLists.txt`). The attention kernels in `src/kernel/flash_attention_*.{cuh,hpp}` were written for gpuabi (on WMMA) as an implementation of the FlashAttention-2 algorithm (Dao, 2023, [arXiv:2307.08691](https://arxiv.org/abs/2307.08691)); they are not taken from the FlashAttention repository.
 
 ## Reproducibility pins
 
 - Build: CMake ≥ 3.20, C++17. CI runs on `ubuntu-22.04` (GCC 11). GoogleTest is pinned to v1.14.0 (`CMakeLists.txt`). clang-format is pinned to 18.1.8 (`.github/workflows/ci.yml`).
-- Python: 3.11 (`.python-version`), dependencies locked in `uv.lock`.
+- Python: 3.11 (`.python-version`); the optional `infra` group is locked in `uv.lock`.
 - No models, datasets or random seeds are used yet.
 
 ## Citation
 
 See [CITATION.cff](CITATION.cff). gpuabi is a Skelf Labs project.
+
+---
+
+<p align="center"><sub>A public release from <a href="https://github.com/skelf-labs">Skelf Labs</a>, an open-research AI lab based in Scotland.</sub></p>

@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -1241,13 +1241,17 @@ wheels = [
 name = "gpuabi"
 version = "0.1.0"
 source = { virtual = "." }
-dependencies = [
+
+[package.dev-dependencies]
+infra = [
     { name = "runpod" },
     { name = "vastai" },
 ]
 
 [package.metadata]
-requires-dist = [
+
+[package.metadata.requires-dev]
+infra = [
     { name = "runpod", specifier = ">=1.8.1" },
     { name = "vastai", specifier = ">=0.5.0" },
 ]
