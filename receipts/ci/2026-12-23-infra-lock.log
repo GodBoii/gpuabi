@@ -1,17 +1,19 @@
-# Check of the refreshed uv.lock (uv lock --upgrade) for the optional infra group
-# base commit: af2ebec3539c23cbedf4c80cc35164d45a9c01dc  date: 2026-12-23T22:06:11Z  host: Linux x86_64, uv 0.12.5 (x86_64-unknown-linux-musl)
+# Check of uv.lock for the optional infra group: uv lock --upgrade with constraint pillow>=13
+# base commit: e2beb745e49b8e89df69959df6e59bd145e17c04  date: 2026-12-23T22:22:50Z  host: Linux x86_64, uv 0.12.5 (x86_64-unknown-linux-musl)
+# Known advisories in locked registry versions (OSV querybatch, python3 script querying api.osv.dev):
+#   unconstrained 'uv lock --upgrade' (runpod 1.11.0, vastai 1.15.1, pillow 12.2.0): 91 (pillow 12.2.0: 89, cryptography 49.0.0: 2)
+#   this lock: 14 (cryptography 46.0.4: 13; pillow 13.0.0: 1)
 $ uv lock --check
 Using CPython 3.11.16
-Resolved 117 packages in 0.98ms
+Resolved 118 packages in 0.75ms
 $ uv sync --frozen            # default: no runtime dependencies
-Creating virtual environment at: <tmp>/venv4
 Checked in 0.00ms
 $ uv run --frozen python main.py
 Hello from gpuabi!
 $ uv sync --frozen --group infra
-Installed 114 packages in 36ms
+Installed 115 packages in 31ms
 $ uv run --frozen --group infra python -c "import runpod, vastai"
-imports ok: runpod 1.11.0 vastai 1.15.1
+imports ok: runpod 1.9.1 vastai 1.0.9 pillow 13.0.0 cryptography 46.0.4
 $ uv run --frozen --group infra vastai --help > /dev/null
 exit 0
 $ uv run --frozen --group infra runpod --help > /dev/null
