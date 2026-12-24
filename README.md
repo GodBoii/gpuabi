@@ -28,8 +28,8 @@
 
 ## Headline result
 
-**No measured result yet: the mock backend passes 96 tests; no real-weight inference has run.**
-The 96 tests (70 unit, 26 integration) run on the CPU mock backend, and the count is what `ctest -N` reports; CI fails if this line drifts from it. Receipt: the local CI replay [`receipts/ci/2026-12-23-621ab7d.log`](receipts/ci/2026-12-23-621ab7d.log). No GPU throughput or latency has been measured. Every number in this repo is listed with its evidence in [CLAIMS.md](CLAIMS.md).
+**No measured result yet: the mock backend passes 98 tests; no real-weight inference has run.**
+The 98 tests (72 unit, 26 integration) run on the CPU mock backend, and the count is what `ctest -N` reports; CI fails if this line drifts from it. Receipt: the local CI replay [`receipts/ci/2026-12-24-tokenizer-merges.log`](receipts/ci/2026-12-24-tokenizer-merges.log). No GPU throughput or latency has been measured. Every number in this repo is listed with its evidence in [CLAIMS.md](CLAIMS.md).
 
 gpuabi is a serving runtime for LLM inference with a stable ABI (application binary interface): front-ends and model adapters enqueue requests into ring buffers, and a persistent scheduler that owns batching, kernel dispatch and the paged KV cache does the rest. Front-ends talk to the ABI, not to the model or the GPU vendor's API.
 
@@ -38,7 +38,7 @@ gpuabi is a serving runtime for LLM inference with a stable ABI (application bin
 - **No real-weight inference.** `LlamaAdapter` does not yet load `config.json`, `tokenizer.json` or safetensors weights (`src/adapters/llama_adapter.cpp:19-21`), and returns placeholder tokens. The safetensors parser and weight loader exist and pass 14 tests, but only on small files the tests write themselves: the parser rejects any file with a `__metadata__` entry, which files saved by Hugging Face tools carry, so it cannot open a real checkpoint yet ([#8](https://github.com/skelf-labs/gpuabi/issues/8)). A CPU reference forward pass that would run a small real model end to end is open as [#30](https://github.com/skelf-labs/gpuabi/issues/30).
 - **CUDA and ROCm backends are unbuilt and untested.** The CUDA and HIP runtimes leave request processing and cancellation as TODOs (`src/runtime/runtime_cuda.cu:48,53`, `src/runtime/runtime_hip.cpp:48,52`). The `build-cuda` and `build-rocm` CI jobs are disabled (`if: false`) because there is no GPU runner, and these backends have never been compiled in CI ([#32](https://github.com/skelf-labs/gpuabi/issues/32)). `scripts/build.sh cuda|rocm` currently builds the mock backend by mistake ([#18](https://github.com/skelf-labs/gpuabi/issues/18)).
 - **GPU kernels are unoptimised and unmeasured.** The flash-attention and other CUDA/HIP kernels have not run on a GPU. `benchmarks/benchmark_main.cpp` exists but has never produced a published number; the first real-weight GPU measurement is open as [#31](https://github.com/skelf-labs/gpuabi/issues/31).
-- **Tokenisation is incomplete.** SentencePiece `.model` loading is a placeholder (byte encoding, `src/adapters/tokenizer.cpp:509-562`). The `tokenizer.json` BPE path assumes GPT-2 style byte-level pre-tokenisation, so LLaMA-2 style (`▁` metaspace) tokenizers do not encode correctly ([#22](https://github.com/skelf-labs/gpuabi/issues/22)), and merges stored as pairs are ignored ([#20](https://github.com/skelf-labs/gpuabi/issues/20)).
+- **Tokenisation is incomplete.** SentencePiece `.model` loading is a placeholder (byte encoding, `src/adapters/tokenizer.cpp:509-562`). The `tokenizer.json` BPE path assumes GPT-2 style byte-level pre-tokenisation, so LLaMA-2 style (`▁` metaspace) tokenizers do not encode correctly ([#22](https://github.com/skelf-labs/gpuabi/issues/22)).
 - **Mock kernels are no-ops.** The CPU backend exercises the ABI, queues, scheduler and memory accounting, but its kernels compute nothing (`src/kernel/kernel_mock.cpp:61-83`), so the mock runtime emits placeholder token IDs.
 - **Scheduler gaps:** log-probs are always 0, EOS is not detected, and the completion output handle is 0 (`src/runtime/scheduler.cpp:378,385,420`). Known scheduler bugs (chunked prefill, cancellation during a step, admission limits, oversized requests) are tracked under the [`scheduler` label](https://github.com/skelf-labs/gpuabi/issues?q=is%3Aissue+is%3Aopen+label%3Ascheduler).
 - **The ABI is not frozen.** ABI v1.0 has not been reviewed externally or frozen (`docs/roadmap.md`, Phase 0), and `docs/abi.md` disagrees with the header on status codes and some struct layouts ([#23](https://github.com/skelf-labs/gpuabi/issues/23), [#24](https://github.com/skelf-labs/gpuabi/issues/24)).
@@ -133,7 +133,7 @@ int main() {
 |---|---|
 | `include/gpuabi/` | Public headers: ABI (`abi.h`), runtime, memory, kernel registry, scheduler, adapter, platform |
 | `src/` | Implementation: `abi/`, `runtime/` (mock, CUDA, HIP runtimes and scheduler), `memory/`, `kernel/` (mock, CUDA, HIP kernels), `adapters/` (LLaMA, safetensors, tokenizer) |
-| `tests/` | GoogleTest suites: `unit/` (70 tests), `integration/` (26 tests) |
+| `tests/` | GoogleTest suites: `unit/` (72 tests), `integration/` (26 tests) |
 | `benchmarks/` | `benchmark_main.cpp`, built with `-DBUILD_BENCHMARKS=ON`; no published results yet |
 | `docs/` | Specifications (ABI, runtime loop, memory, streaming), guides and roadmap |
 | `docker/` | Dev images: `Dockerfile.cuda`, `Dockerfile.rocm`, `Dockerfile.dev` (mock backend) |
@@ -209,7 +209,7 @@ int main() {
 - [x] CUDA and ROCm platform and runtime skeletons (never compiled in CI)
 - [x] Continuous batching scheduler
 - [x] LLaMA adapter skeleton (shape classes and execution plans; no weight loading yet)
-- [x] 96 tests passing on the mock backend (70 unit + 26 integration)
+- [x] 98 tests passing on the mock backend (72 unit + 26 integration)
 - [ ] Optimized Flash Attention kernels
 - [x] Safetensors parser and weight loader (tested only on files the tests write; files with `__metadata__` are rejected)
 - [ ] LLaMA adapter loading real weights, config and tokenizer

@@ -98,6 +98,34 @@ const char* parse_json_string(const char* p, const char* end, std::string& out) 
     return p + 1;
 }
 
+// Read one BPE rule in either the legacy "token1 token2" form or the newer
+// ["token1", "token2"] form. Return nullptr for an incomplete/malformed rule.
+const char* parse_merge_rule(const char* p, const char* end, std::string& t1, std::string& t2) {
+    if (p >= end) return nullptr;
+    if (*p == '"') {
+        std::string rule;
+        p = parse_json_string(p, end, rule);
+        if (!p) return nullptr;
+        size_t space_pos = rule.find(' ');
+        if (space_pos == std::string::npos) return nullptr;
+        t1 = rule.substr(0, space_pos);
+        t2 = rule.substr(space_pos + 1);
+    } else if (*p == '[') {
+        p = parse_json_string(skip_ws(p + 1, end), end, t1);
+        if (!p) return nullptr;
+        p = skip_ws(p, end);
+        if (p >= end || *p != ',') return nullptr;
+        p = parse_json_string(skip_ws(p + 1, end), end, t2);
+        if (!p) return nullptr;
+        p = skip_ws(p, end);
+        if (p >= end || *p != ']') return nullptr;
+        ++p;
+    } else {
+        return nullptr;
+    }
+    return t1.empty() || t2.empty() ? nullptr : p;
+}
+
 // Parse a JSON number (integer)
 const char* parse_json_number(const char* p, const char* end, int64_t& out) {
     out = 0;
@@ -242,37 +270,33 @@ Status BPETokenizer::load(const std::string& path) {
         }
     }
 
-    // Parse merges from "model" -> "merges"
+    // Parse merges from "model" -> "merges" in their original rank order.
     const char* merges_ptr = find_json_key(model_ptr, end, "merges");
     if (merges_ptr) {
         merges_ptr = skip_ws(merges_ptr, end);
-        if (merges_ptr < end && *merges_ptr == '[') {
-            merges_ptr++;
+        if (merges_ptr >= end || *merges_ptr != '[') return Status::INVALID_REQUEST;
+        merges_ptr = skip_ws(merges_ptr + 1, end);
 
-            int rank = 0;
-            while (merges_ptr < end) {
-                merges_ptr = skip_ws(merges_ptr, end);
-                if (merges_ptr >= end) break;
-                if (*merges_ptr == ']') break;
+        decltype(merges_) parsed_merges;
+        while (merges_ptr < end && *merges_ptr != ']') {
+            std::string t1, t2;
+            merges_ptr = parse_merge_rule(merges_ptr, end, t1, t2);
+            if (!merges_ptr) return Status::INVALID_REQUEST;
+            parsed_merges.emplace_back(t1, t2);
 
-                std::string merge_rule;
-                merges_ptr = parse_json_string(merges_ptr, end, merge_rule);
-                if (!merges_ptr) break;
+            merges_ptr = skip_ws(merges_ptr, end);
+            if (merges_ptr >= end || *merges_ptr == ']') break;
+            if (*merges_ptr != ',') return Status::INVALID_REQUEST;
+            merges_ptr = skip_ws(merges_ptr + 1, end);
+            if (merges_ptr >= end || *merges_ptr == ']') return Status::INVALID_REQUEST;
+        }
+        if (merges_ptr >= end || *merges_ptr != ']') return Status::INVALID_REQUEST;
 
-                // Parse "token1 token2"
-                size_t space_pos = merge_rule.find(' ');
-                if (space_pos != std::string::npos) {
-                    std::string t1 = merge_rule.substr(0, space_pos);
-                    std::string t2 = merge_rule.substr(space_pos + 1);
-                    merges_.push_back({t1, t2});
-                    merge_ranks_[merge_rule] = rank++;
-                }
-
-                merges_ptr = skip_ws(merges_ptr, end);
-                if (merges_ptr < end && *merges_ptr == ',') {
-                    merges_ptr++;
-                }
-            }
+        merges_ = std::move(parsed_merges);
+        merge_ranks_.clear();
+        int rank = 0;
+        for (const auto& [t1, t2] : merges_) {
+            merge_ranks_[t1 + " " + t2] = rank++;
         }
     }
 
