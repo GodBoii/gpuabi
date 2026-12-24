@@ -13,9 +13,11 @@
   <a href="https://github.com/skelf-labs/gpuabi/releases"><img src="https://img.shields.io/github/v/release/skelf-labs/gpuabi?include_prereleases&style=flat-square&label=release" alt="Release"></a>
   <img src="https://img.shields.io/badge/status-pre--alpha-orange?style=flat-square" alt="Status: pre-alpha">
   <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue?style=flat-square" alt="License: MIT OR Apache-2.0"></a>
+  <a href="https://skelf-labs.github.io/gpuabi/"><img src="https://github.com/skelf-labs/gpuabi/actions/workflows/docs.yml/badge.svg" alt="docs"></a>
 </p>
 
 <p align="center">
+  <a href="https://skelf-labs.github.io/gpuabi/">Docs</a> •
   <a href="docs/getting-started.md">Getting started</a> •
   <a href="docs/abi.md">ABI spec</a> •
   <a href="docs/architecture.md">Architecture</a> •
@@ -251,6 +253,14 @@ No third-party source code is vendored in this repository. GoogleTest (BSD-3-Cla
 ## Citation
 
 See [CITATION.cff](CITATION.cff). gpuabi is a Skelf Labs project.
+
+## More from Skelf Labs
+
+- [smid](https://github.com/skelf-labs/smid) ([docs](https://skelf-labs.github.io/smid/)): compiles one fixed LLM deployment into an immutable .smid bundle and measures it against tuned vLLM.
+- [gpuemu](https://github.com/skelf-labs/gpuemu) ([docs](https://skelf-labs.github.io/gpuemu/)): a GPU-less correctness oracle that catches silently-wrong deep-learning kernels before production.
+- [obuka](https://github.com/skelf-labs/obuka) ([docs](https://skelf-labs.github.io/obuka/)): a communication and precision layer for large-scale training: topology-aware collectives, gradient overlap, unified FP8.
+- [numaperf](https://github.com/skelf-labs/numaperf) ([docs](https://skelf-labs.github.io/numaperf/)): a NUMA-first runtime for latency-critical Rust applications.
+- Questions, ideas and show-and-tell: [Skelf Labs discussions](https://github.com/orgs/skelf-labs/discussions)
 
 ---
 

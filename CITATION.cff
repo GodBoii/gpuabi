@@ -5,10 +5,12 @@ type: software
 authors:
   - name: "Skelf Labs contributors"
 repository-code: "https://github.com/skelf-labs/gpuabi"
+url: "https://skelf-labs.github.io/gpuabi/"
 license:
   - MIT
   - Apache-2.0
 version: "0.1.0"
+date-released: "2026-12-23"
 keywords:
   - llm-serving
   - gpu

@@ -7,6 +7,10 @@ frozen, the ABI structs, status codes and C++ API may change between minor relea
 
 ## [Unreleased]
 
+### Added
+
+- Docs site at https://skelf-labs.github.io/gpuabi/ (MkDocs Material, `documentation/`, deployed by `.github/workflows/docs.yml`; `mkdocs build --strict` on every pull request): the README, the guides and specifications in `docs/`, a public-headers page for `include/gpuabi/`, claims, changelog and contributing pages. The README gains a docs badge and link and a "More from Skelf Labs" section; CITATION.cff gains `date-released` (0.1.0 pre-release) and `url`.
+
 ### Changed
 
 - The `vastai` CLI moved from the optional `infra` dependency group to its own optional
