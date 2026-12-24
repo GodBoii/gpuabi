@@ -18,9 +18,9 @@ Changelog = "https://github.com/skelf-labs/gpuabi/blob/main/CHANGELOG.md"
 # Cloud-GPU rental CLIs used by scripts/start-dev.sh and docs/dev-infrastructure.md.
 # Not needed to build or test the runtime.
 #   uv sync --group infra    # runpod CLI
-#   uv sync --group vastai   # vastai CLI, plus runpod as the infra group used to give
+#   uv sync --group vastai   # vastai CLI, plus the runpod 1.x CLI
 infra = [
-    "runpod>=1.8.1",
+    "runpod>=1.10",  # 1.9.x needs cryptography<47, which the override below would mask
     "cryptography>=50",  # security floor; runpod needs >= 1.10 for it
 ]
 # Hugging Face tokenizers compatibility suite (tests/hf_compat, docs/hf-tokenizers.md):
@@ -30,19 +30,31 @@ hf-compat = [
     "pytest>=8",
 ]
 vastai = [
-    "runpod>=1.8.1",
-    "vastai>=0.5.0",
+    # runpod 1.x keeps the 1.x CLI (`--gpu-type`) that this group has always given;
+    # 1.10+ accepts a patched cryptography, 1.9.x needs cryptography<47.
+    "runpod>=1.10,<2",
+    # 1.15 floor so the resolver cannot fall back to an old vastai release.
+    "vastai>=1.15.0",
 ]
 
 [tool.uv]
 # The newest vastai pulls in a PDF library that holds pillow below 13, and pillow
-# 12.x has many published advisories. Requiring pillow 13 resolves vastai 1.0.9 and
-# runpod 1.9.1 instead; see receipts/ci/2026-12-23-infra-lock.log.
+# 12.x has many published advisories; see receipts/ci/2026-12-23-infra-lock.log.
 constraint-dependencies = ["pillow>=13"]
-# Every vastai release pins cryptography below the fixed releases (1.0.9 needs
-# cryptography<=46.0.4; 1.1 and later pin cryptography==49.0.0 and pillow==12.2.0).
-# Declaring the vastai group as conflicting with infra lets uv resolve them
-# separately, so the infra group gets a patched cryptography while
-# `uv sync --group vastai` installs the same vastai 1.0.9 / runpod 1.9.1 set as
-# before. The two groups cannot be synced into one environment at the same time.
+# Every vastai release pins pillow==12.2.0 and cryptography==49.0.0 exactly (1.0.9
+# needs cryptography<=46.0.4), below their security fixes. Read from the vastai 1.15.x
+# wheels: vastai never imports `cryptography` (its serverless code uses pycryptodome's
+# `Crypto`), and imports PIL only in vastai/pdf/vast_pdf.py, the invoice PDF renderer
+# (with borb), which no other vastai module or CLI command imports. The override
+# replaces only those pins: no other locked package caps either library (runpod 1.10+
+# and 2.x, borb and qrcode only set floors). Overrides apply to every group, so both
+# groups keep runpod >= 1.10 (1.9.x needs cryptography<47). Re-check the wheel's imports when
+# moving vastai past 1.15.x. See receipts/ci/2026-12-24-vastai-override.log.
+override-dependencies = [
+    "pillow>=13.0.0",
+    "cryptography>=50.0.0",
+]
+# The vastai and infra groups are resolved separately, so vastai's own caps (for
+# example psutil<8, urllib3<3) and the vastai group's runpod 1.x never hold the infra
+# group's runpod back. The two groups cannot be synced into one environment together.
 conflicts = [[{ group = "infra" }, { group = "vastai" }]]

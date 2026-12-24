@@ -1,0 +1,59 @@
+# Check of uv.lock after adding [tool.uv] override-dependencies for vastai's pillow/cryptography pins
+# base commit: 5f160e2fe58f8a8afe345a11fd0c94de2b407e2a  date: 2026-12-24T11:05:36Z  host: Linux x86_64, uv 0.12.5 (x86_64-unknown-linux-musl)
+# vastai 1.15.1 wheel read: no 'cryptography' import anywhere (vastai/serverless uses pycryptodome's Crypto);
+#   PIL imported only by vastai/pdf/vast_pdf.py (invoice PDF renderer), which no other vastai module imports.
+# CLI comparison ('--help' of each command, run through uvx): vastai 1.15.1 vs 1.0.9 for 'search offers',
+#   'create instance', 'stop instance', 'set api-key': same options; only the default query, examples and the
+#   api-key prompt text differ. runpod 1.12.0 vs 1.9.1 for 'runpod', 'pod', 'pod create', 'pod list', 'config': identical.
+# check_overrides (each locked package's own PyPI requirement on pillow/cryptography vs the locked version):
+#   OK for borb 2.1.25, paramiko 5.1.0, qrcode 8.3.1, runpod 1.12.0, runpod 2.5.0; violated only by
+#   vastai 1.15.1's own pillow==12.2.0 / cryptography==49.0.0 pins, which the override replaces.
+# Known advisories per group (pip-audit --no-deps on 'uv export --frozen --group <g>', aliases counted separately):
+#   old vastai group (vastai 1.0.9, runpod 1.9.1): cryptography 46.0.4: 13, pillow 13.0.0: 1 (no fixed release)
+#   new vastai group (vastai 1.15.1, runpod 1.12.0, pillow 13.0.0, cryptography 51.0.1): pillow 13.0.0: 1
+#   infra group (runpod 2.5.0, cryptography 51.0.1, no pillow): 0 before and after (its runpod floor is now >=1.10)
+$ uv lock --check
+exit 0
+$ uv sync --frozen
+Creating virtual environment at: .venv
+Checked in 0.00ms
+exit 0
+$ uv run --frozen python main.py
+Hello from gpuabi!
+exit 0
+$ uv sync --frozen --group vastai
+exit 0
+$ uv run --frozen --group vastai python -c "import importlib.metadata as m, runpod, vastai, PIL, cryptography; print('imports ok:', *[n+' '+m.version(n) for n in ('runpod','vastai','pillow','cryptography')])"
+imports ok: runpod 1.12.0 vastai 1.15.1 pillow 13.0.0 cryptography 51.0.1
+exit 0
+$ uv run --frozen --group vastai vastai --version
+1.15.1
+exit 0
+$ uv run --frozen --group vastai vastai --help > /dev/null
+exit 0
+$ uv run --frozen --group vastai vastai search offers --help | head -n 1
+usage: vastai search offers [--help] [--api-key API_KEY] [--raw] <query>
+exit 0
+$ uv run --frozen --group vastai vastai create instance --help | head -n 1
+usage: vastai create instance ID [OPTIONS] [--args ...]
+exit 0
+$ uv run --frozen --group vastai runpod --help > /dev/null
+exit 0
+$ uv run --frozen --group vastai runpod pod create --help | grep -- --gpu-type
+  --gpu-type TEXT              The GPU type to use for the pod.
+exit 0
+$ uv sync --frozen --group infra
+exit 0
+$ uv run --frozen --group infra python -c "import importlib.metadata as m, runpod, cryptography, importlib.util as u; print('imports ok:', *[n+' '+m.version(n) for n in ('runpod','cryptography')]); print('pillow installed:', u.find_spec('PIL') is not None)"
+imports ok: runpod 2.5.0 cryptography 51.0.1
+pillow installed: False
+exit 0
+$ uv run --frozen --group infra runpod --help > /dev/null
+exit 0
+$ uv sync --frozen --group infra --group vastai
+error: Groups `infra` and `vastai` are incompatible with the conflicts: {`gpuabi:infra`, `gpuabi:vastai`}
+exit 2
+$ uv sync --frozen --group vastai --group hf-compat
+exit 0
+$ uv sync --frozen
+exit 0

@@ -23,14 +23,35 @@ frozen, the ABI structs, status codes and C++ API may change between minor relea
   them separately. Every vastai release holds cryptography below its fixed releases
   (1.0.9 needs `cryptography<=46.0.4`; 1.1 and later pin `cryptography==49.0.0` and
   `pillow==12.2.0`), so sharing one resolution kept runpod on cryptography 46.0.4 too.
-  - `uv sync --group vastai` installs exactly the old `infra` set (vastai 1.0.9, runpod
-    1.9.1, pillow 13.0.0, cryptography 46.0.4), so both CLIs are still in one environment.
+  - `uv sync --group vastai` installs both CLIs in one environment, as the old `infra`
+    group did (now vastai 1.15.1 and runpod 1.12.0; see Security).
   - `uv sync --group infra` now installs runpod alone, at 2.5.0 with cryptography
     51.0.1 and no pillow; its CLI changed in runpod 2.x (for example `--gpu` instead of
-    `--gpu-type`). The runpod 1.9.1 CLI is still available through the `vastai` group.
+    `--gpu-type`). The runpod 1.x CLI is still available through the `vastai` group.
   - The two groups cannot be synced into one environment together. `scripts/start-dev.sh`
     now says how to install a missing CLI. Nothing was removed.
   Check: `receipts/ci/2026-12-24-vastai-group-lock.log`.
+
+### Security
+
+- The `vastai` group no longer holds cryptography at 46.0.4. `[tool.uv]
+  override-dependencies` in `pyproject.toml` replaces vastai's exact `pillow==12.2.0` /
+  `cryptography==49.0.0` pins with `pillow>=13.0.0` / `cryptography>=50.0.0` (the
+  comment there says why). Read from the vastai 1.15.x wheels: vastai never imports
+  `cryptography` (its serverless code uses pycryptodome), and imports PIL only in
+  `vastai/pdf/vast_pdf.py`, the invoice PDF renderer, which no other module or CLI
+  command imports. No other locked package caps either library.
+  - The group now locks vastai 1.15.1 (was 1.0.9), runpod 1.12.0 (was 1.9.1), pillow
+    13.0.0 and cryptography 51.0.1 (was 46.0.4). Its floors are `vastai>=1.15.0`, so the
+    resolver cannot fall back to an old vastai, and `runpod>=1.10,<2`: runpod 1.9.x needs
+    `cryptography<47`, and the `<2` keeps the runpod 1.x CLI this group has always given
+    (runpod 1.12.0's `--help` output matches 1.9.1's). The vastai commands the scripts and
+    docs use (`search offers`, `create instance`, `stop instance`, `set api-key`) take the
+    same options in 1.15.1 as in 1.0.9.
+  - The `infra` group still locks runpod 2.5.0, cryptography 51.0.1 and no pillow; its
+    runpod floor is now `>=1.10` for the same reason. The two groups stay in separate
+    resolutions.
+  Check: `receipts/ci/2026-12-24-vastai-override.log`.
 
 ### Fixed
 
