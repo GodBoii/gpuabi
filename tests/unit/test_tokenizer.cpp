@@ -62,6 +62,12 @@ protected:
         file.close();
     }
 
+    void write_merge_fixture(const std::string& merges) {
+        std::ofstream file(test_file_);
+        file << R"({"model":{"type":"BPE","vocab":{"A":3,"B":4,"C":5,"AB":19,"BC":20},"merges":)"
+             << merges << "}}";
+    }
+
     std::string test_file_;
 };
 
@@ -69,6 +75,46 @@ TEST_F(TokenizerTest, LoadTokenizer) {
     BPETokenizer tokenizer;
     ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
     EXPECT_GT(tokenizer.get_vocab_size(), 0);
+}
+
+TEST_F(TokenizerTest, MergeFormatsPreserveRanks) {
+    for (const auto& merges : {R"(["A B","B C"])", R"([["A", "B"], ["B", "C"]])",
+                               R"(["A B", ["B", "C"]])", R"([["\u0041", "B"], ["B", "C"]])"}) {
+        SCOPED_TRACE(merges);
+        write_merge_fixture(merges);
+        BPETokenizer tokenizer;
+        ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+        std::vector<uint32_t> tokens;
+        ASSERT_EQ(tokenizer.encode("ABC", &tokens, false), Status::OK);
+        EXPECT_EQ(tokens, (std::vector<uint32_t>{19, 5}));
+    }
+    for (const auto& merges : {R"(["B C","A B"])", R"([["B","C"],["A","B"]])"}) {
+        SCOPED_TRACE(merges);
+        write_merge_fixture(merges);
+        BPETokenizer tokenizer;
+        ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+        std::vector<uint32_t> tokens;
+        ASSERT_EQ(tokenizer.encode("ABC", &tokens, false), Status::OK);
+        EXPECT_EQ(tokens, (std::vector<uint32_t>{3, 20}));
+    }
+    write_merge_fixture("[]");
+    BPETokenizer tokenizer;
+    ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+    std::vector<uint32_t> tokens;
+    ASSERT_EQ(tokenizer.encode("ABC", &tokens, false), Status::OK);
+    EXPECT_EQ(tokens, (std::vector<uint32_t>{3, 4, 5}));
+}
+
+TEST_F(TokenizerTest, RejectMalformedMerges) {
+    for (const auto& merges :
+         {"null", R"(["A B", null])", R"(["A B", {}])", R"([["A"]])", R"([["A","B","C"]])",
+          R"([["A",2]])", R"(["ABC"])", R"(["A B" "B C"])", R"(["A B",])", R"([["A","B"])",
+          R"([["A" "B"]])", R"([["A",""]])"}) {
+        SCOPED_TRACE(merges);
+        write_merge_fixture(merges);
+        BPETokenizer tokenizer;
+        EXPECT_EQ(tokenizer.load(test_file_), Status::INVALID_REQUEST);
+    }
 }
 
 TEST_F(TokenizerTest, LoadNonexistentFile) {

@@ -172,7 +172,7 @@ See [dev-infrastructure.md](dev-infrastructure.md) for full details.
 - [x] MFMA matrix operations (ROCm matrix cores)
 
 ### Testing
-- [x] Unit tests (70 tests, 100% pass)
+- [x] Unit tests (72 tests, 100% pass)
 - [x] Integration tests (26 tests, 100% pass)
 - [x] End-to-end inference tests
 - [x] Latency benchmark

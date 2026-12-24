@@ -1,0 +1,37 @@
+# Local CI replay for issue #20
+# base: 8689e0ab89d40ec46ff45cb28639585c15d5b959 + tokenizer patch
+# source blob: 854317753d087ce66dbd811b3da8a25c9b4b4fdf; test blob: c92606b24db30214c1ef13d294e8e2676757cb81
+# host: x86_64 Debian 13, CPU mock only; GCC 14.2.0
+# command: JOBS=4 bash receipts/ci/run-ci-local.sh <checkout>
+# GoogleTest v1.14.0 (f8d7d77c06936315286eb55f8de22cd23c188571) was provided via FETCHCONTENT_SOURCE_DIR_GOOGLETEST.
+# The two new tests failed against the unchanged base before the fix.
+# The following output is excerpted from the successful replay:
+
+toolchain: cmake version 3.31.6; ninja 1.11.1.git.kitware.jobserver-1; c++ (Debian 14.2.0-19) 14.2.0
+== job build-mock ==
+-- cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGPU_BACKEND=MOCK -DBUILD_TESTS=ON
+--   Mock backend: ON
+   [exit 0]
+-- cmake --build build -j 4
+   [exit 0]
+-- ctest --output-on-failure (in build/)
+      Start 60: TokenizerTest.MergeFormatsPreserveRanks
+60/98 Test #60: TokenizerTest.MergeFormatsPreserveRanks .........   Passed    0.01 sec
+      Start 61: TokenizerTest.RejectMalformedMerges
+61/98 Test #61: TokenizerTest.RejectMalformedMerges .............   Passed    0.00 sec
+100% tests passed, 0 tests failed out of 98
+Total Test time (real) =   1.74 sec
+   [exit 0]
+== job format-check ==
+clang-format version 18.1.8
+-- find src include tests benchmarks ... | xargs clang-format --dry-run --Werror
+   [exit 0]
+== jobs build-cuda, build-rocm: NOT RUN (disabled with 'if: false' in the workflow; they need an NVIDIA or AMD GPU and toolkit, and this host has neither) ==
+OVERALL: PASS
+
+$ ctest -N | tail -1
+Total Tests: 98
+$ ctest -N -V | grep '^.*Test command:.*gpuabi_unit_tests' | wc -l
+72
+$ ctest -N -V | grep '^.*Test command:.*gpuabi_integration_tests' | wc -l
+26

@@ -7,6 +7,10 @@ frozen, the ABI structs, status codes and C++ API may change between minor relea
 
 ## [Unreleased]
 
+### Fixed
+
+- Tokenizer: merges stored as pairs in tokenizer.json are loaded instead of being ignored (#20)
+
 ## [0.1.0] - 2026-12-23
 
 First public release. A pre-release: the CPU mock backend builds and passes 96
