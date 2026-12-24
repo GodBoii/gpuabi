@@ -10,6 +10,11 @@ frozen, the ABI structs, status codes and C++ API may change between minor relea
 ### Added
 
 - Docs site at https://skelf-labs.github.io/gpuabi/ (MkDocs Material, `documentation/`, deployed by `.github/workflows/docs.yml`; `mkdocs build --strict` on every pull request): the README, the guides and specifications in `docs/`, a public-headers page for `include/gpuabi/`, claims, changelog and contributing pages. The README gains a docs badge and link and a "More from Skelf Labs" section; CITATION.cff gains `date-released` (0.1.0 pre-release) and `url`.
+- Hugging Face `tokenizers` compatibility suite (`tests/hf_compat`, CI job `hf-tokenizers-compat`):
+  gpuabi's `BPETokenizer` against `tokenizers` 0.23.3 on a committed byte-level fixture and
+  the pinned GPT-2 and TinyLlama `tokenizer.json`; known gaps are strict xfails tied to
+  #19, #21, #22, #55 and #56. `examples/hf_tokenizers/gpuabi_tokenize` (built with
+  `-DBUILD_EXAMPLES=ON`) is the CLI it drives. Guide: `docs/hf-tokenizers.md`.
 
 ### Changed
 

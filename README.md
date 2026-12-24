@@ -26,7 +26,7 @@
   <a href="https://github.com/skelf-labs">Skelf Labs</a>
 </p>
 
-**Integrations:** Safetensors weights and Hugging Face `tokenizer.json` (loaders tested on the CPU mock) · CUDA and ROCm/HIP back ends (not yet compiled in CI). **Contribute:** [LLM inference engineer track](https://github.com/orgs/skelf-labs/discussions/19) · [good first issues](https://github.com/skelf-labs/gpuabi/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/skelf-labs/discussions/26)
+**Integrations:** Safetensors weights and Hugging Face `tokenizer.json` (loaders tested on the CPU mock; the tokenizer is [checked against Hugging Face `tokenizers`](docs/hf-tokenizers.md) in CI, with known gaps listed) · CUDA and ROCm/HIP back ends (not yet compiled in CI). **Contribute:** [LLM inference engineer track](https://github.com/orgs/skelf-labs/discussions/19) · [good first issues](https://github.com/skelf-labs/gpuabi/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/skelf-labs/discussions/26)
 
 ---
 
@@ -137,7 +137,8 @@ int main() {
 |---|---|
 | `include/gpuabi/` | Public headers: ABI (`abi.h`), runtime, memory, kernel registry, scheduler, adapter, platform |
 | `src/` | Implementation: `abi/`, `runtime/` (mock, CUDA, HIP runtimes and scheduler), `memory/`, `kernel/` (mock, CUDA, HIP kernels), `adapters/` (LLaMA, safetensors, tokenizer) |
-| `tests/` | GoogleTest suites: `unit/` (72 tests), `integration/` (26 tests) |
+| `tests/` | GoogleTest suites: `unit/` (72 tests), `integration/` (26 tests); `hf_compat/` (pytest, Hugging Face tokenizers compatibility) |
+| `examples/` | `hf_tokenizers/gpuabi_tokenize`, a tokenizer CLI (`-DBUILD_EXAMPLES=ON`) |
 | `benchmarks/` | `benchmark_main.cpp`, built with `-DBUILD_BENCHMARKS=ON`; no published results yet |
 | `docs/` | Specifications (ABI, runtime loop, memory, streaming), guides and roadmap |
 | `docker/` | Dev images: `Dockerfile.cuda`, `Dockerfile.rocm`, `Dockerfile.dev` (mock backend) |
@@ -173,6 +174,7 @@ int main() {
 - [Bounded Dynamism](docs/bounded-dynamism.md) — Shape classes
 - [Kernel ABI](docs/kernel-abi.md) — Kernel registration
 - [Model Adapters](docs/model-adapters.md) — Adapter layer
+- [Hugging Face tokenizers compatibility](docs/hf-tokenizers.md) — What matches `tokenizers` today, and the known gaps
 - [Capabilities](docs/capabilities.md) — Feature negotiation
 - [Hardware Abstraction](docs/hardware-abstraction.md) — Vendor-agnostic layer
 

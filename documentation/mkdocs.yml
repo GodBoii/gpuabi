@@ -69,6 +69,7 @@ nav:
       - Memory and KV cache: guide/memory-kv.md
       - Streaming protocol: guide/streaming.md
       - Model loading: guide/model-loading.md
+      - Hugging Face tokenizers: guide/hf-tokenizers.md
   - Design:
       - Execution plans: guide/plan.md
       - Bounded dynamism: guide/bounded-dynamism.md

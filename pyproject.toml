@@ -23,6 +23,12 @@ infra = [
     "runpod>=1.8.1",
     "cryptography>=50",  # security floor; runpod needs >= 1.10 for it
 ]
+# Hugging Face tokenizers compatibility suite (tests/hf_compat, docs/hf-tokenizers.md):
+#   uv run --group hf-compat pytest tests/hf_compat
+hf-compat = [
+    "tokenizers==0.23.3",
+    "pytest>=8",
+]
 vastai = [
     "runpod>=1.8.1",
     "vastai>=0.5.0",

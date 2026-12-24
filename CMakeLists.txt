@@ -11,6 +11,7 @@ option(GPU_BACKEND_CUDA "Build with CUDA backend" OFF)
 option(GPU_BACKEND_ROCM "Build with ROCm backend" OFF)
 option(BUILD_TESTS "Build tests" ON)
 option(BUILD_BENCHMARKS "Build benchmarks" OFF)
+option(BUILD_EXAMPLES "Build examples (examples/)" OFF)
 
 # Validate backend selection
 if(NOT GPU_BACKEND_CUDA AND NOT GPU_BACKEND_ROCM)
@@ -137,6 +138,11 @@ if(BUILD_BENCHMARKS)
     add_subdirectory(benchmarks)
 endif()
 
+# Examples (examples/hf_tokenizers: the tokenizer CLI used by tests/hf_compat)
+if(BUILD_EXAMPLES)
+    add_subdirectory(examples)
+endif()
+
 # Install
 install(TARGETS gpuabi
     EXPORT gpuabiTargets
@@ -158,4 +164,5 @@ message(STATUS "  ROCm backend: ${GPU_BACKEND_ROCM}")
 message(STATUS "  Mock backend: ${GPU_BACKEND_MOCK}")
 message(STATUS "  Tests:        ${BUILD_TESTS}")
 message(STATUS "  Benchmarks:   ${BUILD_BENCHMARKS}")
+message(STATUS "  Examples:     ${BUILD_EXAMPLES}")
 message(STATUS "")

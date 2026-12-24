@@ -1,0 +1,2 @@
+add_executable(gpuabi_tokenize gpuabi_tokenize.cpp)
+target_link_libraries(gpuabi_tokenize gpuabi)

@@ -50,6 +50,33 @@ jobs:
             exit 1
           }
 
+  # Hugging Face tokenizers compatibility (tests/hf_compat): gpuabi's BPETokenizer vs the
+  # pinned `tokenizers` release on a committed fixture and on the pinned GPT-2 and TinyLlama
+  # tokenizer.json files. Known gaps are strict xfails tied to issues.
+  hf-tokenizers-compat:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build
+
+      - name: Build the tokenizer CLI (examples/hf_tokenizers)
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DBUILD_TESTS=OFF -DBUILD_EXAMPLES=ON
+          cmake --build build --target gpuabi_tokenize
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Compare against Hugging Face tokenizers
+        env:
+          GPUABI_HF_COMPAT_REQUIRE: "1"
+        run: uv run --locked --group hf-compat pytest tests/hf_compat -v -rxX
+
   # Format check
   format-check:
     runs-on: ubuntu-22.04
@@ -64,7 +91,7 @@ jobs:
 
       - name: Check formatting
         run: |
-          find src include tests benchmarks \( -name "*.cpp" -o -name "*.h" -o -name "*.hpp" -o -name "*.cu" -o -name "*.cuh" \) | \
+          find src include tests benchmarks examples \( -name "*.cpp" -o -name "*.h" -o -name "*.hpp" -o -name "*.cu" -o -name "*.cuh" \) | \
             xargs clang-format --dry-run --Werror
 
   # CUDA build (self-hosted runner with GPU)
