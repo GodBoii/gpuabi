@@ -24,6 +24,8 @@
   <a href="https://github.com/skelf-labs">Skelf Labs</a>
 </p>
 
+**Integrations:** Safetensors weights and Hugging Face `tokenizer.json` (loaders tested on the CPU mock) · CUDA and ROCm/HIP back ends (not yet compiled in CI). **Contribute:** [LLM inference engineer track](https://github.com/orgs/skelf-labs/discussions/19) · [good first issues](https://github.com/skelf-labs/gpuabi/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/skelf-labs/discussions/26)
+
 ---
 
 ## Headline result
