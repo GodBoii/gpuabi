@@ -5,8 +5,8 @@ copyright: A Skelf Labs project · Scotland, UK
 
 repo_name: skelf-labs/gpuabi
 repo_url: https://github.com/skelf-labs/gpuabi
-# Most pages are symlinks to the repository's own Markdown (guide/ -> docs/);
-# hooks.py points "Edit this page" at the real file.
+# Most pages are the repository's own Markdown (guide/ is docs/), added by
+# hooks.py, which also points "Edit this page" at the real file.
 edit_uri: edit/main/documentation/docs/
 
 theme:

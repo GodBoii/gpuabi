@@ -3,7 +3,7 @@
 The C++ API is the set of headers in
 [`include/gpuabi/`](https://github.com/skelf-labs/gpuabi/tree/main/include/gpuabi),
 all in namespace `gpuabi`. They are the source of truth: the
-[API reference](guide/api-reference.md) walks through them, and where it and
+[API reference](../../docs/api-reference.md) walks through them, and where it and
 the ABI spec disagree with a header, the header wins (see
 [#23](https://github.com/skelf-labs/gpuabi/issues/23) and
 [#24](https://github.com/skelf-labs/gpuabi/issues/24)). ABI v1.0 is not frozen
@@ -20,4 +20,4 @@ yet, so these may change between minor releases.
 | [`platform.h`](https://github.com/skelf-labs/gpuabi/blob/main/include/gpuabi/platform.h) | Backend selection (CUDA, HIP or the CPU mock), `GpuError` and `DeviceInfo` |
 
 There is no generated (Doxygen) reference. A minimal program using these
-headers is in the README's [usage example](index.md#usage-example).
+headers is in the README's [usage example](../../README.md#usage-example).
