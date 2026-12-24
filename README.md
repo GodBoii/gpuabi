@@ -43,7 +43,7 @@ gpuabi is a serving runtime for LLM inference with a stable ABI (application bin
 - **Scheduler gaps:** log-probs are always 0, EOS is not detected, and the completion output handle is 0 (`src/runtime/scheduler.cpp:378,385,420`). Known scheduler bugs (chunked prefill, cancellation during a step, admission limits, oversized requests) are tracked under the [`scheduler` label](https://github.com/skelf-labs/gpuabi/issues?q=is%3Aissue+is%3Aopen+label%3Ascheduler).
 - **The ABI is not frozen.** ABI v1.0 has not been reviewed externally or frozen (`docs/roadmap.md`, Phase 0), and `docs/abi.md` disagrees with the header on status codes and some struct layouts ([#23](https://github.com/skelf-labs/gpuabi/issues/23), [#24](https://github.com/skelf-labs/gpuabi/issues/24)).
 - **Performance figures in `docs/` are targets, not results**, for example "90% of vLLM throughput" (`docs/roadmap.md:260`) and "within 10% between vendors" (`docs/hardware-abstraction.md:555`).
-- **The Python package is a stub.** `main.py` prints a greeting. `pyproject.toml` has no runtime dependencies; the `runpod`/`vastai` CLIs used by `scripts/start-dev.sh` for renting GPUs are in the optional `infra` dependency group (`uv sync --group infra`).
+- **The Python package is a stub.** `main.py` prints a greeting. `pyproject.toml` has no runtime dependencies; the `runpod`/`vastai` CLIs used by `scripts/start-dev.sh` for renting GPUs are optional dependency groups: `uv sync --group vastai` (vastai and runpod) or `uv sync --group infra` (runpod only).
 
 ## Features
 
@@ -140,7 +140,7 @@ int main() {
 | `scripts/` | `build.sh` (mock/cuda/rocm builds) and cloud-GPU dev helpers |
 | `receipts/ci/` | Local CI run logs, the script that replays `.github/workflows/ci.yml`, and lock-file checks |
 | `.github/` | CI (mock build, tests, clang-format, README test-count check), CodeQL, OpenSSF Scorecard, Dependabot, issue and PR templates |
-| `main.py`, `pyproject.toml`, `uv.lock`, `.python-version` | Python stub (prints a greeting); the optional `infra` group locks the `runpod`/`vastai` CLIs for renting GPUs |
+| `main.py`, `pyproject.toml`, `uv.lock`, `.python-version` | Python stub (prints a greeting); the optional `vastai` and `infra` groups lock the `vastai`/`runpod` CLIs for renting GPUs |
 | `CLAIMS.md` | Every number in the README and docs, with evidence |
 | `CHANGELOG.md` | Release notes (Keep a Changelog) |
 | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` | How to contribute, conduct, private vulnerability reporting |

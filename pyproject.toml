@@ -16,8 +16,14 @@ Changelog = "https://github.com/skelf-labs/gpuabi/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 # Cloud-GPU rental CLIs used by scripts/start-dev.sh and docs/dev-infrastructure.md.
-# Not needed to build or test the runtime. Install with: uv sync --group infra
+# Not needed to build or test the runtime.
+#   uv sync --group infra    # runpod CLI
+#   uv sync --group vastai   # vastai CLI, plus runpod as the infra group used to give
 infra = [
+    "runpod>=1.8.1",
+    "cryptography>=50",  # security floor; runpod needs >= 1.10 for it
+]
+vastai = [
     "runpod>=1.8.1",
     "vastai>=0.5.0",
 ]
@@ -27,3 +33,10 @@ infra = [
 # 12.x has many published advisories. Requiring pillow 13 resolves vastai 1.0.9 and
 # runpod 1.9.1 instead; see receipts/ci/2026-12-23-infra-lock.log.
 constraint-dependencies = ["pillow>=13"]
+# Every vastai release pins cryptography below the fixed releases (1.0.9 needs
+# cryptography<=46.0.4; 1.1 and later pin cryptography==49.0.0 and pillow==12.2.0).
+# Declaring the vastai group as conflicting with infra lets uv resolve them
+# separately, so the infra group gets a patched cryptography while
+# `uv sync --group vastai` installs the same vastai 1.0.9 / runpod 1.9.1 set as
+# before. The two groups cannot be synced into one environment at the same time.
+conflicts = [[{ group = "infra" }, { group = "vastai" }]]

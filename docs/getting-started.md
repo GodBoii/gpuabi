@@ -153,7 +153,8 @@ For development without local GPU hardware, use cloud providers:
 
 ```bash
 # Install CLI tools
-uv sync --group infra        # vastai and runpod CLIs (optional "infra" group)
+uv sync --group vastai       # vastai and runpod CLIs (optional "vastai" group)
+# or: uv sync --group infra  # runpod CLI only (optional "infra" group)
 
 # Find and start a GPU instance
 ./scripts/start-dev.sh vastai cuda

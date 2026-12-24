@@ -9,6 +9,14 @@ BACKEND=${2:-cuda}
 
 echo "Starting $BACKEND development instance on $PROVIDER..."
 
+# The CLIs are optional dependency groups in pyproject.toml.
+if [ "$PROVIDER" == "vastai" ] && ! command -v vastai >/dev/null 2>&1; then
+    echo "vastai CLI not found. Install it with: uv sync --group vastai (then use .venv/bin or uv run), or: pip install vastai"
+    exit 1
+elif [ "$PROVIDER" == "runpod" ] && ! command -v runpod >/dev/null 2>&1; then
+    echo "runpod CLI not found. Install it with: uv sync --group infra (or --group vastai), or: pip install runpod"
+fi
+
 if [ "$PROVIDER" == "vastai" ]; then
     if [ "$BACKEND" == "cuda" ]; then
         # A100 80GB for CUDA development

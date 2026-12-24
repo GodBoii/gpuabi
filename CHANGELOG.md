@@ -7,6 +7,22 @@ frozen, the ABI structs, status codes and C++ API may change between minor relea
 
 ## [Unreleased]
 
+### Changed
+
+- The `vastai` CLI moved from the optional `infra` dependency group to its own optional
+  `vastai` group, which `[tool.uv] conflicts` keeps apart from `infra` so uv resolves
+  them separately. Every vastai release holds cryptography below its fixed releases
+  (1.0.9 needs `cryptography<=46.0.4`; 1.1 and later pin `cryptography==49.0.0` and
+  `pillow==12.2.0`), so sharing one resolution kept runpod on cryptography 46.0.4 too.
+  - `uv sync --group vastai` installs exactly the old `infra` set (vastai 1.0.9, runpod
+    1.9.1, pillow 13.0.0, cryptography 46.0.4), so both CLIs are still in one environment.
+  - `uv sync --group infra` now installs runpod alone, at 2.5.0 with cryptography
+    51.0.1 and no pillow; its CLI changed in runpod 2.x (for example `--gpu` instead of
+    `--gpu-type`). The runpod 1.9.1 CLI is still available through the `vastai` group.
+  - The two groups cannot be synced into one environment together. `scripts/start-dev.sh`
+    now says how to install a missing CLI. Nothing was removed.
+  Check: `receipts/ci/2026-12-24-vastai-group-lock.log`.
+
 ### Fixed
 
 - Tokenizer: merges stored as pairs in tokenizer.json are loaded instead of being ignored (#20)

@@ -1,0 +1,26 @@
+# Check of uv.lock after splitting vastai into its own dependency group, conflicting with infra
+# base commit: 6788fba5dcf7b45f18eaac4e4c19d269901b2dc2  date: 2026-12-24T09:25:35Z  host: Linux x86_64, uv 0.12.5 (x86_64-unknown-linux-musl)
+# Known advisories per group (pip-audit --no-deps on 'uv export --frozen --group <g>'):
+#   old infra group (runpod 1.9.1, vastai 1.0.9): cryptography 46.0.4: 7, pillow 13.0.0: 1 (no fixed release)
+#   new infra group (runpod 2.5.0, cryptography 51.0.1, no pillow): 0
+#   new vastai group: identical package set to the old infra group, same 8
+$ uv lock --check
+Resolved 131 packages in 4ms
+$ uv sync --frozen
+Uninstalled 103 packages in 2.91s
+$ uv run --frozen python main.py
+Hello from gpuabi!
+$ uv sync --frozen --group vastai
+$ uv run --frozen --group vastai python -c "import runpod, vastai, PIL, cryptography"
+imports ok: runpod 1.9.1 vastai 1.0.9 pillow 13.0.0 cryptography 46.0.4
+$ uv run --frozen --group vastai vastai --help > /dev/null
+exit 0
+$ uv sync --frozen --group infra
+$ uv run --frozen --group infra python -c "import runpod, cryptography"
+imports ok: runpod 2.5.0 cryptography 51.0.1
+pillow installed: False
+$ uv run --frozen --group infra runpod --help > /dev/null
+exit 0
+$ uv sync --frozen --group infra --group vastai
+error: Groups `infra` and `vastai` are incompatible with the conflicts: {`gpuabi:infra`, `gpuabi:vastai`}
+exit 2

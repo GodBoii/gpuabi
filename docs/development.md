@@ -20,7 +20,7 @@ sudo apt-get install -y \
 
 # Optional: Install UV for Python tooling
 curl -LsSf https://astral.sh/uv/install.sh | sh
-uv sync --group infra  # Optional: vastai and runpod CLIs for cloud GPUs
+uv sync --group vastai  # Optional: vastai and runpod CLIs for cloud GPUs (runpod only: --group infra)
 ```
 
 ### Clone and Build

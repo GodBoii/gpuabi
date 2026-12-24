@@ -92,7 +92,7 @@ The strategy prioritizes cost efficiency while ensuring coverage of both NVIDIA 
 
 ```bash
 # vast.ai CLI setup
-uv sync --group infra   # from the repo root; or: pip install vastai
+uv sync --group vastai  # from the repo root (vastai + runpod); or: pip install vastai
 vastai set api-key YOUR_API_KEY
 
 # Search for A100 instances
