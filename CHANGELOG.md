@@ -7,6 +7,10 @@ frozen, the ABI structs, status codes and C++ API may change between minor relea
 
 ## [Unreleased]
 
+### Fixed
+
+- The CPU mock rejects empty or oversized output-token requests before queueing them.
+
 ## [0.1.0] - 2026-12-23
 
 First public release. A pre-release: the CPU mock backend builds and passes 96
