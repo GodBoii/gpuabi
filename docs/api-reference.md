@@ -156,6 +156,10 @@ struct RequestDesc {
 };
 ```
 
+The CPU mock accepts a positive `max_new_tokens` no greater than
+`RuntimeConfig::max_seq_len`. Outside that range, `enqueue_request` returns
+`Status::INVALID_REQUEST` without assigning a request ID or queueing work.
+
 #### CompletionDesc
 
 Final completion status for a request.

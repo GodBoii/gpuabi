@@ -54,6 +54,10 @@ public:
     Status enqueue_request(const RequestDesc& request, uint64_t* request_id) override {
         std::lock_guard<std::mutex> lock(queue_mutex_);
 
+        if (request.max_new_tokens == 0 || request.max_new_tokens > config_.max_seq_len) {
+            return Status::INVALID_REQUEST;
+        }
+
         MockRequest req;
         req.desc = request;
         req.id = next_request_id_++;

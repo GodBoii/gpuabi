@@ -10,6 +10,8 @@ frozen, the ABI structs, status codes and C++ API may change between minor relea
 ### Fixed
 
 - Tokenizer: merges stored as pairs in tokenizer.json are loaded instead of being ignored (#20)
+- Mock runtime: `max_new_tokens = 0` no longer produces a token; the CPU mock rejects zero or
+  oversized (`> max_seq_len`) output-token requests with `INVALID_REQUEST` before queueing them (#14)
 
 ## [0.1.0] - 2026-12-23
 
