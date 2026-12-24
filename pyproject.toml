@@ -1,6 +1,6 @@
 [project]
 name = "gpuabi"
-version = "0.1.0"
+version = "0.2.0"
 description = "Python side of gpuabi, a C++ GPU-resident LLM serving runtime: a placeholder entry point plus optional cloud-GPU helper CLIs for development"
 readme = "README.md"
 license = "MIT OR Apache-2.0"

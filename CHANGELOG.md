@@ -7,6 +7,10 @@ frozen, the ABI structs, status codes and C++ API may change between minor relea
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
+Still a pre-release: the CPU mock backend is the only backend built and tested in CI.
+
 ### Added
 
 - Docs site at https://skelf-labs.github.io/gpuabi/ (MkDocs Material, `documentation/`, deployed by `.github/workflows/docs.yml`; `mkdocs build --strict` on every pull request): the README, the guides and specifications in `docs/`, a public-headers page for `include/gpuabi/`, claims, changelog and contributing pages. The README gains a docs badge and link and a "More from Skelf Labs" section; CITATION.cff gains `date-released` (0.1.0 pre-release) and `url`.
@@ -18,6 +22,7 @@ frozen, the ABI structs, status codes and C++ API may change between minor relea
 
 ### Changed
 
+- The README links the integrations and the contributor track near the top.
 - The `vastai` CLI moved from the optional `infra` dependency group to its own optional
   `vastai` group, which `[tool.uv] conflicts` keeps apart from `infra` so uv resolves
   them separately. Every vastai release holds cryptography below its fixed releases
@@ -55,9 +60,11 @@ frozen, the ABI structs, status codes and C++ API may change between minor relea
 
 ### Fixed
 
-- Tokenizer: merges stored as pairs in tokenizer.json are loaded instead of being ignored (#20)
+- Tokenizer: merges stored as pairs in tokenizer.json are loaded instead of being ignored
+  (#20; [#53](https://github.com/skelf-labs/gpuabi/pull/53), thanks @GodBoii)
 - Mock runtime: `max_new_tokens = 0` no longer produces a token; the CPU mock rejects zero or
-  oversized (`> max_seq_len`) output-token requests with `INVALID_REQUEST` before queueing them (#14)
+  oversized (`> max_seq_len`) output-token requests with `INVALID_REQUEST` before queueing them
+  (#14; [#54](https://github.com/skelf-labs/gpuabi/pull/54), thanks @GodBoii)
 
 ## [0.1.0] - 2026-12-23
 
@@ -104,5 +111,6 @@ backends have never been compiled in CI, and there are no performance results.
   advisory with no fixed release); the newest vastai would hold pillow at 12.x
   with 89. Check: `receipts/ci/2026-12-23-infra-lock.log`.
 
-[Unreleased]: https://github.com/skelf-labs/gpuabi/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/skelf-labs/gpuabi/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/skelf-labs/gpuabi/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/skelf-labs/gpuabi/releases/tag/v0.1.0
