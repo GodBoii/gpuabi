@@ -2,7 +2,7 @@
 
 This guide covers development workflows, code organization, testing, and contributing to gpuabi.
 
-> **Test Status**: 98 tests passing (72 unit + 26 integration). Run `ctest --output-on-failure` to verify.
+> **Test Status**: 99 tests passing (72 unit + 27 integration). Run `ctest --output-on-failure` to verify.
 
 ## Development Environment Setup
 
@@ -193,9 +193,9 @@ class MyClass {
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| Unit tests | 70 | Component isolation tests |
-| Integration tests | 26 | End-to-end and scheduler tests |
-| **Total** | **96** | All passing |
+| Unit tests | 72 | Component isolation tests |
+| Integration tests | 27 | End-to-end and scheduler tests |
+| **Total** | **99** | All passing |
 
 ### Test Organization
 

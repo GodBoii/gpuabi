@@ -191,6 +191,57 @@ TEST_F(EndToEndInferenceTest, CancelledInference) {
     EXPECT_TRUE(got_completion) << "Did not receive cancellation completion";
 }
 
+TEST_F(EndToEndInferenceTest, CancelledStreamingInference) {
+    ASSERT_EQ(runtime_->start(), Status::OK);
+
+    RequestDesc request = {};
+    request.max_new_tokens = 1000;
+    request.flags = REQUEST_FLAG_STREAMING;
+    uint64_t request_id = 0;
+    ASSERT_EQ(runtime_->enqueue_request(request, &request_id), Status::OK);
+
+    uint32_t tokens = 0;
+    bool saw_final = false;
+    bool saw_completion = false;
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+    while (std::chrono::steady_clock::now() < deadline) {
+        if (!saw_completion) {
+            CompletionDesc completion = {};
+            ASSERT_EQ(runtime_->poll_completion(&completion, &saw_completion), Status::OK);
+            if (saw_completion) {
+                EXPECT_EQ(completion.request_id, request_id);
+                EXPECT_EQ(completion.status, static_cast<uint32_t>(Status::CANCELLED));
+            }
+        }
+
+        StreamingCompletionDesc token = {};
+        bool has_token = false;
+        ASSERT_EQ(runtime_->poll_streaming(&token, &has_token), Status::OK);
+        if (!has_token) {
+            if (saw_final && saw_completion) break;
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            continue;
+        }
+
+        ASSERT_FALSE(saw_final) << "Received another stream entry after FINAL";
+        ASSERT_EQ(token.request_id, request_id);
+        EXPECT_EQ(token.token_index, tokens);
+        if (token.flags & STREAM_FLAG_FINAL) {
+            EXPECT_EQ(token.flags, STREAM_FLAG_FINAL);
+            EXPECT_EQ(token.status, STREAM_STATUS_CANCELLED);
+            saw_final = true;
+        } else {
+            ASSERT_EQ(token.status, STREAM_STATUS_STREAMING);
+            if (++tokens == 1) {
+                ASSERT_EQ(runtime_->cancel_request(request_id), Status::OK);
+            }
+        }
+    }
+    EXPECT_GT(tokens, 0u);
+    EXPECT_TRUE(saw_final) << "Cancelled stream never received FINAL";
+    EXPECT_TRUE(saw_completion) << "Missing cancellation completion";
+}
+
 // ============================================================================
 // Scheduler End-to-End Test
 // Tests the scheduler with simulated model execution
