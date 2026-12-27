@@ -189,6 +189,11 @@ TEST_F(EndToEndInferenceTest, CancelledInference) {
     }
 
     EXPECT_TRUE(got_completion) << "Did not receive cancellation completion";
+
+    StreamingCompletionDesc token = {};
+    bool has_token = false;
+    ASSERT_EQ(runtime_->poll_streaming(&token, &has_token), Status::OK);
+    EXPECT_FALSE(has_token);
 }
 
 TEST_F(EndToEndInferenceTest, CancelledStreamingInference) {
