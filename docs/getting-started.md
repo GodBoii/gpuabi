@@ -48,7 +48,7 @@ ctest --output-on-failure
 
 Expected output:
 ```
-100% tests passed, 0 tests failed out of 98
+100% tests passed, 0 tests failed out of 99
 ```
 
 ### 3. Basic Usage

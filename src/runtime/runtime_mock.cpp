@@ -126,6 +126,21 @@ private:
         uint32_t max_tokens;
     };
 
+    void emit_final_stream_entry(const MockRequest& req, StreamStatus status) {
+        if (!(req.desc.flags & REQUEST_FLAG_STREAMING)) {
+            return;
+        }
+
+        StreamingCompletionDesc final_token = {};
+        final_token.request_id = req.id;
+        final_token.status = static_cast<uint32_t>(status);
+        final_token.token_index = req.tokens_generated;
+        final_token.flags = STREAM_FLAG_FINAL;
+
+        std::lock_guard<std::mutex> stream_lock(streaming_mutex_);
+        streaming_tokens_.push(final_token);
+    }
+
     void worker_loop() {
         while (running_) {
             process_requests();
@@ -150,6 +165,8 @@ private:
             // Check if cancelled
             if (cancelled_requests_.count(req.id)) {
                 cancelled_requests_.erase(req.id);
+
+                emit_final_stream_entry(req, StreamStatus::CANCELLED);
 
                 // Emit cancellation completion
                 CompletionDesc comp = {};
@@ -181,16 +198,7 @@ private:
             // Check if complete
             if (req.tokens_generated >= req.max_tokens) {
                 // Emit final completion
-                if (req.desc.flags & REQUEST_FLAG_STREAMING) {
-                    StreamingCompletionDesc final_token = {};
-                    final_token.request_id = req.id;
-                    final_token.status = STREAM_STATUS_COMPLETE;
-                    final_token.token_index = req.tokens_generated;
-                    final_token.flags = STREAM_FLAG_FINAL;
-
-                    std::lock_guard<std::mutex> stream_lock(streaming_mutex_);
-                    streaming_tokens_.push(final_token);
-                }
+                emit_final_stream_entry(req, StreamStatus::COMPLETE);
 
                 CompletionDesc comp = {};
                 comp.request_id = req.id;

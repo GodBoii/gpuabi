@@ -173,7 +173,7 @@ See [dev-infrastructure.md](dev-infrastructure.md) for full details.
 
 ### Testing
 - [x] Unit tests (72 tests, 100% pass)
-- [x] Integration tests (26 tests, 100% pass)
+- [x] Integration tests (27 tests, 100% pass)
 - [x] End-to-end inference tests
 - [x] Latency benchmark
 - [x] Memory pressure benchmark

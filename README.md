@@ -32,8 +32,8 @@
 
 ## Headline result
 
-**No measured result yet: the mock backend passes 98 tests; no real-weight inference has run.**
-The 98 tests (72 unit, 26 integration) run on the CPU mock backend, and the count is what `ctest -N` reports; CI fails if this line drifts from it. Receipt: the local CI replay [`receipts/ci/2026-12-24-tokenizer-merges.log`](receipts/ci/2026-12-24-tokenizer-merges.log). No GPU throughput or latency has been measured. Every number in this repo is listed with its evidence in [CLAIMS.md](CLAIMS.md).
+**No measured result yet: the mock backend passes 99 tests; no real-weight inference has run.**
+The 99 tests (72 unit, 27 integration) run on the CPU mock backend, and the count is what `ctest -N` reports; CI fails if this line drifts from it. Receipt: the local CI replay [`receipts/ci/2026-12-25-mock-stream-cancel.log`](receipts/ci/2026-12-25-mock-stream-cancel.log). No GPU throughput or latency has been measured. Every number in this repo is listed with its evidence in [CLAIMS.md](CLAIMS.md).
 
 gpuabi is a serving runtime for LLM inference with a stable ABI (application binary interface): front-ends and model adapters enqueue requests into ring buffers, and a persistent scheduler that owns batching, kernel dispatch and the paged KV cache does the rest. Front-ends talk to the ABI, not to the model or the GPU vendor's API.
 
@@ -137,7 +137,7 @@ int main() {
 |---|---|
 | `include/gpuabi/` | Public headers: ABI (`abi.h`), runtime, memory, kernel registry, scheduler, adapter, platform |
 | `src/` | Implementation: `abi/`, `runtime/` (mock, CUDA, HIP runtimes and scheduler), `memory/`, `kernel/` (mock, CUDA, HIP kernels), `adapters/` (LLaMA, safetensors, tokenizer) |
-| `tests/` | GoogleTest suites: `unit/` (72 tests), `integration/` (26 tests); `hf_compat/` (pytest, Hugging Face tokenizers compatibility) |
+| `tests/` | GoogleTest suites: `unit/` (72 tests), `integration/` (27 tests); `hf_compat/` (pytest, Hugging Face tokenizers compatibility) |
 | `examples/` | `hf_tokenizers/gpuabi_tokenize`, a tokenizer CLI (`-DBUILD_EXAMPLES=ON`) |
 | `benchmarks/` | `benchmark_main.cpp`, built with `-DBUILD_BENCHMARKS=ON`; no published results yet |
 | `docs/` | Specifications (ABI, runtime loop, memory, streaming), guides and roadmap |
@@ -215,7 +215,7 @@ int main() {
 - [x] CUDA and ROCm platform and runtime skeletons (never compiled in CI)
 - [x] Continuous batching scheduler
 - [x] LLaMA adapter skeleton (shape classes and execution plans; no weight loading yet)
-- [x] 98 tests passing on the mock backend (72 unit + 26 integration)
+- [x] 99 tests passing on the mock backend (72 unit + 27 integration)
 - [ ] Optimized Flash Attention kernels
 - [x] Safetensors parser and weight loader (tested only on files the tests write; files with `__metadata__` are rejected)
 - [ ] LLaMA adapter loading real weights, config and tokenizer

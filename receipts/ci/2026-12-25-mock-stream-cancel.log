@@ -1,0 +1,25 @@
+# GPUABI issue #15: mock streaming cancellation
+# base: 6aaa241121ffaa9aaff509180b650babcc138816 + the #15 patch
+# src/runtime/runtime_mock.cpp blob: 421cd0ca410b4ec0d3820a300e7f0e8a2eeaee75
+# tests/integration/test_e2e_inference.cpp blob: 16d2d3c927d75bb65c52449eeb659db99f803355
+# host: x86_64 Debian 13, CPU mock (no GPU); GoogleTest v1.14.0
+
+# Without the runtime fix, the new test failed:
+$ ctest --test-dir build -R '^EndToEndInferenceTest.CancelledStreamingInference$' --output-on-failure
+Cancelled stream never received FINAL
+0% tests passed, 1 tests failed out of 1
+
+# Release replay (excerpts):
+$ JOBS=4 bash receipts/ci/run-ci-local.sh .
+toolchain: cmake version 3.31.6; ninja 1.13.0.git.kitware.jobserver-pipe-1; c++ (Debian 14.2.0-19) 14.2.0
+93/99 Test #93: EndToEndInferenceTest.CancelledStreamingInference ...   Passed    0.03 sec
+100% tests passed, 0 tests failed out of 99
+clang-format version 18.1.8
+OVERALL: PASS
+
+$ ctest --test-dir build -N
+Total Tests: 99
+$ ctest --test-dir build -N -V | grep 'Test command:.*gpuabi_unit_tests' | wc -l
+72
+$ ctest --test-dir build -N -V | grep 'Test command:.*gpuabi_integration_tests' | wc -l
+27
