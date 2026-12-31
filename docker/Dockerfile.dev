@@ -1,7 +1,7 @@
 # Lightweight development Dockerfile (mock backend only)
 # For local development and CI without GPU hardware
 
-FROM ubuntu:22.04
+FROM ubuntu:26.04
 
 LABEL org.opencontainers.image.source="https://github.com/skelf-labs/gpuabi" \
       org.opencontainers.image.licenses="MIT OR Apache-2.0" \
