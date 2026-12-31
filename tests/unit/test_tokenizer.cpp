@@ -68,6 +68,25 @@ protected:
              << merges << "}}";
     }
 
+    void write_added_token_fixture() {
+        std::ofstream file(test_file_);
+        file << R"({
+            "model": {
+                "type": "BPE",
+                "vocab": {"<unk>":0,"<s>":1,"</s>":2,"A":3,"B":4,"C":5,
+                          "<":6,">":7,"s":8,"<|im":9,"<|im_start|>":10,"AB":19,"BC":20},
+                "merges": ["A B", "B C"]
+            },
+            "added_tokens": [
+                {"id":0,"content":"<unk>","special":true},
+                {"id":1,"content":"<s>","special":true},
+                {"id":2,"content":"</s>","special":true},
+                {"id":9,"content":"<|im","special":true},
+                {"id":10,"content":"<|im_start|>","special":true}
+            ]
+        })";
+    }
+
     std::string test_file_;
 };
 
@@ -115,6 +134,46 @@ TEST_F(TokenizerTest, RejectMalformedMerges) {
         BPETokenizer tokenizer;
         EXPECT_EQ(tokenizer.load(test_file_), Status::INVALID_REQUEST);
     }
+}
+
+TEST_F(TokenizerTest, EncodeAddedTokensInTextOrder) {
+    write_added_token_fixture();
+    BPETokenizer tokenizer;
+    ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+
+    const std::vector<std::pair<std::string, std::vector<uint32_t>>> cases = {
+        {"A<s>B</s>C", {3, 1, 4, 2, 5}},
+        {"A</s>B<s>C", {3, 2, 4, 1, 5}},
+        {"<s></s><s>", {1, 2, 1}},
+        {"AB<s>BC", {19, 1, 20}},
+        {"A<s>B<s>C</s>", {3, 1, 4, 1, 5, 2}},
+        {"ABC", {19, 5}},
+        {"", {}},
+    };
+    for (const auto& [text, ids] : cases) {
+        SCOPED_TRACE(text);
+        for (bool add_special_tokens : {false, true}) {
+            SCOPED_TRACE(add_special_tokens);
+            std::vector<uint32_t> tokens;
+            auto expected = ids;
+            if (add_special_tokens) {
+                expected.insert(expected.begin(), tokenizer.get_bos_id());
+            }
+            ASSERT_EQ(tokenizer.encode(text, &tokens, add_special_tokens), Status::OK);
+            EXPECT_EQ(tokens, expected);
+        }
+    }
+}
+
+TEST_F(TokenizerTest, EncodeLongestAddedToken) {
+    write_added_token_fixture();
+    BPETokenizer tokenizer;
+    ASSERT_EQ(tokenizer.load(test_file_), Status::OK);
+    std::vector<uint32_t> tokens;
+    ASSERT_EQ(tokenizer.encode("A<|im_start|><|imB", &tokens, false), Status::OK);
+    EXPECT_EQ(tokens, (std::vector<uint32_t>{3, 10, 9, 4}));
+    ASSERT_EQ(tokenizer.encode("A<|imB<|im_start|>", &tokens, false), Status::OK);
+    EXPECT_EQ(tokens, (std::vector<uint32_t>{3, 9, 4, 10}));
 }
 
 TEST_F(TokenizerTest, LoadNonexistentFile) {

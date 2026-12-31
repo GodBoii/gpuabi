@@ -116,13 +116,12 @@ CASES = [
     ("gpt2-eos", "hello<|endoftext|>world"),
     ("special-spaced", "a <s> b"),
     ("specials-both-orders", ("A<s>B</s>C", "A</s>B<s>C")),
-    ("chat-turn", "<|im_start|>user hi<|im_end|>"),
+    ("chat-turn", ("<|im_start|>user hi<|im_end|>", "<|im_end|>user hi<|im_start|>")),
 ]
 
 PRETOK = "#55: GPT-2 pre-tokenizer split rules"
 BOS = "#56: BOS id 1 prepended without a BOS post-processor"
 BYTES = "#21: byte-level BPE maps only the space byte"
-SPECIAL_ORDER = "#19: special tokens matched in hash-map order"
 LLAMA2 = "#22: LLaMA-2 style tokenizer.json (metaspace, byte fallback)"
 
 _NON_ASCII = ["newline", "tab", "latin-accent", "cjk", "emoji"]
@@ -135,8 +134,6 @@ def _build_expected_failures() -> dict[tuple[str, str, bool], str]:
         for c in _NON_ASCII:
             xf[("bytelevel-specials", c, special)] = BYTES
             xf[("gpt2", c, special)] = BYTES
-        for c in ["specials-both-orders", "chat-turn"]:
-            xf[("bytelevel-specials", c, special)] = SPECIAL_ORDER
         for c in [
             "space-before-punct",
             "ellipsis",

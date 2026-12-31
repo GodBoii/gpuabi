@@ -32,7 +32,6 @@ as a failure, so the entry has to be removed in the same change.
 | Issue | Gap | Cases |
 |---|---|---|
 | [#21](https://github.com/skelf-labs/gpuabi/issues/21) | byte-level BPE maps only the space byte | newline, tab, accented, CJK, emoji (both byte-level tokenizers) |
-| [#19](https://github.com/skelf-labs/gpuabi/issues/19) | special tokens are matched in hash-map order | two special tokens in one string, a chat turn |
 | [#55](https://github.com/skelf-labs/gpuabi/issues/55) | GPT-2 pre-tokenizer split rules | contractions, `x = 42`, `wait...`, `a <s> b` on GPT-2 |
 | [#56](https://github.com/skelf-labs/gpuabi/issues/56) | BOS id 1 prepended when the post-processor adds none | every GPT-2 case with `add_special_tokens` |
 | [#22](https://github.com/skelf-labs/gpuabi/issues/22) | LLaMA-2 style `tokenizer.json` not supported | every TinyLlama case |

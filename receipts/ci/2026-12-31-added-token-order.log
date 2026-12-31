@@ -1,0 +1,42 @@
+# GPUABI issue #19: match added tokens in text order, longest match first
+# base: 40a1ff805148306175b43fe65bce854a757e9019 + the #19 patch
+# src/adapters/tokenizer.cpp blob: 3d6c3352bf4217c269ca4b0fd56546210c449d59
+# tests/unit/test_tokenizer.cpp blob: 2460325eb44aa68e7e462b720bf4803a78734e25
+# tests/hf_compat/test_hf_tokenizers.py blob: d6e436d88fe626b25861fdf31301a14d437786b0
+# host: x86_64 Debian 13, CPU mock (no GPU); GoogleTest v1.14.0
+
+# Before the production fix, both new regression tests failed (excerpts):
+$ ctest --test-dir build -R 'TokenizerTest.Encode(AddedTokensInTextOrder|LongestAddedToken)' --output-on-failure
+TokenizerTest.EncodeAddedTokensInTextOrder (Failed)
+A<s>B</s>C: { 3, 6, 8, 7, 4, 2, 5 } vs { 3, 1, 4, 2, 5 }
+TokenizerTest.EncodeLongestAddedToken (Failed)
+A<|im_start|><|imB: { 3, 9, 0, 8, 0, 0, 0, 0, 0, 7, 9, 4 } vs { 3, 10, 9, 4 }
+0% tests passed, 2 tests failed out of 2
+
+# Release replay (excerpts):
+$ JOBS=2 bash receipts/ci/run-ci-local.sh .
+toolchain: cmake version 4.5.2; ninja 1.13.2.git.kitware.jobserver-pipe-1; c++ (Debian 14.2.0-19) 14.2.0
+        Start  62: TokenizerTest.EncodeAddedTokensInTextOrder
+ 62/101 Test  #62: TokenizerTest.EncodeAddedTokensInTextOrder ..........   Passed    0.00 sec
+        Start  63: TokenizerTest.EncodeLongestAddedToken
+ 63/101 Test  #63: TokenizerTest.EncodeLongestAddedToken ...............   Passed    0.00 sec
+100% tests passed out of 101
+clang-format version 18.1.8
+OVERALL: PASS
+
+$ ctest --test-dir build -N
+Total Tests: 101
+$ ctest --test-dir build -N -V | grep -c 'Test command:.*gpuabi_unit_tests'
+74
+$ ctest --test-dir build -N -V | grep -c 'Test command:.*gpuabi_integration_tests'
+27
+
+# Strict compatibility run with pinned tokenizer.json files (no model weights):
+tokenizers 0.23.3
+$ GPUABI_HF_COMPAT_REQUIRE=1 python3 -m pytest tests/hf_compat -q
+124 passed, 157 xfailed in 1.61s
+# Before: 120 passed, 161 xfailed (original suite); after: four #19 cases now pass.
+
+# CI formatting includes examples as well:
+$ find src include tests benchmarks examples ... | xargs clang-format --dry-run --Werror
+[exit 0]

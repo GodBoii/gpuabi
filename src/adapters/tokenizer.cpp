@@ -471,30 +471,38 @@ Status BPETokenizer::encode(const std::string& text, std::vector<uint32_t>* toke
         tokens->push_back(bos_id_);
     }
 
-    // Check for added tokens first
-    std::string remaining = text;
-    for (const auto& [special, id] : added_tokens_) {
-        size_t pos = 0;
-        while ((pos = remaining.find(special, pos)) != std::string::npos) {
-            // Encode text before special token
-            if (pos > 0) {
-                std::string before = remaining.substr(0, pos);
-                auto pre_tokens = pre_tokenize(before);
-                for (const auto& pt : pre_tokens) {
-                    bpe_encode(pt, tokens);
-                }
-            }
-            tokens->push_back(id);
-            remaining = remaining.substr(pos + special.size());
-            pos = 0;
+    auto encode_plain = [&](size_t begin, size_t end) {
+        for (const auto& pt : pre_tokenize(text.substr(begin, end - begin))) {
+            bpe_encode(pt, tokens);
         }
+    };
+
+    // Match added tokens left-to-right, choosing the longest match at each
+    // position. Only send the intervening plain text through BPE.
+    size_t plain_start = 0;
+    size_t pos = 0;
+    while (!added_tokens_.empty() && pos < text.size()) {
+        size_t best_length = 0;
+        uint32_t best_id = 0;
+        for (const auto& [special, id] : added_tokens_) {
+            if (special.size() > best_length && text.compare(pos, special.size(), special) == 0) {
+                best_length = special.size();
+                best_id = id;
+            }
+        }
+
+        if (best_length == 0) {
+            ++pos;
+            continue;
+        }
+
+        encode_plain(plain_start, pos);
+        tokens->push_back(best_id);
+        pos += best_length;
+        plain_start = pos;
     }
 
-    // Encode remaining text
-    auto pre_tokens = pre_tokenize(remaining);
-    for (const auto& pt : pre_tokens) {
-        bpe_encode(pt, tokens);
-    }
+    encode_plain(plain_start, text.size());
 
     return Status::OK;
 }
